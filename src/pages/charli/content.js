@@ -115,7 +115,7 @@ export const HORIZON = [
       'Knows who’s home and what the cameras saw',
       'Phone approvals for anything sensitive',
       'A desk companion that listens, thinks and talks back',
-      'Several AI models running locally, keeping the house smart even offline',
+      { text: 'Several AI models running locally, keeping the house smart even offline', models: true },
       'One shared memory that every CHARLI device reads and writes',
       'Cameras recording around the clock; solar on the roof',
     ],
@@ -221,3 +221,24 @@ export const HUB_PARTS = [
   { label: 'Touchscreen cable', x: 26, y: 50 },
   { label: 'Camera', x: 50, y: 84 },
 ]
+
+// The "What models?" popover on the horizon's local-AI line. Friendly names, no
+// Ollama tags; private/unrestricted models are deliberately left off.
+export const LOCAL_MODELS = {
+  inUse: [
+    { name: 'MiniCPM5 2B', job: 'Voice in every room: fast, always loaded' },
+    { name: 'Qwen3.8 27B', job: 'The house’s smarter agent' },
+    { name: 'Gemma 4 26B', job: 'CHARLI’s offline brain' },
+    { name: 'EmbeddingGemma 2', job: 'Searching CHARLI’s memory' },
+  ],
+  bench: [
+    'Qwen3.6 35B-A3B',
+    'Qwen3.5 9B',
+    'MiniCPM5 15B',
+    'Muse Glimmer 1.5 30B',
+    'Nemotron 3.5',
+    'MiMo v2.6 9B',
+    'LFM3 Audio 2B',
+    'Gemma 4 E4B',
+  ],
+}

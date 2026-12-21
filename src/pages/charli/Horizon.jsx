@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { FiEye } from 'react-icons/fi'
 import Reveal from '../../components/Reveal'
+import ModelsPopover from './ModelsPopover'
 import { HORIZON } from './content'
 
 export default function Horizon() {
@@ -47,11 +48,19 @@ export default function Horizon() {
 
               <ul className="mt-4 space-y-3">
                 {stage.items.map((item) => (
-                  <li key={item} className="flex gap-3 leading-snug text-text">
+                  <li key={item.text || item} className="flex gap-3 leading-snug text-text">
                     <span aria-hidden="true" className={i === 0 ? 'text-accent' : 'text-muted'}>
                       {i === 0 ? '●' : '○'}
                     </span>
-                    {item}
+                    <span>
+                      {item.text || item}
+                      {item.models && (
+                        <>
+                          {' '}
+                          <ModelsPopover />
+                        </>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
