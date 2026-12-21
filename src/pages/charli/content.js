@@ -214,9 +214,9 @@ export const HUB_FEATURES = [
 
 // Callouts on the photo of the hub's back, as % of the image (hub-inside.webp).
 export const HUB_PARTS = [
-  { label: 'Raspberry Pi 5', x: 51, y: 27 },
-  { label: '256 GB NVMe SSD', x: 43, y: 45 },
-  { label: 'Microphone', x: 75, y: 31 },
-  { label: 'Touchscreen cable', x: 24, y: 57 },
-  { label: 'Camera', x: 49, y: 87 },
+  { label: 'Raspberry Pi 5', x: 45, y: 21 },
+  { label: '256 GB NVMe SSD', x: 46, y: 38 },
+  { label: 'Microphone', x: 80, y: 24 },
+  { label: 'Touchscreen cable', x: 26, y: 50 },
+  { label: 'Camera', x: 50, y: 84 },
 ]

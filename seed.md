@@ -56,10 +56,10 @@ Card image = screenshot at `public/images/projects/<slug>.png` (auto-captured fr
 - **image:** /images/projects/raging-sea.png
 
 ### 5. C.H.A.R.L.I. `charli`
-- **description:** A JARVIS-inspired personal AI assistant (voice + chat), built on top of OpenCLAW with Gemini as the brain.
-- **stack / tags:** [Python, OpenClaw, TypeScript]
-- **live:** — _(no public site)_
-- **repo:** https://github.com/christiancabp/CHARLI
+- **description:** A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.
+- **stack / tags:** [Python, MCP, Home Assistant, AI Agents, TypeScript]
+- **live:** /charli _(case-study page on this site)_
+- **repo:** — _(private)_
 - **image:** /images/projects/charli.png
 
 ---

@@ -121,24 +121,24 @@ function RealThing() {
           <span aria-hidden="true">/ </span>the real thing
         </p>
       </Reveal>
-      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1.4fr]">
-        <Reveal>
-          <figure className="group overflow-hidden border border-border bg-surface">
+      <div className="mt-6 grid gap-6 md:grid-cols-[1.155fr_1.248fr]">
+        <Reveal className="h-full">
+          <figure className="group flex h-full flex-col overflow-hidden border border-border bg-surface">
             <div className="overflow-hidden">
               <img
                 src="/images/charli/hub-front.webp"
                 alt="The CHARLI desk companion on a desk: a black case with a lit 7-inch touchscreen and a camera below it"
                 loading="lazy"
-                className="aspect-square w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                className="w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />
             </div>
-            <figcaption className="border-t border-border px-4 py-3 font-mono text-xs text-muted">
-              On my desk, between jobs.
+            <figcaption className="flex-1 border-t border-border px-4 py-3 font-mono text-xs text-muted">
+              On my desk.
             </figcaption>
           </figure>
         </Reveal>
-        <Reveal delay={0.1}>
-          <figure className="overflow-hidden border border-border bg-surface">
+        <Reveal delay={0.1} className="h-full">
+          <figure className="flex h-full flex-col overflow-hidden border border-border bg-surface">
             <div className="relative">
               <img
                 src="/images/charli/hub-inside.webp"
@@ -172,7 +172,7 @@ function RealThing() {
                 </motion.span>
               ))}
             </div>
-            <figcaption className="border-t border-border px-4 py-3 font-mono text-xs text-muted">
+            <figcaption className="flex-1 border-t border-border px-4 py-3 font-mono text-xs text-muted">
               Inside: {HUB_PARTS.map((p) => p.label).join(" · ")}.
             </figcaption>
           </figure>
