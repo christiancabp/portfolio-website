@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { EDGES, LAYOUTS, NODES } from './content'
 
 const byId = Object.fromEntries(NODES.map((n) => [n.id, n]))
@@ -66,7 +67,7 @@ function Node({ node, at, small }) {
   )
 }
 
-function Diagram({ layout, small, className }) {
+function Diagram({ layout, small, className, shown }) {
   const reduce = useReducedMotion()
   const { viewBox, axis, pos } = LAYOUTS[layout]
 
@@ -74,7 +75,7 @@ function Diagram({ layout, small, className }) {
     <svg viewBox={viewBox} className={className} role="img" aria-labelledby={`topo-${layout}`}>
       <title id={`topo-${layout}`}>
         How CHARLI is wired: family phones, the desk companion and smart glasses talk to CHARLI; voice in each room
-        and CHARLI both reach the smart house hub, which runs the cameras, lights, locks and solar panels.
+        and CHARLI both reach the smart house hub, which runs the cameras, lights, devices and solar panels.
       </title>
 
       {EDGES.map(([from, to], i) => {
@@ -89,8 +90,7 @@ function Diagram({ layout, small, className }) {
                 className="stroke-border"
                 strokeWidth={2}
                 initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: '-80px' }}
+                animate={shown ? { pathLength: 1 } : undefined}
                 transition={{ duration: 1.1, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               />
             ) : (
@@ -101,8 +101,7 @@ function Diagram({ layout, small, className }) {
                 strokeWidth={2}
                 strokeDasharray="6 7"
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, margin: '-80px' }}
+                animate={shown ? { opacity: 1 } : undefined}
                 transition={{ duration: 0.8, delay: 0.6 }}
               />
             )}
@@ -120,10 +119,9 @@ function Diagram({ layout, small, className }) {
         <motion.g
           key={n.id}
           initial={{ opacity: 0, scale: 0.85 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-80px' }}
+          animate={shown ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformOrigin: `${pos[n.id][0]}px ${pos[n.id][1]}px` }}
+          style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         >
           <Node node={n} at={pos[n.id]} small={small} />
         </motion.g>
@@ -133,11 +131,16 @@ function Diagram({ layout, small, className }) {
 }
 
 export default function Topology() {
+  // Observe this HTML wrapper, not the SVG parts: iOS Safari doesn't reliably
+  // report IntersectionObserver hits for SVG children, which left every wire
+  // and node stuck invisible on iPhones (only the SMIL dots showed).
+  const ref = useRef(null)
+  const shown = useInView(ref, { once: true, margin: '-80px' })
   return (
     <div>
-      <div className="border border-border bg-surface/50 p-3 sm:p-6">
-        <Diagram layout="wide" className="hidden h-auto w-full md:block" />
-        <Diagram layout="tall" small className="mx-auto h-auto w-full max-w-sm md:hidden" />
+      <div ref={ref} className="border border-border bg-surface/50 p-3 sm:p-6">
+        <Diagram layout="wide" shown={shown} className="hidden h-auto w-full md:block" />
+        <Diagram layout="tall" shown={shown} small className="mx-auto h-auto w-full max-w-sm md:hidden" />
       </div>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
         <li className="flex items-center gap-2">

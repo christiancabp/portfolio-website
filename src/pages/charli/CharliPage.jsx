@@ -163,8 +163,9 @@ export default function CharliPage() {
         <Section id="topology" index={2} eyebrow="How it's wired" title="The setup">
           <Reveal>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted">
-              One brain, many ways to reach it. The family talks to CHARLI from their phones, the desk, or any room, and
-              CHARLI talks to the house through a single, carefully guarded door.
+              One brain, many ways to reach it. CHARLI lives on a Mac mini at home, the center of its workspace: its
+              memory, its tools and its connection to the house. The family talks to it from their phones, the desk, or
+              any room, and CHARLI talks to the house through a single, carefully guarded door.
             </p>
           </Reveal>
           <Topology />

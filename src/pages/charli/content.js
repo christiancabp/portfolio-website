@@ -3,7 +3,7 @@ import {
   FiEye,
   FiHeart,
   FiHome,
-  FiLock,
+  FiSliders,
   FiMessageCircle,
   FiMic,
   FiMonitor,
@@ -30,7 +30,7 @@ export const CHAT = [
   { from: 'charli', text: 'Yes, Sir. The front camera saw a delivery at 2:14 pm, and it’s still on the porch.' },
   { from: 'me', text: 'Is everyone home?' },
   { from: 'charli', text: 'Madam and Milady are home. Downstairs lights are off, and every camera has recorded all day.' },
-  { from: 'me', text: 'Sound the siren' },
+  { from: 'me', text: 'Turn off the cameras for an hour' },
   { from: 'charli', text: 'I can’t do that on my own. I’ve sent Approve / Deny to a parent’s phone. 🔒' },
 ]
 
@@ -48,7 +48,7 @@ export const CAPABILITIES = [
   {
     icon: FiShield,
     title: 'Asks before anything risky',
-    body: 'A lock or a siren? CHARLI can only ask. A parent approves on their phone with Face ID.',
+    body: 'For anything sensitive, CHARLI can only ask. A parent approves on their phone, or it doesn’t happen.',
   },
   {
     icon: FiHeart,
@@ -61,13 +61,13 @@ export const CAPABILITIES = [
 export const NODES = [
   { id: 'phones', label: 'Family phones', sub: 'WhatsApp · Telegram', icon: FiSmartphone, live: true },
   { id: 'voice', label: 'Voice in each room', sub: '“Hey Charli”', icon: FiMic, live: true },
-  { id: 'hub', label: 'Desk companion', sub: 'voice · screen · camera', icon: FiMonitor, live: true },
+  { id: 'hub', label: 'Desk companion', sub: 'voice · camera', icon: FiMonitor, live: true },
   { id: 'glasses', label: 'Smart glasses', sub: 'CHARLI on the go', icon: FiEye, live: false },
-  { id: 'charli', label: 'CHARLI', sub: 'the brain', icon: FiCpu, live: true, core: true },
-  { id: 'local', label: 'Local AI', sub: 'backup brain', icon: FiServer, live: true },
+  { id: 'charli', label: 'CHARLI', sub: 'on a Mac mini', icon: FiCpu, live: true, core: true },
+  { id: 'local', label: 'Local AI', sub: 'runs at home', icon: FiServer, live: true },
   { id: 'house', label: 'Smart house hub', sub: 'Home Assistant', icon: FiHome, live: true },
   { id: 'cameras', label: 'Cameras', sub: 'recording 24/7', icon: FiVideo, live: true },
-  { id: 'locks', label: 'Lights & locks', sub: 'parent-approved', icon: FiLock, live: true },
+  { id: 'devices', label: 'Lights & devices', sub: 'parent-approved', icon: FiSliders, live: true },
   { id: 'solar', label: 'Solar panels', sub: 'energy readings', icon: FiSun, live: true },
 ]
 
@@ -79,7 +79,7 @@ export const EDGES = [
   ['charli', 'house'],
   ['charli', 'local'],
   ['house', 'cameras'],
-  ['house', 'locks'],
+  ['house', 'devices'],
   ['house', 'solar'],
 ]
 
@@ -92,7 +92,7 @@ export const LAYOUTS = {
       phones: [130, 70], voice: [130, 190], hub: [130, 330], glasses: [130, 450],
       charli: [440, 260], local: [440, 440],
       house: [690, 260],
-      cameras: [890, 120], locks: [890, 260], solar: [890, 400],
+      cameras: [890, 120], devices: [890, 260], solar: [890, 400],
     },
   },
   tall: {
@@ -102,7 +102,7 @@ export const LAYOUTS = {
       phones: [92, 50], voice: [268, 50], hub: [92, 150], glasses: [268, 150],
       charli: [180, 300], local: [268, 420],
       house: [130, 540],
-      cameras: [70, 720], locks: [180, 720], solar: [290, 720],
+      cameras: [70, 720], devices: [180, 720], solar: [290, 720],
     },
   },
 }
@@ -115,6 +115,8 @@ export const HORIZON = [
       'Knows who’s home and what the cameras saw',
       'Phone approvals for anything sensitive',
       'A desk companion that listens, thinks and talks back',
+      'A local AI that keeps the house smart, even offline',
+      'One shared memory that every CHARLI device reads and writes',
       'Cameras recording around the clock; solar on the roof',
     ],
   },
@@ -122,8 +124,7 @@ export const HORIZON = [
     stage: 'Next up',
     items: [
       '“Hey Charli”: our own wake word, trained on the family’s voices',
-      'One shared memory that every CHARLI device reads and writes',
-      'A local AI that runs the house even when the internet is down',
+      'Our own private photo library and paperwork vault, at home instead of the cloud',
     ],
   },
   {
@@ -146,11 +147,11 @@ export const DECISIONS = [
   },
   {
     title: 'Out-of-band human approval',
-    body: 'Sensitive actions can only be requested. Home Assistant pushes Approve / Deny to a parent’s phone behind Face ID and performs the action itself from its own allowlist. The model never sees a code, so a prompt injection can ask but never confirm.',
+    body: 'Sensitive actions can only be requested. The smart-home platform asks a parent to approve on their phone and performs the action itself, from its own allowlist. The model never holds the means to confirm, so a prompt injection can ask but never act.',
   },
   {
-    title: 'Least privilege at the OS level',
-    body: 'The house tools (a Python MCP server) run as a separate hidden system user from root-owned code, with a non-admin Home Assistant token the agent can’t read, launched through one exact sudo rule. The server refuses an admin token.',
+    title: 'Least privilege, enforced by the OS',
+    body: 'The house tools (a Python MCP server) run in their own locked-down account with a limited-permission key the agent itself can’t read, and refuse to start with an admin key. Even a fully compromised agent can’t take over the house.',
   },
   {
     title: 'No LLM in the alarm path',
@@ -168,7 +169,7 @@ export const DECISIONS = [
 
 export const LESSONS = [
   {
-    incident: 'An LLM-driven monitor reported checks it never ran, while days of camera footage went unrecorded.',
+    incident: 'An LLM-driven monitor reported health checks it had never actually run.',
     rule: 'Alerts are deterministic scripts with an external heartbeat.',
   },
   {
@@ -192,8 +193,8 @@ export const LESSONS = [
 export const STACK = [
   { group: 'AI', items: ['Hermes Agent', 'MCP', 'Gemini', 'Claude', 'Ollama'] },
   { group: 'Code', items: ['Python', 'TypeScript', 'Node.js', 'pytest', 'Vitest'] },
-  { group: 'House', items: ['Home Assistant', 'Frigate NVR', 'Whisper', 'Piper'] },
-  { group: 'Infra', items: ['Tailscale', 'Cloudflare Workers', 'launchd', 'GitHub Actions'] },
+  { group: 'House', items: ['Home Assistant', 'Whisper', 'Piper'] },
+  { group: 'Infra', items: ['Cloudflare Workers', 'launchd', 'GitHub Actions'] },
   { group: 'Hardware', items: ['Raspberry Pi 5', 'Mac mini', 'M3 Max', 'Voice PE'] },
 ]
 
