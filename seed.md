@@ -119,6 +119,7 @@ expected graduation date: May 2029
 | Docker | Tools |
 | OpenClaw | Tools |
 | Claude Code | Tools |
+| Local AI | Tools |
 | DevOps | Tools |
 | CI/CD | Tools |
 

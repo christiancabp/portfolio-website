@@ -88,6 +88,7 @@ export const skillsFixture = [
   skill('Node.js', 'Backend'), skill('Python', 'Backend'), skill('Django', 'Backend'), skill('SQL', 'Backend'),
   skill('MongoDB', 'Backend'), skill('PostgreSQL', 'Backend'), skill('Redis', 'Backend'), skill('AWS', 'Backend'),
   skill('Git', 'Tools'), skill('Docker', 'Tools'), skill('OpenClaw', 'Tools'), skill('Claude Code', 'Tools'),
+  skill('Local AI', 'Tools'),
   skill('DevOps', 'Tools'), skill('CI/CD', 'Tools'),
 ]
 

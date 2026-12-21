@@ -6,7 +6,7 @@ import { SKILLS } from '../lib/queries'
 import { groupByCategory } from '../lib/format'
 import {
   SiReact, SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiHtml5, SiCss,
-  SiThreedotjs, SiExpo, SiNodedotjs, SiPython, SiDjango, SiMongodb, SiPostgresql, SiGit, SiDocker, SiRedis,
+  SiThreedotjs, SiExpo, SiOllama, SiNodedotjs, SiPython, SiDjango, SiMongodb, SiPostgresql, SiGit, SiDocker, SiRedis,
 } from 'react-icons/si'
 import { FiDatabase, FiTerminal, FiCode, FiCloud, FiServer, FiRefreshCw } from 'react-icons/fi'
 
@@ -37,6 +37,7 @@ const SKILL_ICONS = {
   'Docker': SiDocker,
   'OpenClaw': FiTerminal,
   'Claude Code': FiTerminal,
+  'Local AI': SiOllama,
   'Redis': SiRedis,
   'AWS': FiCloud,
   'DevOps': FiServer,

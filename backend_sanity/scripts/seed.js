@@ -92,6 +92,7 @@ async function run() {
     skill('docker', 'Docker', 'Tools'),
     skill('openclaw', 'OpenClaw', 'Tools'),
     skill('claude-code', 'Claude Code', 'Tools'),
+    skill('local-ai', 'Local AI', 'Tools'),
     skill('devops', 'DevOps', 'Tools'),
     skill('cicd', 'CI/CD', 'Tools'),
 
