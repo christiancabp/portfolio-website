@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
-import { FiArrowUpRight, FiGithub, FiPlay } from 'react-icons/fi'
+import { FiArrowUpRight, FiBookOpen, FiGithub, FiPlay } from 'react-icons/fi'
 import Section from '../components/Section'
 import Reveal from '../components/Reveal'
 import ProjectModal from '../components/ProjectModal'
 import { useContent } from '../hooks/useContent'
+import { isCaseStudyLink } from '../lib/links'
 import { projectsFixture } from '../lib/fixtures'
 import { PROJECTS } from '../lib/queries'
 import { imageUrl } from '../lib/sanity'
@@ -32,14 +33,21 @@ export default function Projects() {
             const full = span === 'lg:col-span-12'
             const cover = imageUrl(project.image, full ? 1600 : 1000)
             const tags = Array.isArray(project.tags) ? project.tags : []
+            // A same-site path ("/charli") is a case study for private work: the
+            // card navigates there instead of iframing it in the preview modal.
+            const caseStudy = isCaseStudyLink(project.projectLink)
             const previewable = Boolean(project.projectLink)
-            const openPreview = previewable ? () => setSelected(project) : undefined
+            const openPreview = !previewable
+              ? undefined
+              : caseStudy
+                ? () => window.location.assign(project.projectLink)
+                : () => setSelected(project)
 
             return (
               <Reveal key={project.title || i} delay={(i % 2) * 0.1} className={span}>
                 <article
                   {...(previewable && {
-                    role: 'button',
+                    role: caseStudy ? 'link' : 'button',
                     tabIndex: 0,
                     onClick: openPreview,
                     onKeyDown: (e) => {
@@ -48,8 +56,10 @@ export default function Projects() {
                         openPreview()
                       }
                     },
-                    'aria-label': `Open live preview of ${project.title || 'project'}`,
-                    'data-cursor': 'play',
+                    'aria-label': caseStudy
+                      ? `Read the ${project.title || 'project'} case study`
+                      : `Open live preview of ${project.title || 'project'}`,
+                    'data-cursor': caseStudy ? 'read' : 'play',
                   })}
                   className="group flex h-full flex-col focus-visible:outline-none"
                 >
@@ -78,8 +88,12 @@ export default function Projects() {
                     {/* Visible affordance for keyboard + touch users (the custom cursor covers mouse). */}
                     {previewable && (
                       <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-bone backdrop-blur transition-transform duration-300 group-hover:-translate-y-0.5">
-                        <FiPlay size={11} className="shrink-0 text-signal" />
-                        live preview
+                        {caseStudy ? (
+                          <FiBookOpen size={11} className="shrink-0 text-signal" />
+                        ) : (
+                          <FiPlay size={11} className="shrink-0 text-signal" />
+                        )}
+                        {caseStudy ? 'case study' : 'live preview'}
                       </span>
                     )}
                   </div>
@@ -106,10 +120,9 @@ export default function Projects() {
                           {project.projectLink && (
                             <a
                               href={project.projectLink}
-                              target="_blank"
-                              rel="noreferrer"
+                              {...(!caseStudy && { target: '_blank', rel: 'noreferrer' })}
                               onClick={(e) => e.stopPropagation()}
-                              aria-label={`${project.title || 'Project'} live site`}
+                              aria-label={`${project.title || 'Project'} ${caseStudy ? 'case study' : 'live site'}`}
                               className="flex h-10 w-10 items-center justify-center rounded-full bg-signal text-ink transition-transform hover:rotate-45"
                             >
                               <FiArrowUpRight size={18} />

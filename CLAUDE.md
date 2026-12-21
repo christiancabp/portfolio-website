@@ -55,6 +55,12 @@ If you touch theme init logic, keep `resolveInitialTheme` and the inline `index.
 
 Animation uses `motion` (the Framer Motion successor package, imported from `motion/react`), not `framer-motion`.
 
+### Case-study pages (`/charli`)
+
+The build is multi-page (`vite.config.js` `rollupOptions.input`): besides `index.html`, `charli/index.html` → `src/charli.jsx` → `src/pages/charli/` is a standalone case study for CHARLI, whose repo is private. Being a real HTML file, Netlify serves it ahead of the SPA catch-all, and it carries its own title/OG tags. Its inline theme script duplicates `index.html`'s, so keep all three in sync with `resolveInitialTheme`. Content lives in `src/pages/charli/content.js` and must stay **public-safe** (no addresses, IPs, usernames, camera placement, device inventory); photos in `public/images/charli/` are cropped and EXIF-stripped.
+
+A project whose `projectLink` is a same-site path (`isCaseStudyLink` in `src/lib/links.js`, e.g. `/charli`) renders as a "case study" card that navigates there, instead of opening the iframe live-preview modal.
+
 ### Content flow: Sanity + dev fixtures
 
 `src/lib/sanity.js` creates the Sanity `client` (project `0bxjr1em` / dataset `production`, both **defaulted** in code so a missing env var never crashes production — override via `VITE_SANITY_PROJECT_ID`/`VITE_SANITY_DATASET`) and exposes `urlFor`/`imageUrl` for resolving Sanity image refs. `src/lib/queries.js` holds the GROQ query strings (`PROFILE`, `ABOUTS`, `EXPERIENCES`, `PROJECTS`, `SKILLS`, `EDUCATION`).

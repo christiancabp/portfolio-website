@@ -74,9 +74,9 @@ export const projectsFixture = [
   },
   {
     title: 'C.H.A.R.L.I.',
-    description: 'A JARVIS-inspired personal AI assistant (voice + chat), built on top of OpenCLAW with Gemini as the brain.',
-    image: charli, projectLink: '', codeLink: 'https://github.com/christiancabp/CHARLI',
-    tags: ['Python', 'OpenClaw', 'TypeScript'],
+    description: 'A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent\'s phone approval for anything sensitive.',
+    image: charli, projectLink: '/charli', codeLink: '',
+    tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript'],
   },
 ]
 

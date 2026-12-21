@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>C.H.A.R.L.I. | Christian Bermeo</title>
+    <meta
+      name="description"
+      content="Case study: CHARLI, a self-hosted, JARVIS-style AI assistant that runs Christian Bermeo's smart home, with guarded tools, policy as code and no AI in the alarm path."
+    />
+    <meta name="author" content="Christian Bermeo" />
+    <meta name="theme-color" content="#0c0b0a" />
+    <link rel="canonical" href="https://cbermeo.com/charli/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://cbermeo.com/charli/" />
+    <meta property="og:site_name" content="Christian Bermeo" />
+    <meta property="og:title" content="C.H.A.R.L.I. | a self-hosted JARVIS for a real house" />
+    <meta
+      property="og:description"
+      content="A personal AI assistant that watches over a smart home: guarded MCP tools, policy as code, phone approvals and no AI in the alarm path."
+    />
+    <meta property="og:image" content="https://cbermeo.com/images/projects/charli.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2560" />
+    <meta property="og:image:height" content="1600" />
+    <meta property="og:image:alt" content="C.H.A.R.L.I., personal AI assistant" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="C.H.A.R.L.I. | a self-hosted JARVIS for a real house" />
+    <meta
+      name="twitter:description"
+      content="A personal AI assistant that watches over a smart home: guarded MCP tools, policy as code, phone approvals and no AI in the alarm path."
+    />
+    <meta name="twitter:image" content="https://cbermeo.com/images/projects/charli.png" />
+    <!-- Same pre-paint theme decision as /index.html and src/lib/theme.js; keep all three in sync. -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (s === 'dark' || (s !== 'light' && d)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/charli.jsx"></script>
+  </body>
+</html>

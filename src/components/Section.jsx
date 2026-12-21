@@ -26,17 +26,23 @@ export default function Section({ id, title, eyebrow, index, children, className
             )}
             {title && (
               // Mask reveal: the title slides up from behind its own line box.
-              <h2 className="overflow-hidden pb-1">
+              // The h2 (which never moves) is what's observed: observing the
+              // shifted span meant a title wrapping to 2+ lines stayed clipped
+              // out of view and never revealed.
+              <motion.h2
+                className="overflow-hidden pb-1"
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, margin: '-60px' }}
+              >
                 <motion.span
                   className="display-wide block text-[clamp(1.9rem,5.5vw,4rem)] leading-[0.95]"
-                  initial={{ y: '105%' }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
+                  variants={{ hidden: { y: '105%' }, shown: { y: 0 } }}
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {title}
                 </motion.span>
-              </h2>
+              </motion.h2>
             )}
           </div>
         </header>

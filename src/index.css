@@ -167,11 +167,21 @@ html.has-cursor iframe {
   cursor: auto !important;
 }
 
+/* Slow breathing glow behind CHARLI's node in the /charli topology. */
+@keyframes charli-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.35; }
+}
+.charli-pulse {
+  animation: charli-pulse 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   .caret-blink { animation: none !important; opacity: 1; }
   .marquee-track { animation: none !important; }
   .letter-wave-touch { animation: none !important; }
+  .charli-pulse { animation: none !important; }
   .link-underline { transition: none; }
   .link-underline:hover,
   .link-underline:focus-visible { background-size: 100% 1px; }
