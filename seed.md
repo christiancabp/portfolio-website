@@ -23,44 +23,44 @@ Legend: ✅ finalized · ✏️ placeholder — **confirm/replace with real info
 
 ---
 
-## Projects (`work`) — newest → oldest
+## Projects (`work`): in `position` order (1 = P/01 on the site)
 
 Card image = screenshot at `public/images/projects/<slug>.png` (auto-captured from the live sites).
 
-### 1. Face Sculpting Bar `face-sculpting-bar`
-- **description:** Freelance production website for a skincare studio — branding, SEO optimized, services menu, and booking link.
-- **stack / tags:** [Next.js, TailwindCSS, TypeScript]
-- **live:** https://facesculptingbar.com
-- **repo:** https://github.com/christiancabp/face-sculpting-bar _(private)_
-- **image:** /images/projects/face-sculpting-bar.png
+### 1. C.H.A.R.L.I. `charli`
+- **description:** A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.
+- **stack / tags:** [Python, MCP, Home Assistant, AI Agents, TypeScript]
+- **live:** /charli _(case-study page on this site)_
+- **repo:** — _(private)_
+- **image:** /images/projects/charli.png
 
-### 2. Space Assault `space-assault`
+### 2. NovaLife `novalife`
+- **description:** An AI photo calorie tracker that gets international food right, starting with Latin American cuisine: snap your plate, or find what to cook with what you have. Bilingual (ES/EN), coming to iPhone and Android.
+- **stack / tags:** [React Native, Expo, TypeScript, Supabase, Next.js, AI]
+- **live:** https://novalife.fit
+- **repo:** — _(private)_
+- **image:** /images/projects/novalife.png
+
+### 3. Space Assault `space-assault`
 - **description:** A 3D arcade shooter reimagining Space Invaders, rendered in the browser with WebGL.
 - **stack / tags:** [Three.js, React, TypeScript, Shaders, Game]
 - **live:** https://space-assault.vercel.app/
 - **repo:** https://github.com/christiancabp/space-assault
 - **image:** /images/projects/space-assault.png
 
-### 3. Hangman 3D `hangman-3d`
+### 4. Hangman 3D `hangman-3d`
 - **description:** A playful 3D take on the classic Hangman word game.
 - **stack / tags:** [Three.js, React, TypeScript, Game]
 - **live:** https://hangman-3d.vercel.app/
 - **repo:** https://github.com/christiancabp/Hangman-3D
 - **image:** /images/projects/hangman-3d.png
 
-### 4. Raging Sea `raging-sea`
+### 5. Raging Sea `raging-sea`
 - **description:** A real-time animated ocean surface driven by custom GLSL vertex & fragment shaders.
 - **stack / tags:** [Three.js, JavaScript, Shaders]
 - **live:** https://raging-sea-snowy.vercel.app/
 - **repo:** https://github.com/christiancabp/RagingSea-threeJS
 - **image:** /images/projects/raging-sea.png
-
-### 5. C.H.A.R.L.I. `charli`
-- **description:** A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.
-- **stack / tags:** [Python, MCP, Home Assistant, AI Agents, TypeScript]
-- **live:** /charli _(case-study page on this site)_
-- **repo:** — _(private)_
-- **image:** /images/projects/charli.png
 
 ---
 
@@ -105,6 +105,8 @@ expected graduation date: May 2029
 | HTML | Frontend |
 | CSS | Frontend |
 | Three.js | Frontend |
+| React Native | Frontend |
+| Expo | Frontend |
 | Node.js | Backend |
 | Python | Backend |
 | Django | Backend |

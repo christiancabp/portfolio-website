@@ -1,11 +1,11 @@
 // Dev-only fallback content (used by useContent when Sanity is empty in dev).
 // Project cards use screenshots in /public/images/projects; skill icons are
 // rendered from react-icons in the Skills component (no image files needed).
-const faceSculptingBar = '/images/projects/face-sculpting-bar.png'
 const spaceAssault = '/images/projects/space-assault.png'
 const hangman3d = '/images/projects/hangman-3d.png'
 const ragingSea = '/images/projects/raging-sea.png'
 const charli = '/images/projects/charli.png'
+const novalife = '/images/projects/novalife.png'
 
 export const profileFixture = {
   name: 'Christian Bermeo',
@@ -49,10 +49,16 @@ export const experiencesFixture = [
 
 export const projectsFixture = [
   {
-    title: 'Face Sculpting Bar',
-    description: 'Freelance production website for a skincare studio with branding, SEO-optimized pages, a services menu, and a booking link.',
-    image: faceSculptingBar, projectLink: 'https://facesculptingbar.com', codeLink: '',
-    tags: ['Next.js', 'TailwindCSS', 'TypeScript'],
+    title: 'C.H.A.R.L.I.',
+    description: 'A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent\'s phone approval for anything sensitive.',
+    image: charli, projectLink: '/charli', codeLink: '',
+    tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript'],
+  },
+  {
+    title: 'NovaLife',
+    description: 'An AI photo calorie tracker that gets international food right, starting with Latin American cuisine: snap your plate, or find what to cook with what you have. Bilingual (ES/EN), coming to iPhone and Android.',
+    image: novalife, projectLink: 'https://novalife.fit', codeLink: '',
+    tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Next.js', 'AI'],
   },
   {
     title: 'Space Assault',
@@ -72,18 +78,13 @@ export const projectsFixture = [
     image: ragingSea, projectLink: 'https://raging-sea-snowy.vercel.app', codeLink: 'https://github.com/christiancabp/RagingSea-threeJS',
     tags: ['Three.js', 'JavaScript', 'Shaders'],
   },
-  {
-    title: 'C.H.A.R.L.I.',
-    description: 'A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent\'s phone approval for anything sensitive.',
-    image: charli, projectLink: '/charli', codeLink: '',
-    tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript'],
-  },
 ]
 
 const skill = (name, category) => ({ name, category })
 export const skillsFixture = [
   skill('React', 'Frontend'), skill('Next.js', 'Frontend'), skill('TailwindCSS', 'Frontend'), skill('TypeScript', 'Frontend'),
   skill('JavaScript', 'Frontend'), skill('HTML', 'Frontend'), skill('CSS', 'Frontend'), skill('Three.js', 'Frontend'),
+  skill('React Native', 'Frontend'), skill('Expo', 'Frontend'),
   skill('Node.js', 'Backend'), skill('Python', 'Backend'), skill('Django', 'Backend'), skill('SQL', 'Backend'),
   skill('MongoDB', 'Backend'), skill('PostgreSQL', 'Backend'), skill('Redis', 'Backend'), skill('AWS', 'Backend'),
   skill('Git', 'Tools'), skill('Docker', 'Tools'), skill('OpenClaw', 'Tools'), skill('Claude Code', 'Tools'),

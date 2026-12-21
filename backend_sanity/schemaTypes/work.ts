@@ -6,6 +6,12 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({name: 'title', type: 'string', validation: (r) => r.required()}),
+    defineField({
+      name: 'position',
+      type: 'number',
+      description: 'Order on the site: 1 shows first (P/01). Projects without one go last.',
+      validation: (r) => r.integer().min(1),
+    }),
     defineField({name: 'description', type: 'text', rows: 3}),
     defineField({name: 'image', type: 'image', options: {hotspot: true}}),
     // A same-site path like "/charli" makes the card link to a case-study page

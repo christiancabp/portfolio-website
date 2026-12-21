@@ -22,8 +22,8 @@ const skill = (id, name, category) => ({_id: `skill-${id}`, _type: 'skill', name
 
 async function run() {
   console.log('Uploading project images…')
-  const [faceSculpting, spaceAssault, hangman, ragingSea, charli] = await Promise.all([
-    img('images/projects/face-sculpting-bar.png'),
+  const [novalife, spaceAssault, hangman, ragingSea, charli] = await Promise.all([
+    img('images/projects/novalife.png'),
     img('images/projects/space-assault.png'),
     img('images/projects/hangman-3d.png'),
     img('images/projects/raging-sea.png'),
@@ -63,11 +63,11 @@ async function run() {
     {_id: 'edu-lagcc', _type: 'education', school: 'LaGuardia Community College (LAGCC)', degree: 'A.S.', field: 'Computer Science', startDate: '2017-09-01', endDate: '2026-05-01', description: 'Focus on Computer Science.'},
 
     // Projects
-    {_id: 'work-face-sculpting-bar', _type: 'work', title: 'Face Sculpting Bar', description: 'Freelance production website for a skincare studio — branding, SEO-optimized, services menu, and booking link.', image: faceSculpting, projectLink: 'https://facesculptingbar.com', tags: ['Next.js', 'TailwindCSS', 'TypeScript']},
-    {_id: 'work-space-assault', _type: 'work', title: 'Space Assault', description: 'A 3D arcade shooter reimagining Space Invaders, rendered in the browser with WebGL.', image: spaceAssault, projectLink: 'https://space-assault.vercel.app', codeLink: 'https://github.com/christiancabp/space-assault', tags: ['Three.js', 'React', 'TypeScript', 'Shaders', 'Game']},
-    {_id: 'work-hangman-3d', _type: 'work', title: 'Hangman 3D', description: 'A playful 3D take on the classic Hangman word game.', image: hangman, projectLink: 'https://hangman-3d.vercel.app', codeLink: 'https://github.com/christiancabp/Hangman-3D', tags: ['Three.js', 'React', 'TypeScript', 'Game']},
-    {_id: 'work-raging-sea', _type: 'work', title: 'Raging Sea', description: 'A real-time animated ocean surface driven by custom GLSL vertex & fragment shaders.', image: ragingSea, projectLink: 'https://raging-sea-snowy.vercel.app', codeLink: 'https://github.com/christiancabp/RagingSea-threeJS', tags: ['Three.js', 'JavaScript', 'Shaders']},
-    {_id: 'work-charli', _type: 'work', title: 'C.H.A.R.L.I.', description: "A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.", image: charli, projectLink: '/charli', tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript']},
+    {_id: 'work-novalife', _type: 'work', position: 2, title: 'NovaLife', description: 'An AI photo calorie tracker that gets international food right, starting with Latin American cuisine: snap your plate, or find what to cook with what you have. Bilingual (ES/EN), coming to iPhone and Android.', image: novalife, projectLink: 'https://novalife.fit', tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Next.js', 'AI']},
+    {_id: 'work-space-assault', _type: 'work', position: 3, title: 'Space Assault', description: 'A 3D arcade shooter reimagining Space Invaders, rendered in the browser with WebGL.', image: spaceAssault, projectLink: 'https://space-assault.vercel.app', codeLink: 'https://github.com/christiancabp/space-assault', tags: ['Three.js', 'React', 'TypeScript', 'Shaders', 'Game']},
+    {_id: 'work-hangman-3d', _type: 'work', position: 4, title: 'Hangman 3D', description: 'A playful 3D take on the classic Hangman word game.', image: hangman, projectLink: 'https://hangman-3d.vercel.app', codeLink: 'https://github.com/christiancabp/Hangman-3D', tags: ['Three.js', 'React', 'TypeScript', 'Game']},
+    {_id: 'work-raging-sea', _type: 'work', position: 5, title: 'Raging Sea', description: 'A real-time animated ocean surface driven by custom GLSL vertex & fragment shaders.', image: ragingSea, projectLink: 'https://raging-sea-snowy.vercel.app', codeLink: 'https://github.com/christiancabp/RagingSea-threeJS', tags: ['Three.js', 'JavaScript', 'Shaders']},
+    {_id: 'work-charli', _type: 'work', position: 1, title: 'C.H.A.R.L.I.', description: "A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.", image: charli, projectLink: '/charli', tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript']},
 
     // Skills (icons rendered from react-icons in the frontend — no image needed)
     skill('react', 'React', 'Frontend'),
@@ -78,6 +78,8 @@ async function run() {
     skill('html', 'HTML', 'Frontend'),
     skill('css', 'CSS', 'Frontend'),
     skill('threejs', 'Three.js', 'Frontend'),
+    skill('react-native', 'React Native', 'Frontend'),
+    skill('expo', 'Expo', 'Frontend'),
     skill('node', 'Node.js', 'Backend'),
     skill('python', 'Python', 'Backend'),
     skill('django', 'Django', 'Backend'),

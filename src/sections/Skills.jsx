@@ -6,7 +6,7 @@ import { SKILLS } from '../lib/queries'
 import { groupByCategory } from '../lib/format'
 import {
   SiReact, SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiHtml5, SiCss,
-  SiThreedotjs, SiNodedotjs, SiPython, SiDjango, SiMongodb, SiPostgresql, SiGit, SiDocker, SiRedis,
+  SiThreedotjs, SiExpo, SiNodedotjs, SiPython, SiDjango, SiMongodb, SiPostgresql, SiGit, SiDocker, SiRedis,
 } from 'react-icons/si'
 import { FiDatabase, FiTerminal, FiCode, FiCloud, FiServer, FiRefreshCw } from 'react-icons/fi'
 
@@ -25,6 +25,8 @@ const SKILL_ICONS = {
   'HTML': SiHtml5,
   'CSS': SiCss,
   'Three.js': SiThreedotjs,
+  'React Native': SiReact,
+  'Expo': SiExpo,
   'Node.js': SiNodedotjs,
   'Python': SiPython,
   'Django': SiDjango,
