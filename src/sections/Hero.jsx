@@ -1,29 +1,27 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { FiArrowDownRight, FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { FiArrowDownRight, FiArrowUpRight, FiFileText } from 'react-icons/fi'
 import GlitchText from '../components/GlitchText'
 import HalftoneField from '../components/HalftoneField'
 import ProximityText from '../components/ProximityText'
+import Rise from '../components/Rise'
+import SocialLinks from '../components/SocialLinks'
 import { useContent } from '../hooks/useContent'
 import { profileFixture } from '../lib/fixtures'
+import { PROFILE_WITH_RESUME } from '../lib/queries'
+import { ROLES } from '../lib/roles'
 import { imageUrl } from '../lib/sanity'
-
-export const ROLES = [
-  'developer',
-  'engineer',
-  'student',
-  'dad',
-  'AI enthusiast',
-  'freelancer',
-  'future millionaire',
-  'entrepreneur',
-]
 
 const EASE = [0.16, 1, 0.3, 1]
 
+const BUTTON =
+  'inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[0.8rem] font-bold uppercase tracking-wider sm:px-6 sm:py-3.5 sm:text-sm'
+const OUTLINE_BUTTON = `${BUTTON} border border-text/30 bg-bg/40 text-text backdrop-blur transition-colors hover:border-text hover:bg-text hover:text-bg`
+
 // Live Eastern-time clock for the hero's meta strip — a small "this is a real
-// person, right now" detail.
-function useClock() {
+// person, right now" detail. Its own component, so the once-a-second tick
+// re-renders these few characters and not the whole hero.
+function Clock() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -36,22 +34,6 @@ function useClock() {
     minute: '2-digit',
     second: '2-digit',
   })
-}
-
-// Load-in: each block rises out of a clipped line box, staggered.
-function Rise({ children, delay = 0, className = '' }) {
-  return (
-    <span className={`block overflow-hidden ${className}`}>
-      <motion.span
-        className="block"
-        initial={{ y: '110%' }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1, delay, ease: EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  )
 }
 
 function FadeUp({ children, delay = 0, className = '' }) {
@@ -68,14 +50,11 @@ function FadeUp({ children, delay = 0, className = '' }) {
 }
 
 export default function Hero() {
-  const { data: profile } = useContent(
-    `*[_type == "profile"][0]{..., "resumeUrl": resumePdf.asset->url}`,
-    profileFixture,
-  )
-  const time = useClock()
+  const { data: profile } = useContent(PROFILE_WITH_RESUME, profileFixture)
 
-  // The headline + glitch are hardcoded and must always render (e.g. before any
-  // Sanity content exists in production); only profile-derived extras are conditional.
+  // The headline, the positioning line and the role cycler are hardcoded and
+  // must always render (while the profile is loading, failed or empty); only
+  // the profile-derived extras below are conditional.
   const p = profile || {}
   const avatar = p.avatar ? imageUrl(p.avatar, 320) : ''
 
@@ -108,16 +87,15 @@ export default function Hero() {
             </span>
             <span className="tabular-nums">
               <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-signal" />
-              local time {time} ET
+              local time <Clock /> ET
             </span>
           </div>
         </FadeUp>
 
-        <div className="flex flex-1 flex-col justify-center py-12">
+        <div className="flex flex-1 flex-col justify-center py-10 sm:py-12">
           <h1 className="relative">
             <span className="sr-only">
-              Hello, I&apos;m Christian Bermeo, your friendly neighborhood developer, engineer,
-              student, dad, AI enthusiast, freelancer, future millionaire, and entrepreneur.
+              Software Engineer Christian Bermeo: full-stack since 2022, currently at PCI.
             </span>
 
             <span aria-hidden="true" className="block">
@@ -144,40 +122,68 @@ export default function Hero() {
             </span>
           </h1>
 
-          <FadeUp delay={0.6} className="mt-8 sm:mt-10">
+          {/* The one line a reader in a hurry needs: title, depth, employer.
+              On phones the title takes its own row so the rest fits on one. */}
+          <FadeUp delay={0.55} className="mt-6 sm:mt-8">
+            <p className="text-base font-medium leading-snug text-text/80 sm:text-xl lg:text-2xl">
+              <span className="block text-xl font-bold text-text sm:inline sm:text-[1em]">
+                Software Engineer
+              </span>
+              <span aria-hidden="true" className="hidden px-2.5 text-accent sm:inline">
+                ·
+              </span>
+              <span className="whitespace-nowrap">full-stack since 2022</span>
+              <span aria-hidden="true" className="px-2.5 text-accent">
+                ·
+              </span>
+              <span className="whitespace-nowrap">
+                currently at{' '}
+                <a
+                  href="https://www.pci.us"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-bold text-text underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                >
+                  PCI <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </span>
+            </p>
+          </FadeUp>
+
+          <FadeUp delay={0.68} className="mt-4 sm:mt-5">
             <p
               aria-hidden="true"
-              className="flex flex-wrap items-baseline gap-x-3 text-xl font-medium text-muted sm:text-3xl"
+              className="flex flex-wrap items-baseline gap-x-3 text-base font-medium text-muted sm:text-xl"
             >
               <span>your friendly neighborhood</span>
-              <span className="display-tight whitespace-nowrap text-3xl text-accent sm:text-5xl">
+              <span className="display-tight text-2xl text-accent sm:text-4xl">
                 <GlitchText words={ROLES} />
               </span>
             </p>
           </FadeUp>
 
-          <div className="mt-12 grid items-end gap-8 md:grid-cols-[1fr_auto]">
+          <div className="mt-10 grid items-end gap-8 sm:mt-12 lg:grid-cols-[1fr_auto]">
             {(p.tagline || p.bio) && (
-              <FadeUp delay={0.75}>
+              <FadeUp delay={0.78}>
                 <p className="max-w-md border-l-2 border-signal pl-4 text-base leading-relaxed text-text/80 sm:text-lg">
                   {p.tagline || p.bio}
                 </p>
               </FadeUp>
             )}
 
-            <FadeUp delay={0.85} className="md:col-start-2">
+            <FadeUp delay={0.88} className="lg:col-start-2">
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[4px_4px_0_0_var(--text)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--text)]"
+                  className={`group ${BUTTON} bg-signal text-ink shadow-[4px_4px_0_0_var(--text)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--text)]`}
                 >
                   get in touch
-                  <FiArrowDownRight className="transition-transform group-hover:rotate-[-45deg]" />
+                  <FiArrowDownRight
+                    aria-hidden="true"
+                    className="transition-transform group-hover:rotate-[-45deg]"
+                  />
                 </a>
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-full border border-text/30 bg-bg/40 px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-text backdrop-blur transition-colors hover:border-text hover:bg-text hover:text-bg"
-                >
+                <a href="#projects" className={OUTLINE_BUTTON}>
                   see the work
                 </a>
                 {p.resumeUrl && (
@@ -185,14 +191,19 @@ export default function Hero() {
                     href={p.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-2 py-3 font-mono text-xs font-medium uppercase tracking-wider text-muted transition-colors hover:text-accent"
+                    className={`group ${OUTLINE_BUTTON}`}
                   >
-                    <FiDownload />
-                    resume
-                    <FiArrowUpRight className="opacity-60" size={13} />
+                    <FiFileText aria-hidden="true" />
+                    resume <span className="sr-only">(PDF, opens in a new tab)</span>
+                    <FiArrowUpRight
+                      aria-hidden="true"
+                      size={14}
+                      className="opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </a>
                 )}
               </div>
+              <SocialLinks socials={p.socials} className="mt-3" />
             </FadeUp>
           </div>
         </div>

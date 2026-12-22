@@ -1,62 +1,68 @@
 import { useEffect, useRef, useState } from 'react'
+import { cursorModeFor } from '../lib/cursor'
+import { useMediaQuery } from '../lib/useMediaQuery'
 
 // Custom cursor for fine pointers only: a signal dot that tracks exactly, plus
 // a lagging ring that swells over interactive elements. Any element with a
 // `data-cursor="label"` attribute turns the ring into a filled badge showing
-// that label (e.g. project cards → "play").
+// that label (e.g. project covers → "play").
 export default function Cursor() {
   const dot = useRef(null)
   const ring = useRef(null)
-  const [enabled, setEnabled] = useState(false)
+  const fine = useMediaQuery('(pointer: fine)')
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const enabled = fine && !reduce
   const [mode, setMode] = useState({ kind: 'idle', label: '' })
 
   useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)').matches
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!fine || reduce) return
-    setEnabled(true)
+    if (!enabled) return
     document.documentElement.classList.add('has-cursor')
 
     const pos = { x: -100, y: -100, rx: -100, ry: -100 }
     let raf = 0
+    let tracking = false
     let shown = false
 
     const show = (v) => {
       if (v === shown) return
       shown = v
-      dot.current && (dot.current.style.opacity = v ? '1' : '0')
-      ring.current && (ring.current.style.opacity = v ? '1' : '0')
+      if (dot.current) dot.current.style.opacity = v ? '1' : '0'
+      if (ring.current) ring.current.style.opacity = v ? '1' : '0'
     }
 
     const loop = () => {
       pos.rx += (pos.x - pos.rx) * 0.2
       pos.ry += (pos.y - pos.ry) * 0.2
+      // Once the ring has caught up there is nothing left to animate, so the
+      // loop stops until the pointer moves again instead of running every
+      // frame for as long as the page is open.
+      const settled = Math.abs(pos.x - pos.rx) < 0.1 && Math.abs(pos.y - pos.ry) < 0.1
+      if (settled) {
+        pos.rx = pos.x
+        pos.ry = pos.y
+      }
       if (dot.current) dot.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`
       if (ring.current) ring.current.style.transform = `translate3d(${pos.rx}px, ${pos.ry}px, 0)`
-      raf = requestAnimationFrame(loop)
+      raf = settled ? 0 : requestAnimationFrame(loop)
     }
 
     const onMove = (e) => {
       pos.x = e.clientX
       pos.y = e.clientY
-      if (!raf) {
+      if (!tracking) {
+        // First sighting: start the ring on the pointer, not flying in from a corner.
+        tracking = true
         pos.rx = pos.x
         pos.ry = pos.y
-        raf = requestAnimationFrame(loop)
       }
+      if (!raf) raf = requestAnimationFrame(loop)
       show(true)
     }
 
     const onOver = (e) => {
-      const t = e.target
       // Iframes swallow pointer events, so the dot would freeze at the edge.
-      if (t.tagName === 'IFRAME') return show(false)
-      const labelled = t.closest?.('[data-cursor]')
-      if (labelled) return setMode({ kind: 'label', label: labelled.dataset.cursor })
-      if (t.closest?.('input, textarea')) return setMode({ kind: 'text', label: '' })
-      if (t.closest?.('a, button, [role="button"], label, select'))
-        return setMode({ kind: 'hover', label: '' })
-      setMode({ kind: 'idle', label: '' })
+      if (e.target.tagName === 'IFRAME') return show(false)
+      setMode(cursorModeFor(e.target))
     }
 
     const onLeave = () => show(false)
@@ -77,7 +83,7 @@ export default function Cursor() {
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
     }
-  }, [])
+  }, [enabled])
 
   if (!enabled) return null
 

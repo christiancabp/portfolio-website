@@ -2,12 +2,19 @@ import { useState } from 'react'
 import { FiMail, FiArrowUpRight, FiArrowRight, FiCheckCircle, FiAlertCircle } from 'react-icons/fi'
 import Section from '../components/Section'
 import Reveal from '../components/Reveal'
+import SocialLinks from '../components/SocialLinks'
 import { useContent } from '../hooks/useContent'
 import { profileFixture } from '../lib/fixtures'
-import { PROFILE } from '../lib/queries'
-import { encode, summarizeFields, diagnoseResponse } from '../lib/netlify'
+import { PROFILE_WITH_RESUME } from '../lib/queries'
+import {
+  HONEYPOT_FIELD,
+  diagnoseResponse,
+  encode,
+  isBotSubmission,
+  summarizeFields,
+} from '../lib/netlify'
 
-const EMPTY = { name: '', email: '', message: '' }
+const EMPTY = { name: '', email: '', message: '', [HONEYPOT_FIELD]: '' }
 
 // Editorial underline fields: no box, just a rule that turns signal on focus.
 const FIELD_CLASSES =
@@ -16,7 +23,7 @@ const FIELD_CLASSES =
 const LABEL_CLASSES = 'block font-mono text-xs uppercase tracking-[0.2em] text-muted'
 
 export default function Contact() {
-  const { data: profile } = useContent(PROFILE, profileFixture)
+  const { data: profile } = useContent(PROFILE_WITH_RESUME, profileFixture)
   const email = profile?.email
 
   const [form, setForm] = useState(EMPTY)
@@ -33,19 +40,23 @@ export default function Contact() {
 
   async function onSubmit(e) {
     e.preventDefault()
+    // A filled honeypot means a bot. Nothing is sent, and it is shown the same
+    // success a person would see, so it learns nothing from the difference.
+    if (isBotSubmission(form)) {
+      setStatus('sent')
+      setForm(EMPTY)
+      return
+    }
+
+    const payload = { 'form-name': 'contact', ...form }
     // Netlify Forms only exist on Netlify's servers. Vite (and even `netlify
     // dev`) 404 the POST. Say so plainly in dev instead of a misleading error.
-    const payload = { 'form-name': 'contact', 'bot-field': '', ...form }
     if (import.meta.env.DEV) {
       console.info('[contact] dev mode, not sent. Field lengths:', summarizeFields(payload))
       setStatus('dev')
       return
     }
 
-    // Diagnostic logging: everything needed to debug a failed submission from
-    // the browser console, without echoing what the visitor typed.
-    console.groupCollapsed('[contact] submitting to Netlify Forms')
-    console.info('POST', `${location.origin}/`, 'fields (lengths):', summarizeFields(payload))
     const started = performance.now()
     setStatus('sending')
     try {
@@ -56,34 +67,30 @@ export default function Contact() {
       })
       const contentType = res.headers.get('content-type') || ''
       const body = (await res.text().catch(() => '')).slice(0, 300)
-      const info = {
-        status: res.status,
-        statusText: res.statusText,
-        ok: res.ok,
-        redirected: res.redirected,
-        url: res.url,
-        contentType,
-        server: res.headers.get('server'),
-        // Netlify's request id: quote this to Netlify support.
-        requestId: res.headers.get('x-nf-request-id'),
-        ms: Math.round(performance.now() - started),
-      }
       const diagnosis = diagnoseResponse({ status: res.status, contentType, body })
-      console.info('response:', info)
-      console.info('body (first 300 chars):', body)
-      console.info('diagnosis:', diagnosis)
-      console.groupEnd()
 
-      if (!res.ok || diagnosis.includes('NOT recorded')) {
-        console.error('[contact] submission failed:', diagnosis, info)
-        throw new Error(diagnosis)
+      if (!diagnosis.ok) {
+        // The one thing logged in production: what is needed to debug a failed
+        // submission from the browser console, without echoing what the
+        // visitor typed.
+        console.error('[contact] submission failed:', diagnosis.message, {
+          reason: diagnosis.reason,
+          status: res.status,
+          redirected: res.redirected,
+          url: res.url,
+          contentType,
+          fields: summarizeFields(payload),
+          // Netlify's request id: quote this to Netlify support.
+          requestId: res.headers.get('x-nf-request-id'),
+          ms: Math.round(performance.now() - started),
+        })
+        setStatus('error')
+        return
       }
-      console.info('[contact] submission accepted', { requestId: info.requestId })
       setStatus('sent')
       setForm(EMPTY)
     } catch (err) {
-      console.groupEnd()
-      console.error('[contact] error:', err)
+      console.error('[contact] network error:', err)
       setStatus('error')
     }
   }
@@ -94,12 +101,12 @@ export default function Contact() {
         <Reveal>
           <div>
             <p className="display-wide text-[clamp(2.2rem,5vw,4.2rem)] leading-[0.92] text-text">
-              Got an idea?
-              <span className="block text-accent">Let&apos;s make it loud.</span>
+              Let&apos;s
+              <span className="block text-accent">talk.</span>
             </p>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
-              Have a project in mind, a question, or just want to connect? Drop me a line. I read
-              every message and usually reply within a day or two.
+              Hiring for a role, have a project, or just want to say hello? Send a message and
+              I&apos;ll get back to you. I read every one and usually reply within a day or two.
             </p>
 
             {email && (
@@ -117,6 +124,8 @@ export default function Contact() {
                 </span>
               </a>
             )}
+
+            <SocialLinks socials={profile?.socials} className="mt-6" />
           </div>
         </Reveal>
 
@@ -125,19 +134,30 @@ export default function Contact() {
             name="contact"
             method="POST"
             data-netlify="true"
-            netlify-honeypot="bot-field"
+            data-netlify-honeypot={HONEYPOT_FIELD}
             onSubmit={onSubmit}
             className="relative border border-border bg-surface p-6 shadow-[10px_10px_0_0_var(--signal)] sm:p-10"
           >
             <input type="hidden" name="form-name" value="contact" />
 
-            {/* Honeypot: hidden from real users, catches bots */}
-            <p className="sr-only" aria-hidden="true">
-              <label>
-                Don&apos;t fill this out if you&apos;re human:
-                <input name="bot-field" tabIndex={-1} autoComplete="off" />
-              </label>
-            </p>
+            {/* Honeypot. Off-screen instead of display:none (bots skip fields
+                that are plainly hidden), out of the tab order and hidden from
+                assistive tech, so no person ever reaches it. */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[-9999px] top-0 h-px w-px overflow-hidden"
+            >
+              <label htmlFor="contact-bot-field">Leave this field empty</label>
+              <input
+                id="contact-bot-field"
+                type="text"
+                name={HONEYPOT_FIELD}
+                value={form[HONEYPOT_FIELD]}
+                onChange={update}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
 
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div>

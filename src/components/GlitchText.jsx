@@ -1,76 +1,78 @@
-import { useEffect, useRef, useState } from 'react'
-import { nextIndex } from '../lib/glitch'
+import { useEffect, useState } from 'react'
+import { buildScramble, nextIndex, scrambleFrame } from '../lib/glitch'
 
-const GLITCH_CHARS = '!<>-_\\/[]{}%=+*^?#'
+const plain = (word) => [...word].map((char) => ({ char, scrambled: false }))
 
 export default function GlitchText({ words, interval = 2400, className = '' }) {
-  const [html, setHtml] = useState(words[0])
-  const idx = useRef(0)
-  const raf = useRef(0)
+  const [cells, setCells] = useState(() => plain(words[0]))
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let index = 0
     let current = words[0]
-    let cancelled = false
+    let raf = 0
 
     function scrambleTo(next) {
-      const length = Math.max(current.length, next.length)
-      const queue = []
-      for (let i = 0; i < length; i++) {
-        const start = Math.floor(Math.random() * 20)
-        const end = start + 10 + Math.floor(Math.random() * 20)
-        queue.push({ from: current[i] || '', to: next[i] || '', start, end, char: '' })
-      }
+      const queue = buildScramble(current, next)
       let frame = 0
       const run = () => {
-        if (cancelled) return
-        let out = ''
-        let done = 0
-        for (const q of queue) {
-          if (frame >= q.end) {
-            done++
-            out += q.to
-          } else if (frame >= q.start) {
-            if (!q.char || Math.random() < 0.28) {
-              q.char = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
-            }
-            out += `<span class="text-accent/60">${q.char}</span>`
-          } else {
-            out += q.from
-          }
-        }
-        setHtml(out)
-        if (done < queue.length) {
-          frame++
-          raf.current = requestAnimationFrame(run)
-        } else {
+        const { cells: shown, done } = scrambleFrame(queue, frame)
+        setCells(shown)
+        if (done) {
           current = next
+        } else {
+          frame++
+          raf = requestAnimationFrame(run)
         }
       }
       run()
     }
 
     function cycle() {
-      idx.current = nextIndex(idx.current, words.length)
-      const next = words[idx.current]
+      index = nextIndex(index, words.length)
+      const next = words[index]
       if (reduce) {
-        setHtml(next)
+        setCells(plain(next))
         current = next
       } else {
+        // A scramble still running (a long word on a slow frame rate) is
+        // replaced, not raced.
+        cancelAnimationFrame(raf)
         scrambleTo(next)
       }
     }
 
     const timer = setInterval(cycle, interval)
     return () => {
-      cancelled = true
       clearInterval(timer)
-      cancelAnimationFrame(raf.current)
+      cancelAnimationFrame(raf)
     }
   }, [words, interval])
 
   // Decorative/animated; the accessible sentence lives in the Hero's sr-only copy.
+  //
+  // The box is sized by an invisible copy of every word stacked in one grid
+  // cell, so it is always as wide as the longest word and one line tall. The
+  // live text is positioned on top and takes no part in layout: changing or
+  // scrambling the word can never move anything around it.
   return (
-    <span aria-hidden="true" className={className} dangerouslySetInnerHTML={{ __html: html }} />
+    <span aria-hidden="true" className={`relative inline-grid whitespace-nowrap ${className}`}>
+      {words.map((word) => (
+        <span key={word} className="invisible col-start-1 row-start-1">
+          {word}
+        </span>
+      ))}
+      <span data-glitch-live className="absolute left-0 top-0">
+        {cells.map((cell, i) =>
+          cell.scrambled ? (
+            <span key={i} className="text-accent/60">
+              {cell.char}
+            </span>
+          ) : (
+            cell.char
+          ),
+        )}
+      </span>
+    </span>
   )
 }

@@ -1,7 +1,8 @@
 import { FiGithub, FiLinkedin, FiTwitter, FiLink, FiMail, FiArrowUp } from 'react-icons/fi'
 import { useContent } from '../hooks/useContent'
 import { profileFixture } from '../lib/fixtures'
-import { PROFILE } from '../lib/queries'
+import { PROFILE_WITH_RESUME } from '../lib/queries'
+import { socialLinks } from '../lib/socials'
 
 const PLATFORM_ICONS = {
   github: FiGithub,
@@ -10,14 +11,10 @@ const PLATFORM_ICONS = {
   x: FiTwitter,
 }
 
-function iconFor(platform) {
-  return PLATFORM_ICONS[(platform || '').toLowerCase()] || FiLink
-}
-
 export default function Footer() {
-  const { data: profile } = useContent(PROFILE, profileFixture)
+  const { data: profile } = useContent(PROFILE_WITH_RESUME, profileFixture)
   const { name, email, socials } = profile || {}
-  const links = Array.isArray(socials) ? socials.filter((s) => s?.url) : []
+  const links = socialLinks(socials)
 
   return (
     <footer className="relative overflow-hidden border-t border-border">
@@ -45,19 +42,18 @@ export default function Footer() {
         <div className="flex items-center gap-2">
           {links.length > 0 && (
             <ul className="flex items-center gap-2">
-              {links.map((social, i) => {
-                const Icon = iconFor(social.platform)
-                const label = social.platform || 'link'
+              {links.map((link) => {
+                const Icon = PLATFORM_ICONS[link.platform] || FiLink
                 return (
-                  <li key={social.url || i}>
+                  <li key={link.url}>
                     <a
-                      href={social.url}
+                      href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={label}
+                      aria-label={`${link.label} profile (opens in a new tab)`}
                       className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-signal hover:bg-signal hover:text-ink"
                     >
-                      <Icon size={18} />
+                      <Icon aria-hidden="true" size={18} />
                     </a>
                   </li>
                 )
@@ -85,7 +81,10 @@ export default function Footer() {
 
       <div className="border-t border-border">
         <p className="mx-auto flex w-full max-w-6xl justify-between px-5 py-5 font-mono text-xs tracking-wide text-muted sm:px-8">
-          <span>© 2026{name ? ` ${name}` : ''}</span>
+          <span>
+            © {new Date().getFullYear()}
+            {name ? ` ${name}` : ''}
+          </span>
           <span>built with react + glsl</span>
         </p>
       </div>

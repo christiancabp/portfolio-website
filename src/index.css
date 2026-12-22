@@ -88,10 +88,6 @@ body {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--text);
 }
-.text-outline-muted {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border);
-}
 
 /* Film-grain overlay: a static SVG turbulence tile — zero runtime cost, but it
    kills the flat "template" look of solid fills. */
@@ -200,6 +196,10 @@ html.has-cursor iframe {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* In-page links and deep links jump instead of gliding. */
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
