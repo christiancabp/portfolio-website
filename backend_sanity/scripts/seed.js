@@ -91,7 +91,7 @@ async function run() {
     },
 
     // Education
-    {_id: 'edu-njit', _type: 'education', school: 'New Jersey Institute of Technology (NJIT)', degree: 'B.S.', field: 'Computer Science', startDate: '2026-09-01', endDate: '2029-05-01', description: 'Completing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.'},
+    {_id: 'edu-njit', _type: 'education', school: 'New Jersey Institute of Technology (NJIT)', degree: 'B.S.', field: 'Computer Science', startDate: '2026-09-01', endDate: '2029-05-01', description: 'Pursuing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.'},
     {_id: 'edu-lagcc', _type: 'education', school: 'LaGuardia Community College (LAGCC)', degree: 'A.S.', field: 'Computer Science', endDate: '2026-05-01', description: 'Focus on Computer Science.'},
 
     // Projects. `featured: false` marks a project as secondary; a missing

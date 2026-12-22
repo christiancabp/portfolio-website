@@ -52,19 +52,12 @@ describe('diagnoseResponse', () => {
     expect(r.message).toMatch(/static hosting/i)
   })
 
-  it('catches a 200 that is really the SPA shell', () => {
-    const r = diagnoseResponse({
-      status: 200,
-      contentType: 'text/html; charset=UTF-8',
-      body: '<!doctype html><div id="root"></div>',
-    })
-    expect(r).toMatchObject({ ok: false, reason: 'app-shell' })
-  })
-
   it('treats a plain 2xx as accepted', () => {
-    expect(
-      diagnoseResponse({ status: 200, contentType: 'text/html', body: '<p>Thank you!</p>' }),
-    ).toEqual({ ok: true, reason: 'accepted', message: 'Accepted by Netlify Forms.' })
+    expect(diagnoseResponse({ status: 200 })).toEqual({
+      ok: true,
+      reason: 'accepted',
+      message: 'Accepted by Netlify Forms.',
+    })
   })
 
   it('reports a server error and any other status as failures', () => {

@@ -14,8 +14,8 @@
 //     npx sanity exec scripts/cleanup-legacy.js --with-user-token -- --apply
 //
 // Deleting is permanent, and deleting an asset document also removes its file
-// from cdn.sanity.io. To keep a private copy first (it contains other people's
-// contact details, so store it outside this repository):
+// from cdn.sanity.io. To keep a private copy first (store it outside this
+// repository; a dataset export never belongs in a public repo):
 //     npx sanity dataset export production /path/outside/the/repo/backup.tar.gz
 import {getCliClient} from 'sanity/cli'
 
@@ -93,7 +93,7 @@ function report(docs, split) {
   const byType = {}
   for (const doc of docs) (byType[doc._type] ||= []).push(doc._id)
 
-  // Ids and types only: the old contact documents hold other people's details.
+  // Ids and types only, never document contents.
   console.log(`\nRetired documents: ${docs.length}`)
   for (const type of LEGACY_TYPES) {
     const ids = byType[type] || []

@@ -96,12 +96,9 @@ describe('Contact form honeypot', () => {
 
   it('reports a failure when Netlify did not record the submission', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
-    // The SPA redirect answering with the app shell: a 200 that is not a success.
+    // No form named "contact" on this deploy: Netlify answers the POST with a 404.
     fetch.mockResolvedValue(
-      new Response('<div id="root"></div>', {
-        status: 200,
-        headers: { 'content-type': 'text/html' },
-      }),
+      new Response('Not Found', { status: 404, headers: { 'content-type': 'text/html' } }),
     )
     const user = userEvent.setup()
     render(<Contact />)

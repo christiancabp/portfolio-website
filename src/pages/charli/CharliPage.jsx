@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { motion } from 'motion/react'
 import Rise from '../../components/Rise'
 import { FiArrowLeft, FiArrowUpRight, FiLock } from 'react-icons/fi'
@@ -14,6 +15,7 @@ import EngineerBrief from './EngineerBrief'
 import Horizon from './Horizon'
 import Topology from './Topology'
 import { CAPABILITIES, STATS } from './content'
+import { watchHash } from '../../lib/hashScroll'
 
 // Case study for CHARLI. The repo is private (it maps a real family's house),
 // so this page tells the story instead of linking to the code. It has two
@@ -62,13 +64,19 @@ function TopBar() {
 }
 
 export default function CharliPage() {
+  // Land on #engineering and the other anchors when the page is opened from a link.
+  useLayoutEffect(() => watchHash(), [])
+
   return (
     <div className="min-h-screen overflow-x-clip bg-bg text-text">
       <ScrollProgress />
       <TopBar />
       <main>
         {/* Hero: the pitch beside a live chat. */}
-        <header className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 md:pt-40 lg:grid-cols-[1.25fr_1fr]">
+        <header
+          id="hero"
+          className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 md:pt-40 lg:grid-cols-[1.25fr_1fr]"
+        >
           {/* @container: the title sizes to this column (cqi), since Anybody's wide axis
               makes "C.H.A.R.L.I." about 7.7× its font size across. */}
           <div className="@container min-w-0">
@@ -178,9 +186,9 @@ export default function CharliPage() {
           <Reveal>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted">
               One brain, many ways to reach it. CHARLI lives on a Mac mini at home, the center of
-              its workspace: its memory, its tools and its connection to the house. The family talks
-              to it from their phones, the desk, or any room, and CHARLI talks to the house through
-              a single, carefully guarded door.
+              its workspace: its memory, its tools and its connection to the house. The family texts
+              it from their phones or talks to it at the desk, voice in each room goes through the
+              house hub, and CHARLI talks to the house through a single, carefully guarded door.
             </p>
           </Reveal>
           <Topology />

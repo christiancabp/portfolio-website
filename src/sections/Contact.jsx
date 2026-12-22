@@ -66,8 +66,7 @@ export default function Contact() {
         body: encode(payload),
       })
       const contentType = res.headers.get('content-type') || ''
-      const body = (await res.text().catch(() => '')).slice(0, 300)
-      const diagnosis = diagnoseResponse({ status: res.status, contentType, body })
+      const diagnosis = diagnoseResponse({ status: res.status })
 
       if (!diagnosis.ok) {
         // The one thing logged in production: what is needed to debug a failed

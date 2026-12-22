@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   APPROVAL_PATH,
   CAPABILITIES,
+  APPS,
   CHANNELS,
   CHAT,
   DECISIONS,
@@ -24,7 +25,8 @@ const textOf = (item) => (typeof item === 'string' ? item : item.text)
 
 describe('counts on the page come from its data', () => {
   it('counts the chat apps it names, everywhere it names them', () => {
-    expect(stat('chat apps').value).toBe(String(CHANNELS.length))
+    expect(stat('chat apps').value).toBe(String(APPS.length))
+    for (const app of APPS) expect(textOf(HORIZON[0].items[0])).toContain(app)
     const places = [
       CAPABILITIES[0].body,
       NODES.find((n) => n.id === 'phones').sub,
@@ -45,7 +47,7 @@ describe('counts on the page come from its data', () => {
     expect(fact('tiers').value).toBe(String(POLICY_TIERS.length))
 
     const ci = DECISIONS.find((d) => d.title.startsWith('Tested'))
-    expect(ci.body).toContain(`${FACTS.tests} tests in ${FACTS.suites} suites`)
+    expect(ci.body).toContain(`${FACTS.suites} suites`)
     expect(LESSONS.some((l) => l.incident.includes(FACTS.conflictErrors))).toBe(true)
   })
 

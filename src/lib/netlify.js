@@ -24,14 +24,11 @@ export function summarizeFields(data) {
 /**
  * What a Netlify Forms response means: `ok` says whether the submission was
  * recorded, `reason` is a stable code to branch on, and `message` is the
- * explanation for a person reading the console. `body` is the start of the
- * response text.
+ * explanation for a person reading the console. The status alone decides:
+ * the site has no catch-all redirect, so a POST that Netlify Forms does not
+ * take is answered with an error status, never with a page.
  */
-export function diagnoseResponse({ status, contentType = '', body = '' }) {
-  const html = contentType.includes('text/html')
-  // The SPA redirect (/* → /index.html) answered instead of Netlify Forms.
-  const isAppShell = html && body.includes('id="root"')
-
+export function diagnoseResponse({ status }) {
   if (status === 404) {
     return {
       ok: false,
@@ -46,14 +43,6 @@ export function diagnoseResponse({ status, contentType = '', body = '' }) {
       reason: 'static-hosting',
       message:
         'POST not allowed: the request reached static hosting, not Netlify Forms. Form detection is likely off, or the form was not in the built HTML.',
-    }
-  }
-  if (status >= 200 && status < 300 && isAppShell) {
-    return {
-      ok: false,
-      reason: 'app-shell',
-      message:
-        'Got the app shell (index.html) back, so the POST was served by the SPA redirect instead of Netlify Forms. The submission was probably not recorded.',
     }
   }
   if (status >= 200 && status < 300) {

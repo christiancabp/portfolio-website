@@ -52,7 +52,9 @@ export default function ChatDemo() {
         {/* Messages, pinned to the bottom like a real chat */}
         <div
           aria-hidden="true"
-          className="flex h-[25rem] flex-col justify-end gap-2.5 overflow-hidden px-3.5 py-4"
+          // Reduced motion shows the whole conversation at once, so let it grow
+          // instead of clipping the first message on narrow phones.
+          className={`flex flex-col justify-end gap-2.5 overflow-hidden px-3.5 py-4 ${reduce ? 'min-h-[25rem]' : 'h-[25rem]'}`}
         >
           <AnimatePresence initial={false} mode="popLayout">
             {CHAT.slice(0, shown).map((m, i) => (

@@ -49,7 +49,7 @@ Notes on `work`:
 
 - `position` is the order on the site (1 shows first, as P/01). Projects without one go last.
 - `featured` separates main projects from secondary ones (early experiments, course exercises). **A missing value counts as featured**, so a document that predates the field keeps its place until someone sets it to off.
-- `status` is an optional short label shown as a badge on the card, such as "In development". Leave it empty for finished work.
+- `status` is an optional short label shown as a badge on the card, such as "In development". Setting it also changes what the card does: it links to the site in a new tab ("visit site") instead of opening the live-preview modal. Leave it empty for finished work.
 - `projectLink` is a deployed site (`https://…`) or a same-site path (`/charli`); a same-site path makes the card link to a case-study page.
 
 ### Gone from the old (Studio v2) content model
@@ -60,7 +60,7 @@ The previous content model — `works`, `abouts` (as a distinct type from today'
 - `contact` (the write-only document type the old Footer form used to `client.create()` into) is gone; the current contact form uses Netlify Forms instead (see root `CLAUDE.md`).
 - `experiences`/`workExperience` was replaced by the flat `experience` document type above.
 
-**No data migration was performed** as part of this schema migration — only the schema/config code changed. Old v2 documents of the removed types, and the images uploaded for them, stay in the public `production` dataset until they are deleted: no current schema type addresses them and the site never queries them, but anyone can read them through the API. `scripts/cleanup-legacy.js` (below) lists and removes them.
+**No data migration was performed** as part of this schema migration — only the schema/config code changed. Old v2 documents of the removed types, and the images uploaded for them, stay in the `production` dataset until they are deleted: no current schema type addresses them and the site never queries them. `scripts/cleanup-legacy.js` (below) lists and removes them.
 
 ## Scripts (`scripts/`)
 
@@ -84,15 +84,15 @@ npx sanity exec scripts/cleanup-legacy.js --with-user-token            # dry run
 npx sanity exec scripts/cleanup-legacy.js --with-user-token -- --apply # deletes
 ```
 
-The dataset is public, so the old site's documents and uploads stay readable by anyone until they are deleted. The script:
+The script:
 
-1. Lists every document of the retired plural types (`works`, `abouts`, `experiences`, `skills`, `testimonials`, `brands`, `contact`) and every image or file asset that no remaining document references. It prints ids, types, file names and sizes only, never document contents (the old `contact` documents hold other people's names and email addresses).
+1. Lists every document of the retired plural types (`works`, `abouts`, `experiences`, `skills`, `testimonials`, `brands`, `contact`) and every image or file asset that no remaining document references. It prints ids, types, file names and sizes only, never document contents.
 2. With `--apply`, deletes those documents in one transaction, then asks the dataset again for assets with no referrer at all and deletes those. Deleting the asset document is what removes the file from `cdn.sanity.io`.
 3. Ends by checking that no retired document or unreferenced asset is left and that the count of every current type is the same as before.
 
 What keeps it away from current content: it selects documents by the seven retired type names only; it stops before deleting anything if a document of any other type references a retired document; and an asset is removed only when nothing references it, so one reference from a current document (or from a type the script does not know) keeps it. `--apply` without a token stops with a message, and any argument other than `--apply` is rejected instead of ignored.
 
-Note that "unreferenced" includes an image uploaded to the Studio and not yet used in a document. Deleting is permanent. To keep a private copy first, export the dataset to a path **outside this repository** (the export contains third parties' contact details):
+Note that "unreferenced" includes an image uploaded to the Studio and not yet used in a document. Deleting is permanent. To keep a private copy first, export the dataset to a path **outside this repository** (a dataset export never belongs in a public repo):
 
 ```bash
 npx sanity dataset export production /path/outside/the/repo/backup.tar.gz

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchQuery } from '../lib/sanity'
 import { deferred } from '../test/deferred'
 import { useContent } from './useContent'
-import { clearQueryCache } from './useSanity'
+import { clearQueryCache, listenerCount } from './useSanity'
 
 const snapshot = vi.hoisted(() => ({}))
 vi.mock('virtual:content-snapshot', () => ({ default: snapshot }))
@@ -198,20 +198,18 @@ describe('useContent without a snapshot', () => {
     expect(result.current.data).toEqual([{ name: 'From the second query' }])
   })
 
-  it('takes a response that arrives after unmount without touching the component', async () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+  it('unsubscribes on unmount, so a late response has no component to update', async () => {
     const request = deferred()
     fetchQuery.mockReturnValue(request.promise)
 
-    const { result, unmount } = renderHook(() => useContent(QUERY, FIXTURE))
-    const lastRender = result.current
+    const { unmount } = renderHook(() => useContent(QUERY, FIXTURE))
+    expect(listenerCount(QUERY)).toBe(1)
     unmount()
+    expect(listenerCount(QUERY)).toBe(0)
+
     request.resolve([{ title: 'Late' }])
     await settle()
-
-    expect(result.current).toBe(lastRender)
-    expect(consoleError).not.toHaveBeenCalled()
-    consoleError.mockRestore()
+    expect(listenerCount(QUERY)).toBe(0)
   })
 })
 

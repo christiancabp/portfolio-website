@@ -170,18 +170,21 @@ describe('watchHash', () => {
     expect(section.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
   })
 
-  it('stops re-pinning as soon as the visitor scrolls, taps or types', () => {
-    window.history.replaceState(null, '', '/#projects')
-    watch({ navigationType: 'navigate' })
-    const [observer] = observers
-    observer.fire(0)
+  it.each(['wheel', 'touchstart', 'pointerdown', 'keydown'])(
+    'stops re-pinning as soon as the visitor acts (%s)',
+    (userEvent) => {
+      window.history.replaceState(null, '', '/#projects')
+      watch({ navigationType: 'navigate' })
+      const [observer] = observers
+      observer.fire(0)
 
-    window.dispatchEvent(new Event('wheel'))
+      window.dispatchEvent(new Event(userEvent))
 
-    expect(observer.disconnect).toHaveBeenCalled()
-    observer.fire(1200)
-    expect(section.scrollIntoView).toHaveBeenCalledTimes(1)
-  })
+      expect(observer.disconnect).toHaveBeenCalled()
+      observer.fire(1200)
+      expect(section.scrollIntoView).toHaveBeenCalledTimes(1)
+    },
+  )
 
   it('stops re-pinning once the loaded page has had time to settle', async () => {
     window.history.replaceState(null, '', '/#projects')

@@ -57,8 +57,12 @@ describe('GlitchText', () => {
     const { container } = render(<GlitchText words={WORDS} interval={1000} />)
 
     act(() => vi.advanceTimersByTime(1000))
+    // Mid-scramble: positions that have not settled yet render as dimmed symbols.
+    act(() => vi.advanceTimersByTime(100))
+    expect(live(container).querySelector('span')).not.toBeNull()
     // Every position has settled within 50 frames; fake timers run them at 16 ms.
-    act(() => vi.advanceTimersByTime(900))
+    // Stop short of the next interval tick, which would start another scramble.
+    act(() => vi.advanceTimersByTime(800))
 
     expect(live(container)).toHaveTextContent('dad')
     expect(live(container).querySelector('span')).toBeNull()

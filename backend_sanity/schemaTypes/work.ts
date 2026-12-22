@@ -23,7 +23,7 @@ export default defineType({
       name: 'status',
       type: 'string',
       description:
-        'Optional short label shown as a small badge on the card, such as "In development". Leave empty for finished work.',
+        'Optional short label shown as a small badge on the card, such as "In development". A project with a status links to its site in a new tab instead of opening the live preview. Leave empty for finished work.',
     }),
     defineField({name: 'description', type: 'text', rows: 3}),
     defineField({name: 'image', type: 'image', options: {hotspot: true}}),

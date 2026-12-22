@@ -1,8 +1,22 @@
+// Links come from the CMS: only web, mail and same-site addresses may become
+// an href or an iframe src, so a javascript: or data: URL never reaches the
+// page. A backslash or control character is refused too, because browsers
+// resolve "/\\host" and "/<tab>/host" as another site.
+export function safeUrl(value) {
+  if (typeof value !== 'string') return ''
+  const url = value.trim()
+  // eslint-disable-next-line no-control-regex
+  if (/[\\\u0000-\u001f]/.test(url)) return ''
+  if (/^(https?:\/\/|mailto:)/i.test(url)) return url
+  if (url.startsWith('/') && !url.startsWith('//')) return url
+  return ''
+}
+
 // A project's projectLink is either a deployed site (opened in the live-preview
 // modal) or a same-site path like "/charli": a case-study page for work whose
 // code is private. "//host" is protocol-relative, so it counts as external.
 export function isCaseStudyLink(link) {
-  return typeof link === 'string' && link.startsWith('/') && !link.startsWith('//')
+  return safeUrl(link).startsWith('/')
 }
 
 /**
@@ -18,7 +32,7 @@ export function isCaseStudyLink(link) {
  * accessible name of the control.
  */
 export function primaryAction(project) {
-  const link = project?.projectLink
+  const link = safeUrl(project?.projectLink)
   if (!link) return null
   const title = project.title || 'project'
 

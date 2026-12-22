@@ -23,8 +23,8 @@ export default function Horizon() {
 
       <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
         {HORIZON.map((stage, i) => (
-          <Reveal key={stage.stage} delay={i * 0.12}>
-            <li>
+          <li key={stage.stage}>
+            <Reveal delay={i * 0.12}>
               <span
                 aria-hidden="true"
                 className={`relative block h-4 w-4 rounded-full border-2 ${
@@ -37,9 +37,7 @@ export default function Horizon() {
               </span>
               <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-accent">
                 {stage.stage}
-                {!stage.live && (
-                  <span className="ml-3 tracking-normal text-muted">planned, not built yet</span>
-                )}
+                {!stage.live && <span className="ml-3 tracking-normal text-muted">planned</span>}
               </p>
 
               {stage.feature && (
@@ -79,8 +77,8 @@ export default function Horizon() {
                   </li>
                 ))}
               </ul>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
       </ol>
     </div>

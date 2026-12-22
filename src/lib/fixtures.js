@@ -163,7 +163,7 @@ export const educationFixture = [
     startDate: '2026-09-01',
     endDate: '2029-05-01',
     description:
-      'Completing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.',
+      'Pursuing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.',
     logo: null,
   },
   {

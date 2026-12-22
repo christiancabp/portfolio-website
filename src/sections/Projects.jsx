@@ -264,9 +264,7 @@ function ExperimentCard({ project, number, onPreview }) {
           )}
         </h4>
         {project.description && (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
-            {project.description}
-          </p>
+          <p className="mt-1.5 text-sm leading-snug text-muted">{project.description}</p>
         )}
         <Tags tags={tags} className="mt-2" />
 

@@ -10,12 +10,11 @@
 # catch-all to serve. Any other path gets dist/404.html (from public/404.html)
 # with a real 404 status, which Netlify does by itself when that file exists.
 
-# Vite fingerprints everything under /assets/ (JS, CSS, fonts), so a file name
-# never changes content and can be cached for a year.
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+# No long-lived Cache-Control for /assets/* on purpose. Netlify applies a
+# path's headers to 404 responses too, so a year-long "immutable" rule would
+# also pin the 404 for an asset that is missing during a deploy or rollback,
+# and the page would stay blank for whoever cached it. The host default
+# (revalidate with an ETag) costs one cheap 304 per file.
 
 # Baseline security headers. The Content-Security-Policy only restricts who may
 # frame this site. It deliberately has no script-src or default-src: the pages

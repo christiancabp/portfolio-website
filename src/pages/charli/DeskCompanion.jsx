@@ -76,7 +76,7 @@ function Screen() {
             />
           </div>
 
-          <div className="relative mt-4 h-12 px-6 text-center" aria-live="off">
+          <div className="relative mt-4 min-h-12 px-6 text-center" aria-live="off">
             <AnimatePresence mode="wait">
               <motion.div
                 key={state.id}
@@ -196,8 +196,8 @@ export default function DeskCompanion() {
           </Reveal>
           <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
             {HUB_FEATURES.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.06}>
-                <li>
+              <li key={f.title}>
+                <Reveal delay={i * 0.06}>
                   <h3 className="font-semibold text-text">
                     <span aria-hidden="true" className="mr-2 font-mono text-xs text-accent">
                       0{i + 1}
@@ -205,8 +205,8 @@ export default function DeskCompanion() {
                     {f.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.body}</p>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
           </ul>
         </div>

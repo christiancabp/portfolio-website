@@ -1,10 +1,22 @@
 // Layout rules for the Projects section, kept apart from the markup so they
 // can be tested as plain data.
+import { safeUrl } from './links'
 
 // `featured` is opt-out: a project with no value is featured, so content
 // written before the field existed keeps its place.
+// A link the allowlist refuses is dropped here, once, so no card or modal
+// below ever renders it.
+function withSafeLinks(project) {
+  if (!project) return project
+  const safe = { ...project }
+  for (const field of ['projectLink', 'codeLink']) {
+    if (field in safe) safe[field] = safeUrl(safe[field])
+  }
+  return safe
+}
+
 export function splitProjects(projects) {
-  const all = Array.isArray(projects) ? projects : []
+  const all = (Array.isArray(projects) ? projects : []).map(withSafeLinks)
   return {
     featured: all.filter((project) => project?.featured !== false),
     experiments: all.filter((project) => project?.featured === false),

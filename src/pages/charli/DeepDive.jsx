@@ -59,8 +59,8 @@ export default function DeepDive() {
         </Reveal>
         <ol className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
           {DECISIONS.map((d, i) => (
-            <Reveal key={d.title} delay={(i % 2) * 0.06}>
-              <li className="flex gap-4">
+            <li key={d.title}>
+              <Reveal delay={(i % 2) * 0.06} className="flex gap-4">
                 <span
                   aria-hidden="true"
                   className="display-wide text-outline w-16 shrink-0 text-4xl leading-[0.8]"
@@ -71,8 +71,8 @@ export default function DeepDive() {
                   <p className="font-semibold leading-snug text-text">{d.title}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{d.body}</p>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </div>

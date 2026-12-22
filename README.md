@@ -62,7 +62,7 @@ Images stored in Sanity go through `imageUrl()` and `imageSrcSet()` in `src/lib/
 
 ### Projects
 
-A project (`work` document) whose `projectLink` is a same-site path such as `/charli` renders as a case-study card that navigates there. Any other link opens the deployed site in a preview modal. Two optional fields shape the list: `featured` (set to `false` for a secondary project such as a course exercise; a missing value counts as featured) and `status` (a short badge such as "In development").
+A project (`work` document) whose `projectLink` is a same-site path such as `/charli` renders as a case-study card that navigates there. Any other link opens the deployed site in a preview modal, unless the project has a `status`: then the card links to the site in a new tab. Two optional fields shape the list: `featured` (set to `false` for a secondary project such as a course exercise; a missing value counts as featured) and `status` (a short badge such as "In development").
 
 ### Theme
 
@@ -74,14 +74,14 @@ Dark mode is a `.dark` class on `<html>`. Colours are CSS custom properties rede
 
 ## Decisions and their costs
 
-- **Raw WebGL for the hero, not Three.js.** The halftone field is one fragment shader on one triangle, so it adds a few kilobytes instead of a 3D library. It pauses when off screen or in a hidden tab and draws a single still frame under reduced motion. The cost is hand-written shader set-up and no scene abstractions to lean on.
+- **Raw WebGL for the hero, not Three.js.** The halftone field is two small fragment shaders (a per-cell noise pass into a texture, then a dot pass) on one full-screen triangle, so it adds a few kilobytes instead of a 3D library. It pauses when off screen or in a hidden tab and draws a single still frame under reduced motion. The cost is hand-written shader set-up and no scene abstractions to lean on.
 - **Real HTML pages, not a router.** Each page has its own metadata, and a wrong address is a real 404. The cost is duplication: the theme script exists in three HTML files and has to be kept identical by hand.
 - **CMS content fetched at build and again in the browser.** Text is in the HTML for crawlers and on screen at first paint, and content edits still show up without a deploy. The cost is two code paths to keep honest, and a `<noscript>` copy and JSON-LD that are only as fresh as the last build.
 - **Design tokens as CSS variables.** One set of utility classes serves both themes. The cost is that `--accent` (safe for text) and `--signal` (a fill, always with dark text) are a convention the code has to follow, not something the tooling enforces.
 
 ## Known limitations
 
-- The Sanity dataset is public by design, so anything stored in it can be read by anyone who has the project id, including content the site no longer shows. `backend_sanity/scripts/cleanup-legacy.js` removes what the previous version of the site left behind (see below).
+- The Sanity dataset is public by design: the site reads it without a token, so nothing private belongs in it. `backend_sanity/scripts/cleanup-legacy.js` removes the documents and uploads of retired content types (see below).
 - Nothing in this repository rebuilds the site when content changes. Until the next deploy, the `<noscript>` copy and the JSON-LD describe the content as of the last build.
 - The response headers do not include a `script-src` or `default-src` content security policy. The pages carry an inline theme script, read from Sanity's API and image CDN, and embed other sites' project previews, and a policy covering all of that cannot be tested before it is live.
 - The project preview modal embeds each project's deployed site in an iframe, so a preview works only while that site allows being framed.
@@ -139,7 +139,7 @@ npx sanity exec scripts/cleanup-legacy.js --with-user-token -- --apply  # delete
 
 `netlify.toml` sets the build command (`npm run build`), the publish directory (`dist`), Node 20 and the response headers:
 
-- `/assets/*` (file names fingerprinted by Vite) is cached for a year as `immutable`.
+- `/assets/*` keeps the host's default caching (revalidate with an ETag). A year-long `immutable` rule was left out because Netlify applies a path's headers to 404 responses too, which could pin a missing asset's 404 in a cache.
 - Every response carries `X-Content-Type-Options: nosniff`, a `Referrer-Policy`, a `Permissions-Policy` that turns off camera, microphone, geolocation, payment and USB, and frame protection (`X-Frame-Options: SAMEORIGIN` and `Content-Security-Policy: frame-ancestors 'self'`).
 
 There are no redirect rules. `public/404.html` is copied to `dist/`, and Netlify serves it with a 404 status for any path that is not a file. `public/sitemap.xml` lists both pages and `public/robots.txt` points to it.

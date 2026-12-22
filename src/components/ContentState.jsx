@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 const SKELETON_ROWS = [0, 1, 2]
 
 /**
@@ -7,9 +9,18 @@ const SKELETON_ROWS = [0, 1, 2]
  * Renders nothing for 'ready'.
  */
 export default function ContentState({ status, noun = 'content', onRetry }) {
+  // Retrying swaps the error panel (and its button) for the skeleton. Focus
+  // moves to this wrapper first, which stays mounted across both states, so a
+  // keyboard user is still in the section when the result arrives.
+  const wrap = useRef(null)
+  const retry = () => {
+    wrap.current?.focus()
+    onRetry()
+  }
+
   if (status === 'loading') {
     return (
-      <div role="status">
+      <div ref={wrap} tabIndex={-1} role="status" className="focus:outline-none">
         <span className="sr-only">Loading {noun}…</span>
         {/* Ledger-row ghosts, the same rail + body shape as TimelineEntry. */}
         <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
@@ -39,7 +50,12 @@ export default function ContentState({ status, noun = 'content', onRetry }) {
 
   if (status === 'error') {
     return (
-      <div role="alert" className="border border-border bg-surface p-6 sm:p-8">
+      <div
+        ref={wrap}
+        tabIndex={-1}
+        role="alert"
+        className="border border-border bg-surface p-6 focus:outline-none sm:p-8"
+      >
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
           <span aria-hidden="true">/ </span>couldn't load {noun}
         </p>
@@ -49,7 +65,7 @@ export default function ContentState({ status, noun = 'content', onRetry }) {
         {onRetry && (
           <button
             type="button"
-            onClick={onRetry}
+            onClick={retry}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[4px_4px_0_0_var(--text)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             Retry

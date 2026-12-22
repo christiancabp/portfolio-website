@@ -28,8 +28,9 @@ export const FACTS = {
   conflictErrors: '~15,000',
 }
 
-// The chat apps CHARLI answers on today.
+// The chat apps CHARLI answers on today, and every app it can be messaged from.
 export const CHANNELS = ['WhatsApp', 'Telegram']
+export const APPS = [...CHANNELS, 'an iPhone app']
 
 // The tiers of the policy file, in the order it evaluates them.
 export const POLICY_TIERS = ['allow', 'approve', 'deny']
@@ -37,7 +38,7 @@ export const POLICY_TIERS = ['allow', 'approve', 'deny']
 export const STATS = [
   { value: FACTS.liveSince, label: 'live since' },
   { value: '24/7', label: 'camera recording' },
-  { value: String(CHANNELS.length), label: 'chat apps it answers on' },
+  { value: String(APPS.length), label: 'chat apps it answers on' },
   { value: FACTS.tests, label: 'automated tests' },
 ]
 
@@ -99,7 +100,7 @@ export const NODES = [
   { id: 'local', label: 'Local AI', sub: 'models at home', icon: FiServer, live: true },
   { id: 'house', label: 'Smart house hub', sub: 'Home Assistant', icon: FiHome, live: true },
   { id: 'cameras', label: 'Cameras', sub: 'recording 24/7', icon: FiVideo, live: true },
-  { id: 'devices', label: 'Lights & devices', sub: 'parent-approved', icon: FiSliders, live: true },
+  { id: 'devices', label: 'Lights & devices', sub: 'guarded control', icon: FiSliders, live: true },
   { id: 'solar', label: 'Solar panels', sub: 'energy readings', icon: FiSun, live: true },
 ]
 
@@ -144,7 +145,7 @@ export const LAYOUTS = {
   tall: {
     viewBox: '0 0 344 662',
     axis: 'y',
-    node: { w: 154, h: 54, labelSize: 12.5, subSize: 10, iconSize: 18, iconX: 12, textX: 36 },
+    node: { w: 154, h: 54, labelSize: 12.5, subSize: 10.5, iconSize: 18, iconX: 12, textX: 36 },
     core: { w: 160, h: 64, labelSize: 17 },
     widths: { phones: 178 },
     pos: {
@@ -168,7 +169,7 @@ export const HORIZON = [
     stage: 'Live now',
     live: true,
     items: [
-      `CHARLI on ${CHANNELS.join(', ')} and an iPhone app`,
+      `CHARLI on ${APPS.slice(0, -1).join(', ')} and ${APPS.at(-1)}`,
       'Knows who’s home and what the cameras saw',
       'Phone approvals for anything sensitive',
       'A desk companion that listens, thinks and talks back',
@@ -222,7 +223,7 @@ export const PROVENANCE = [
       },
       {
         name: 'Tests, CI and deploys',
-        what: `${FACTS.tests} tests in ${FACTS.suites} suites on every push; deploys test, back up, then smoke-test the live agent.`,
+        what: `${FACTS.tests} automated tests; ${FACTS.suites} suites run in CI on every push; deploys test, back up, then smoke-test the live agent.`,
       },
     ],
   },
@@ -238,7 +239,7 @@ export const PROVENANCE = [
       { name: 'Whisper + Piper', what: 'Room voice, through Home Assistant’s Assist pipeline.' },
       {
         name: 'Gemini, Claude, Ollama',
-        what: 'The models: a chain of frontier models that falls back to a local one.',
+        what: 'The models: frontier models with a fallback to a local one served by Ollama; Claude on request.',
       },
     ],
   },
@@ -291,7 +292,7 @@ export const DECISIONS = [
   },
   {
     title: 'Tested, scanned, deployed safely',
-    body: `${FACTS.tests} tests in ${FACTS.suites} suites (pytest, node:test, Vitest in the real Workers runtime) run in CI on every push, with a secret scan over all of git history and a doc-link check. Deploys run the tests, back up config, then smoke-test the live agent.`,
+    body: `${FACTS.suites} suites (pytest, node:test, Vitest in the real Workers runtime) run in CI on every push, with a secret scan over all of git history and a doc-link check. Deploys run the tests, back up config, then smoke-test the live agent.`,
   },
 ]
 
@@ -330,7 +331,7 @@ export const ENGINEER_FACTS = [
   {
     value: String(FACTS.suites),
     label: 'test suites in CI',
-    detail: `${FACTS.tests} tests, run on every push`,
+    detail: `run on every push; ${FACTS.tests} automated tests in all`,
   },
   {
     value: String(LESSONS.length),

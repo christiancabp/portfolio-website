@@ -76,6 +76,11 @@ export function clearQueryCache() {
   entries.clear()
 }
 
+// For tests: how many mounted components are subscribed to a query.
+export function listenerCount(query) {
+  return entries.get(query)?.listeners.size ?? 0
+}
+
 export function useSanity(query, params = NO_PARAMS) {
   const entry = entryFor(query, params)
   const subscribeToEntry = useCallback((listener) => subscribe(entry, listener), [entry])

@@ -10,6 +10,7 @@ import { useContent } from '../hooks/useContent'
 import { profileFixture } from '../lib/fixtures'
 import { PROFILE_WITH_RESUME } from '../lib/queries'
 import { ROLES } from '../lib/roles'
+import { safeUrl } from '../lib/links'
 import { imageUrl } from '../lib/sanity'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -57,6 +58,7 @@ export default function Hero() {
   // the profile-derived extras below are conditional.
   const p = profile || {}
   const avatar = p.avatar ? imageUrl(p.avatar, 320) : ''
+  const resumeUrl = safeUrl(p.resumeUrl)
 
   return (
     <section id="hero" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
@@ -156,7 +158,7 @@ export default function Hero() {
               className="flex flex-wrap items-baseline gap-x-3 text-base font-medium text-muted sm:text-xl"
             >
               <span>your friendly neighborhood</span>
-              <span className="display-tight text-2xl text-accent sm:text-4xl">
+              <span className="display-tight basis-full text-2xl text-accent sm:basis-auto sm:text-4xl">
                 <GlitchText words={ROLES} />
               </span>
             </p>
@@ -186,9 +188,9 @@ export default function Hero() {
                 <a href="#projects" className={OUTLINE_BUTTON}>
                   see the work
                 </a>
-                {p.resumeUrl && (
+                {resumeUrl && (
                   <a
-                    href={p.resumeUrl}
+                    href={resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group ${OUTLINE_BUTTON}`}

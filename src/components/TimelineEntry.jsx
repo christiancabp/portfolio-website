@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import { safeUrl } from '../lib/links'
 import { imageSrcSet, imageUrl } from '../lib/sanity'
 
 /**
@@ -72,9 +73,9 @@ export default function TimelineEntry({
           </h3>
           {subtitle && (
             <p className="mt-2 text-base">
-              {subtitleUrl ? (
+              {safeUrl(subtitleUrl) ? (
                 <a
-                  href={subtitleUrl}
+                  href={safeUrl(subtitleUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-underline font-medium text-accent"

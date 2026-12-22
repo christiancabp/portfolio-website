@@ -6,6 +6,7 @@ import {
   SKILLS,
 } from '../src/lib/queries.js'
 import { formatDateRange, groupByCategory, orderedCategories } from '../src/lib/format.js'
+import { safeUrl } from '../src/lib/links.js'
 
 // The static HTML written into the built pages for readers that never run the
 // JavaScript: a <noscript> rendering of the content, and a JSON-LD description
@@ -52,15 +53,7 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => HTML_ESCAPES[char])
 }
 
-// Links come from the CMS too: only web, mail and same-site addresses become
-// an href, so a javascript: or data: URL can never be written into the page.
-export function safeUrl(value) {
-  if (typeof value !== 'string') return ''
-  const url = value.trim()
-  if (/^(https?:\/\/|mailto:)/i.test(url)) return url
-  if (url.startsWith('/') && !url.startsWith('//')) return url
-  return ''
-}
+export { safeUrl }
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '')
 const list = (value) => (Array.isArray(value) ? value.filter((item) => item != null) : [])
@@ -257,7 +250,9 @@ function titledList(items, titleKey, bodyKey) {
       const title = text(item[titleKey])
       const body = text(item[bodyKey])
       if (!title && !body) return ''
-      return joined([title && `<strong>${escapeHtml(title)}</strong>`, escapeHtml(body)], ': ')
+      // A title that is already a full sentence is followed by a space, not ": ".
+      const separator = /[.!?]$/.test(title) ? ' ' : ': '
+      return joined([title && `<strong>${escapeHtml(title)}</strong>`, escapeHtml(body)], separator)
     }),
   )
 }
@@ -305,8 +300,14 @@ export function charliNoscript(charli = {}, { description = '' } = {}) {
     }),
   )
 
+  // What was written for this project and what is an off-the-shelf product.
+  const provenance = list(charli.PROVENANCE)
+    .map((group) => section(text(group.title), titledList(group.items, 'name', 'what')))
+    .join('\n')
+
   const sections = [
     stats,
+    provenance,
     section('What it does', titledList(charli.CAPABILITIES, 'title', 'body')),
     section('Roadmap', roadmap),
     section('Engineering decisions', titledList(charli.DECISIONS, 'title', 'body')),

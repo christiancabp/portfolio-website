@@ -95,6 +95,8 @@ describe('CharliPage', () => {
     )
     expect(hashes).toEqual(expect.arrayContaining(['#engineering', '#built-on']))
     for (const hash of hashes) expect(container.querySelector(hash), hash).not.toBeNull()
+    // The shared footer (mocked out above) links "top" to #hero on every page.
+    expect(container.querySelector('#hero')).not.toBeNull()
   })
 
   it('states the provenance in the hero and never says "from scratch"', () => {
@@ -132,7 +134,7 @@ describe('Topology', () => {
 describe('Horizon', () => {
   it('tags every stage that is not live as planned', () => {
     render(<Horizon />)
-    const tags = screen.getAllByText('planned, not built yet')
+    const tags = screen.getAllByText('planned')
     expect(tags).toHaveLength(HORIZON.filter((s) => !s.live).length)
     const liveHeading = screen.getByText(HORIZON[0].stage)
     expect(liveHeading).not.toHaveTextContent(/planned/)

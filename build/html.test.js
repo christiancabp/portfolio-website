@@ -287,6 +287,18 @@ describe('charliNoscript', () => {
     ],
     DECISIONS: [{ title: 'Policy as code', body: 'One policy file.' }],
     LESSONS: [{ incident: 'A monitor lied.', rule: 'Alerts are scripts.' }],
+    PROVENANCE: [
+      {
+        id: 'mine',
+        title: 'What I wrote',
+        items: [{ name: 'The server', what: 'Guarded tools.' }],
+      },
+      {
+        id: 'shelf',
+        title: 'What is off the shelf',
+        items: [{ name: 'An agent', what: 'Runs it.' }],
+      },
+    ],
     STACK: [{ group: 'AI', items: ['MCP', 'Ollama'] }],
   }
 
@@ -300,7 +312,10 @@ describe('charliNoscript', () => {
     expect(html).toContain('<li>One thing</li><li>Another thing</li>')
     expect(html).toContain('<strong>Glasses</strong>: Out in the world.')
     expect(html).toContain('<strong>Policy as code</strong>: One policy file.')
-    expect(html).toContain('<strong>A monitor lied.</strong>: Alerts are scripts.')
+    expect(html).toContain('<strong>A monitor lied.</strong> Alerts are scripts.')
+    expect(html).toContain('What I wrote</h2>')
+    expect(html).toContain('<strong>The server</strong>: Guarded tools.')
+    expect(html).toContain('<strong>An agent</strong>: Runs it.')
     expect(html).toContain('<strong>AI:</strong> MCP, Ollama')
     expect(html).toMatch(/<a href="\/"[^>]*>Back to Christian Bermeo&#39;s portfolio<\/a>/)
   })

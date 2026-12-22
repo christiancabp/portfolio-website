@@ -100,7 +100,7 @@ Card image = screenshot at `public/images/projects/<slug>.png`.
 ### New Jersey Institute of Technology (NJIT)
 - **degree:** B.S. · **field:** Computer Science
 - **dates:** Sep 2026 – May 2029
-- **description:** Completing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.
+- **description:** Pursuing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.
 
 ### LaGuardia Community College (LAGCC)
 - **degree:** A.S. · **field:** Computer Science
