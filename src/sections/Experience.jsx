@@ -1,4 +1,5 @@
 import Section from '../components/Section'
+import ContentState from '../components/ContentState'
 import TimelineEntry from '../components/TimelineEntry'
 import { useContent } from '../hooks/useContent'
 import { experiencesFixture } from '../lib/fixtures'
@@ -6,13 +7,13 @@ import { EXPERIENCES } from '../lib/queries'
 import { formatDateRange } from '../lib/format'
 
 export default function Experience() {
-  const { data: experiences } = useContent(EXPERIENCES, experiencesFixture)
+  const { data: experiences, status, retry } = useContent(EXPERIENCES, experiencesFixture)
   const items = experiences || []
 
   return (
     <Section id="experience" index={2} eyebrow="Where I've worked" title="Experience">
-      {items.length === 0 ? (
-        <p className="text-muted">No experience to show yet.</p>
+      {status !== 'ready' ? (
+        <ContentState status={status} noun="experience" onRetry={retry} />
       ) : (
         <div className="mt-2">
           {items.map((item, i) => (

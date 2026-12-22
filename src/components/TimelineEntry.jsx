@@ -1,5 +1,5 @@
 import Reveal from './Reveal'
-import { imageUrl } from '../lib/sanity'
+import { imageSrcSet, imageUrl } from '../lib/sanity'
 
 /**
  * Shared timeline entry used by both Experience and Education so the two
@@ -18,7 +18,9 @@ export default function TimelineEntry({
   dateRange,
   children,
 }) {
-  const src = logo ? imageUrl(logo, 96) : ''
+  // The logo sits in a fixed 44px box: 1x, 2x and 3x cover every screen density.
+  const src = logo ? imageUrl(logo, 88) : ''
+  const srcSet = logo ? imageSrcSet(logo, [44, 88, 132]) : ''
 
   return (
     <Reveal delay={index * 0.08}>
@@ -39,6 +41,8 @@ export default function TimelineEntry({
             {src ? (
               <img
                 src={src}
+                srcSet={srcSet || undefined}
+                sizes={srcSet ? '44px' : undefined}
                 alt=""
                 aria-hidden="true"
                 width={44}

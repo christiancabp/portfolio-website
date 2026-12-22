@@ -7,6 +7,7 @@ import prettier from 'eslint-config-prettier'
 
 export default [
   { ignores: ['dist', 'backend_sanity', 'node_modules', '.playwright-mcp'] },
+  { settings: { react: { version: 'detect' } } },
   js.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat['jsx-runtime'],
@@ -20,7 +21,6 @@ export default [
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
-    settings: { react: { version: 'detect' } },
     rules: {
       ...reactHooks.configs.recommended.rules,
       // Plain JavaScript project: component props are not declared with PropTypes.

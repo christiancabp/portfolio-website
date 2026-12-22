@@ -1,4 +1,5 @@
 import Section from '../components/Section'
+import ContentState from '../components/ContentState'
 import TimelineEntry from '../components/TimelineEntry'
 import { useContent } from '../hooks/useContent'
 import { educationFixture } from '../lib/fixtures'
@@ -6,7 +7,7 @@ import { EDUCATION } from '../lib/queries'
 import { formatDateRange } from '../lib/format'
 
 export default function Education() {
-  const { data: education } = useContent(EDUCATION, educationFixture)
+  const { data: education, status, retry } = useContent(EDUCATION, educationFixture)
   const items = education || []
 
   // Mirror the Experience layout: "B.S. in Computer Science" reads as the subtitle.
@@ -14,8 +15,8 @@ export default function Education() {
 
   return (
     <Section id="education" index={5} eyebrow="What I studied" title="Education">
-      {items.length === 0 ? (
-        <p className="text-muted">No education to show yet.</p>
+      {status !== 'ready' ? (
+        <ContentState status={status} noun="education" onRetry={retry} />
       ) : (
         <div className="mt-2">
           {items.map((item, i) => (

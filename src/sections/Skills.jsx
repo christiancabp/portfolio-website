@@ -1,9 +1,10 @@
 import Section from '../components/Section'
+import ContentState from '../components/ContentState'
 import Reveal from '../components/Reveal'
 import { useContent } from '../hooks/useContent'
 import { skillsFixture } from '../lib/fixtures'
 import { SKILLS } from '../lib/queries'
-import { groupByCategory } from '../lib/format'
+import { groupByCategory, orderedCategories } from '../lib/format'
 import {
   SiReact,
   SiNextdotjs,
@@ -26,11 +27,8 @@ import {
 } from 'react-icons/si'
 import { FiDatabase, FiTerminal, FiCode, FiCloud, FiServer, FiRefreshCw } from 'react-icons/fi'
 
-// Fixed, sensible display order; only categories that have skills are rendered.
-const CATEGORY_ORDER = ['Frontend', 'Backend', 'Tools', 'Other']
-
 // Monochrome brand icons rendered via currentColor — theme-safe (no black-on-dark
-// logos), consistent with the terminal-editorial look, and no image assets to manage.
+// logos), consistent with the site's look, and no image assets to manage.
 // Unmapped skills fall back to a generic code glyph.
 const SKILL_ICONS = {
   React: SiReact,
@@ -61,19 +59,20 @@ const SKILL_ICONS = {
 }
 
 export default function Skills() {
-  const { data: skills } = useContent(SKILLS, skillsFixture)
+  const { data: skills, status, retry } = useContent(SKILLS, skillsFixture)
   const groups = groupByCategory(skills || [])
 
-  // Preserve the fixed order first, then append any unexpected categories.
-  const categories = [
-    ...CATEGORY_ORDER.filter((c) => groups[c]?.length),
-    ...Object.keys(groups).filter((c) => !CATEGORY_ORDER.includes(c) && groups[c]?.length),
-  ]
+  const categories = orderedCategories(groups)
 
   return (
     <Section id="skills" index={4} eyebrow="What I work with" title="Skills">
-      {categories.length === 0 ? (
-        <p className="text-muted">No skills to show yet.</p>
+      {status !== 'ready' || categories.length === 0 ? (
+        // A loaded list with no usable entries groups to nothing, which is empty too.
+        <ContentState
+          status={status === 'ready' ? 'empty' : status}
+          noun="skills"
+          onRetry={retry}
+        />
       ) : (
         <div className="space-y-14">
           {categories.map((category, ci) => (

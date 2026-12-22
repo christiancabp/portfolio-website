@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { groupByCategory, formatDateRange } from './format'
+import { groupByCategory, formatDateRange, orderedCategories } from './format'
 
 describe('groupByCategory', () => {
   it('groups skills by category preserving order', () => {
@@ -33,5 +33,16 @@ describe('formatDateRange', () => {
   })
   it('does not crash when both dates are missing', () => {
     expect(formatDateRange(undefined, undefined, false)).toBe('')
+  })
+})
+
+describe('orderedCategories', () => {
+  it('puts the known categories in display order and the rest after them', () => {
+    const groups = { Cloud: [{}], Tools: [{}], Frontend: [{}], Backend: [{}] }
+    expect(orderedCategories(groups)).toEqual(['Frontend', 'Backend', 'Tools', 'Cloud'])
+  })
+  it('leaves out categories with no skills', () => {
+    expect(orderedCategories({ Frontend: [], Tools: [{}] })).toEqual(['Tools'])
+    expect(orderedCategories({})).toEqual([])
   })
 })

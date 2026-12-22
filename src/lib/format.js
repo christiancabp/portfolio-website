@@ -7,6 +7,18 @@ export function groupByCategory(skills) {
   }, {})
 }
 
+// Fixed, sensible display order; categories outside it follow in the order found.
+const CATEGORY_ORDER = ['Frontend', 'Backend', 'Tools', 'Other']
+
+// The names of the groups that have skills, in display order.
+export function orderedCategories(groups) {
+  const present = Object.keys(groups || {}).filter((category) => groups[category]?.length)
+  return [
+    ...CATEGORY_ORDER.filter((category) => present.includes(category)),
+    ...present.filter((category) => !CATEGORY_ORDER.includes(category)),
+  ]
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function label(iso) {
