@@ -5,8 +5,24 @@ import { skillsFixture } from '../lib/fixtures'
 import { SKILLS } from '../lib/queries'
 import { groupByCategory } from '../lib/format'
 import {
-  SiReact, SiNextdotjs, SiTailwindcss, SiTypescript, SiJavascript, SiHtml5, SiCss,
-  SiThreedotjs, SiExpo, SiOllama, SiNodedotjs, SiPython, SiDjango, SiMongodb, SiPostgresql, SiGit, SiDocker, SiRedis,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiTypescript,
+  SiJavascript,
+  SiHtml5,
+  SiCss,
+  SiThreedotjs,
+  SiExpo,
+  SiOllama,
+  SiNodedotjs,
+  SiPython,
+  SiDjango,
+  SiMongodb,
+  SiPostgresql,
+  SiGit,
+  SiDocker,
+  SiRedis,
 } from 'react-icons/si'
 import { FiDatabase, FiTerminal, FiCode, FiCloud, FiServer, FiRefreshCw } from 'react-icons/fi'
 
@@ -17,30 +33,30 @@ const CATEGORY_ORDER = ['Frontend', 'Backend', 'Tools', 'Other']
 // logos), consistent with the terminal-editorial look, and no image assets to manage.
 // Unmapped skills fall back to a generic code glyph.
 const SKILL_ICONS = {
-  'React': SiReact,
+  React: SiReact,
   'Next.js': SiNextdotjs,
-  'TailwindCSS': SiTailwindcss,
-  'TypeScript': SiTypescript,
-  'JavaScript': SiJavascript,
-  'HTML': SiHtml5,
-  'CSS': SiCss,
+  TailwindCSS: SiTailwindcss,
+  TypeScript: SiTypescript,
+  JavaScript: SiJavascript,
+  HTML: SiHtml5,
+  CSS: SiCss,
   'Three.js': SiThreedotjs,
   'React Native': SiReact,
-  'Expo': SiExpo,
+  Expo: SiExpo,
   'Node.js': SiNodedotjs,
-  'Python': SiPython,
-  'Django': SiDjango,
-  'SQL': FiDatabase,
-  'MongoDB': SiMongodb,
-  'PostgreSQL': SiPostgresql,
-  'Git': SiGit,
-  'Docker': SiDocker,
-  'OpenClaw': FiTerminal,
+  Python: SiPython,
+  Django: SiDjango,
+  SQL: FiDatabase,
+  MongoDB: SiMongodb,
+  PostgreSQL: SiPostgresql,
+  Git: SiGit,
+  Docker: SiDocker,
+  OpenClaw: FiTerminal,
   'Claude Code': FiTerminal,
   'Local AI': SiOllama,
-  'Redis': SiRedis,
-  'AWS': FiCloud,
-  'DevOps': FiServer,
+  Redis: SiRedis,
+  AWS: FiCloud,
+  DevOps: FiServer,
   'CI/CD': FiRefreshCw,
 }
 
@@ -51,9 +67,7 @@ export default function Skills() {
   // Preserve the fixed order first, then append any unexpected categories.
   const categories = [
     ...CATEGORY_ORDER.filter((c) => groups[c]?.length),
-    ...Object.keys(groups).filter(
-      (c) => !CATEGORY_ORDER.includes(c) && groups[c]?.length,
-    ),
+    ...Object.keys(groups).filter((c) => !CATEGORY_ORDER.includes(c) && groups[c]?.length),
   ]
 
   return (
@@ -68,7 +82,10 @@ export default function Skills() {
                 <h3 className="flex items-baseline gap-3 md:flex-col md:gap-1">
                   <span className="display-wide text-2xl text-text sm:text-3xl">{category}</span>
                   <span className="font-mono text-xs text-muted">
-                    <span className="text-accent">{String(groups[category].length).padStart(2, '0')}</span> tools
+                    <span className="text-accent">
+                      {String(groups[category].length).padStart(2, '0')}
+                    </span>{' '}
+                    tools
                   </span>
                 </h3>
                 {/* Tile grid with shared 1px rules: gap-px over a border-colored

@@ -7,8 +7,8 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() =>
     resolveInitialTheme(
       localStorage.getItem('theme'),
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    )
+      window.matchMedia('(prefers-color-scheme: dark)').matches,
+    ),
   )
 
   useEffect(() => {
@@ -18,11 +18,7 @@ export function ThemeProvider({ children }) {
 
   const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggle }}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>
 }
 
 export function useTheme() {

@@ -50,7 +50,10 @@ export default function ChatDemo() {
         </div>
 
         {/* Messages, pinned to the bottom like a real chat */}
-        <div aria-hidden="true" className="flex h-[25rem] flex-col justify-end gap-2.5 overflow-hidden px-3.5 py-4">
+        <div
+          aria-hidden="true"
+          className="flex h-[25rem] flex-col justify-end gap-2.5 overflow-hidden px-3.5 py-4"
+        >
           <AnimatePresence initial={false} mode="popLayout">
             {CHAT.slice(0, shown).map((m, i) => (
               <motion.p

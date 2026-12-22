@@ -54,7 +54,8 @@ export default function Cursor() {
       const labelled = t.closest?.('[data-cursor]')
       if (labelled) return setMode({ kind: 'label', label: labelled.dataset.cursor })
       if (t.closest?.('input, textarea')) return setMode({ kind: 'text', label: '' })
-      if (t.closest?.('a, button, [role="button"], label, select')) return setMode({ kind: 'hover', label: '' })
+      if (t.closest?.('a, button, [role="button"], label, select'))
+        return setMode({ kind: 'hover', label: '' })
       setMode({ kind: 'idle', label: '' })
     }
 
@@ -81,17 +82,17 @@ export default function Cursor() {
   if (!enabled) return null
 
   const ringSize =
-    mode.kind === 'label' ? 'h-24 w-24 bg-signal border-signal' :
-    mode.kind === 'hover' ? 'h-14 w-14 bg-signal/15 border-signal' :
-    mode.kind === 'text' ? 'h-0 w-0 border-transparent' :
-    'h-9 w-9 border-text/40'
+    mode.kind === 'label'
+      ? 'h-24 w-24 bg-signal border-signal'
+      : mode.kind === 'hover'
+        ? 'h-14 w-14 bg-signal/15 border-signal'
+        : mode.kind === 'text'
+          ? 'h-0 w-0 border-transparent'
+          : 'h-9 w-9 border-text/40'
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
-      <div
-        ref={ring}
-        className="absolute left-0 top-0 opacity-0 transition-opacity duration-200"
-      >
+      <div ref={ring} className="absolute left-0 top-0 opacity-0 transition-opacity duration-200">
         <div
           className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-300 ease-out ${ringSize}`}
         >

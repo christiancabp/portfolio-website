@@ -112,10 +112,19 @@ export default function ModelsPopover() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              style={{ position: 'fixed', top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width, maxHeight: pos.maxHeight }}
+              style={{
+                position: 'fixed',
+                top: pos.top,
+                bottom: pos.bottom,
+                left: pos.left,
+                width: pos.width,
+                maxHeight: pos.maxHeight,
+              }}
               className="z-[60] overflow-y-auto overscroll-contain border border-border bg-surface p-4 shadow-[6px_6px_0_0_var(--signal)]"
             >
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">In daily use</p>
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
+                In daily use
+              </p>
               <ul className="mt-2.5 space-y-2">
                 {LOCAL_MODELS.inUse.map((m) => (
                   <li key={m.name} className="leading-tight">
@@ -124,10 +133,15 @@ export default function ModelsPopover() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">On the bench</p>
+              <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-accent">
+                On the bench
+              </p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {LOCAL_MODELS.bench.map((name) => (
-                  <li key={name} className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.65rem] text-text">
+                  <li
+                    key={name}
+                    className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.65rem] text-text"
+                  >
                     {name}
                   </li>
                 ))}

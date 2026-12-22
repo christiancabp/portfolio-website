@@ -47,7 +47,10 @@ export default function TimelineEntry({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span aria-hidden="true" className="font-mono text-xs font-bold text-accent transition-colors group-hover:text-ink">
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs font-bold text-accent transition-colors group-hover:text-ink"
+              >
                 {String(index + 1).padStart(2, '0')}
               </span>
             )}

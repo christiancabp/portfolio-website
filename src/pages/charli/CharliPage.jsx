@@ -86,7 +86,9 @@ export default function CharliPage() {
               <span aria-hidden="true">/ </span>personal AI · smart home · built at home
             </motion.p>
             <h1>
-              <Rise className="display-wide text-[min(12.5cqi,6.4rem)] leading-[0.85]">C.H.A.R.L.I.</Rise>
+              <Rise className="display-wide text-[min(12.5cqi,6.4rem)] leading-[0.85]">
+                C.H.A.R.L.I.
+              </Rise>
               <Rise delay={0.12} className="mt-4 font-mono text-xs text-muted sm:text-sm">
                 Christian's Home Artificial Reasoning &amp; Learning Intelligence
               </Rise>
@@ -100,8 +102,9 @@ export default function CharliPage() {
                 My own JARVIS, running my real house.
               </p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                CHARLI is a personal AI assistant I built from scratch. My family texts it like a friend. It keeps an eye
-                on the house, answers questions, and never does anything risky without a parent's OK.
+                CHARLI is a personal AI assistant I built from scratch. My family texts it like a
+                friend. It keeps an eye on the house, answers questions, and never does anything
+                risky without a parent's OK.
               </p>
             </motion.div>
           </div>
@@ -122,7 +125,9 @@ export default function CharliPage() {
             <dl className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
               {STATS.map((s) => (
                 <div key={s.label} className="bg-bg p-5">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-muted">{s.label}</dt>
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted">
+                    {s.label}
+                  </dt>
                   <dd className="display-wide mt-2 text-3xl leading-none sm:text-4xl">{s.value}</dd>
                 </div>
               ))}
@@ -130,7 +135,8 @@ export default function CharliPage() {
             <p className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-muted">
               <FiLock size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
               <span>
-                The code is private because CHARLI runs a real family's home. Happy to walk through it on a call:{' '}
+                The code is private because CHARLI runs a real family's home. Happy to walk through
+                it on a call:{' '}
                 <a href="/#contact" className="link-underline text-accent">
                   get in touch
                 </a>
@@ -163,9 +169,10 @@ export default function CharliPage() {
         <Section id="topology" index={2} eyebrow="How it's wired" title="The setup">
           <Reveal>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted">
-              One brain, many ways to reach it. CHARLI lives on a Mac mini at home, the center of its workspace: its
-              memory, its tools and its connection to the house. The family talks to it from their phones, the desk, or
-              any room, and CHARLI talks to the house through a single, carefully guarded door.
+              One brain, many ways to reach it. CHARLI lives on a Mac mini at home, the center of
+              its workspace: its memory, its tools and its connection to the house. The family talks
+              to it from their phones, the desk, or any room, and CHARLI talks to the house through
+              a single, carefully guarded door.
             </p>
           </Reveal>
           <Topology />

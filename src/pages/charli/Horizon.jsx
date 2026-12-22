@@ -8,7 +8,10 @@ export default function Horizon() {
   return (
     <div className="relative">
       {/* The timeline rail fills in from left to right as it scrolls into view. */}
-      <div aria-hidden="true" className="absolute left-0 right-0 top-[0.45rem] hidden h-px bg-border md:block">
+      <div
+        aria-hidden="true"
+        className="absolute left-0 right-0 top-[0.45rem] hidden h-px bg-border md:block"
+      >
         <motion.div
           className="h-full origin-left bg-signal"
           initial={{ scaleX: 0 }}
@@ -28,9 +31,13 @@ export default function Horizon() {
                   i === 0 ? 'border-signal bg-signal' : 'border-border bg-bg'
                 }`}
               >
-                {i === 0 && <span className="absolute inset-[-6px] animate-ping rounded-full bg-signal/30" />}
+                {i === 0 && (
+                  <span className="absolute inset-[-6px] animate-ping rounded-full bg-signal/30" />
+                )}
               </span>
-              <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-accent">{stage.stage}</p>
+              <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-accent">
+                {stage.stage}
+              </p>
 
               {stage.feature && (
                 <motion.div
@@ -41,7 +48,9 @@ export default function Horizon() {
                     <FiEye className="text-accent" aria-hidden="true" />
                     <p className="font-semibold text-text">{stage.feature.title}</p>
                   </div>
-                  <p className="display-tight mt-3 text-xl leading-tight text-text">{stage.feature.quote}</p>
+                  <p className="display-tight mt-3 text-xl leading-tight text-text">
+                    {stage.feature.quote}
+                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{stage.feature.body}</p>
                 </motion.div>
               )}

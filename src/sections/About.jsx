@@ -9,7 +9,10 @@ import { imageUrl } from '../lib/sanity'
 function Mark({ children }) {
   return (
     <span className="relative whitespace-nowrap text-ink">
-      <span aria-hidden="true" className="absolute inset-x-[-0.12em] inset-y-[0.08em] -z-10 -skew-x-6 bg-signal" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-[-0.12em] inset-y-[0.08em] -z-10 -skew-x-6 bg-signal"
+      />
       {children}
     </span>
   )
@@ -24,9 +27,8 @@ export default function About() {
       <Reveal>
         <p className="relative isolate max-w-5xl text-[clamp(1.6rem,3.6vw,3rem)] font-medium leading-[1.15] tracking-tight text-text">
           I&apos;m a full-stack developer who cares about <Mark>the details</Mark>. Clean
-          interfaces, performance, and code that stays maintainable. I move comfortably from
-          the front-end to the back-end, and I like <Mark>shipping work</Mark> that feels
-          considered.
+          interfaces, performance, and code that stays maintainable. I move comfortably from the
+          front-end to the back-end, and I like <Mark>shipping work</Mark> that feels considered.
         </p>
       </Reveal>
 

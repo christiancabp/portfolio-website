@@ -8,7 +8,16 @@ import { useContent } from '../hooks/useContent'
 import { profileFixture } from '../lib/fixtures'
 import { imageUrl } from '../lib/sanity'
 
-export const ROLES = ['developer', 'engineer', 'student', 'dad', 'AI enthusiast', 'freelancer', 'future millionaire', 'entrepreneur']
+export const ROLES = [
+  'developer',
+  'engineer',
+  'student',
+  'dad',
+  'AI enthusiast',
+  'freelancer',
+  'future millionaire',
+  'entrepreneur',
+]
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -84,7 +93,10 @@ export default function Hero() {
         <HalftoneField />
       </div>
       {/* Fade the field into the page so the band below sits on solid ground. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg to-transparent"
+      />
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-14 pt-28 sm:px-8 sm:pt-32">
         {/* Meta strip */}
@@ -133,7 +145,10 @@ export default function Hero() {
           </h1>
 
           <FadeUp delay={0.6} className="mt-8 sm:mt-10">
-            <p aria-hidden="true" className="flex flex-wrap items-baseline gap-x-3 text-xl font-medium text-muted sm:text-3xl">
+            <p
+              aria-hidden="true"
+              className="flex flex-wrap items-baseline gap-x-3 text-xl font-medium text-muted sm:text-3xl"
+            >
               <span>your friendly neighborhood</span>
               <span className="display-tight whitespace-nowrap text-3xl text-accent sm:text-5xl">
                 <GlitchText words={ROLES} />

@@ -9,9 +9,7 @@ export function encode(data) {
  * console show exactly what was sent without echoing a visitor's message.
  */
 export function summarizeFields(data) {
-  return Object.fromEntries(
-    Object.entries(data || {}).map(([k, v]) => [k, String(v ?? '').length]),
-  )
+  return Object.fromEntries(Object.entries(data || {}).map(([k, v]) => [k, String(v ?? '').length]))
 }
 
 /**
@@ -33,6 +31,7 @@ export function diagnoseResponse({ status, contentType = '', body = '' }) {
     return 'Got the app shell (index.html) back, so the POST was served by the SPA redirect instead of Netlify Forms. The submission was probably NOT recorded.'
   }
   if (status >= 200 && status < 300) return 'Accepted by Netlify Forms.'
-  if (status >= 500) return 'Netlify server error. Retry; if it persists, check the Netlify status page and quote the request id.'
+  if (status >= 500)
+    return 'Netlify server error. Retry; if it persists, check the Netlify status page and quote the request id.'
   return `Unexpected status ${status}.`
 }

@@ -30,10 +30,7 @@ export default function Experience() {
               {Array.isArray(item.highlights) && item.highlights.length > 0 && (
                 <ul className="space-y-2.5">
                   {item.highlights.map((h, hi) => (
-                    <li
-                      key={hi}
-                      className="flex gap-3 text-[0.95rem] leading-relaxed text-text/75"
-                    >
+                    <li key={hi} className="flex gap-3 text-[0.95rem] leading-relaxed text-text/75">
                       <span
                         aria-hidden="true"
                         className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-signal"

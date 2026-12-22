@@ -1,7 +1,24 @@
 import Marquee from './Marquee'
 
-const FRONT = ['React', 'Three.js', 'GLSL shaders', 'Node', 'Python', 'AI agents', 'Web + mobile', 'End to end']
-const BACK = ['developer', 'engineer', 'dad', 'AI enthusiast', 'freelancer', 'future millionaire', 'entrepreneur']
+const FRONT = [
+  'React',
+  'Three.js',
+  'GLSL shaders',
+  'Node',
+  'Python',
+  'AI agents',
+  'Web + mobile',
+  'End to end',
+]
+const BACK = [
+  'developer',
+  'engineer',
+  'dad',
+  'AI enthusiast',
+  'freelancer',
+  'future millionaire',
+  'entrepreneur',
+]
 
 // Two crossed, counter-scrolling tickers between the hero and the content —
 // the loud "poster tape" moment of the page. overflow-hidden on the wrapper

@@ -1,0 +1,7 @@
+dist
+node_modules
+backend_sanity
+package-lock.json
+.playwright-mcp
+*.md
+*.html

@@ -22,7 +22,8 @@ function Card() {
       <div className="flex h-full flex-col px-16 pb-0 pt-12">
         <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-[15px] uppercase tracking-[0.2em] text-muted">
           <span>
-            <span className="text-accent">[</span> portfolio / 2026 <span className="text-accent">]</span>
+            <span className="text-accent">[</span> portfolio / 2026{' '}
+            <span className="text-accent">]</span>
           </span>
           <span className="flex items-center gap-2.5 text-text">
             <span className="inline-block h-2 w-2 rounded-full bg-signal" />
@@ -49,8 +50,10 @@ function Card() {
       {/* Tape band bleeding off the bottom edge, like the page's SignalBands. */}
       <div className="absolute bottom-5 left-[-4%] right-[-4%] -rotate-[2deg] border-y-2 border-ink bg-signal py-3 text-ink">
         <p className="display-wide whitespace-nowrap text-center text-[26px]">
-          React <span className="text-[0.6em]">✺</span> Three.js <span className="text-[0.6em]">✺</span> GLSL
-          shaders <span className="text-[0.6em]">✺</span> Node <span className="text-[0.6em]">✺</span> AI agents
+          React <span className="text-[0.6em]">✺</span> Three.js{' '}
+          <span className="text-[0.6em]">✺</span> GLSL shaders{' '}
+          <span className="text-[0.6em]">✺</span> Node <span className="text-[0.6em]">✺</span> AI
+          agents
         </p>
       </div>
     </div>

@@ -14,5 +14,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <ThemeProvider>
       <CharliPage />
     </ThemeProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 )

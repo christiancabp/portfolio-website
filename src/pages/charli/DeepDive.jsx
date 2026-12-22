@@ -22,7 +22,9 @@ export default function DeepDive() {
           <FiCode size={18} aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="display-wide block text-xl leading-none sm:text-2xl">For engineers: how it's built</span>
+          <span className="display-wide block text-xl leading-none sm:text-2xl">
+            For engineers: how it's built
+          </span>
           <span className="mt-1.5 block font-mono text-xs text-muted group-hover:text-ink">
             security model · lessons from v1 · stack
           </span>
@@ -45,18 +47,25 @@ export default function DeepDive() {
           >
             <div className="border-t border-border p-5 sm:p-8">
               <p className="max-w-3xl leading-relaxed text-muted">
-                CHARLI is a <span className="text-text">Hermes Agent</span> on a Mac mini. It reaches the house only
-                through <span className="text-text">Home Assistant</span>, using HA's own MCP server for everyday control
-                and my <span className="font-mono text-sm text-text">charli-home</span> MCP server for awareness (who's
-                home, camera events, recording health, device history) and guarded actions. Room voice runs through HA's
-                Assist pipeline (Whisper + Piper). The local models are optional; if they're off, everything carries on.
+                CHARLI is a <span className="text-text">Hermes Agent</span> on a Mac mini. It
+                reaches the house only through <span className="text-text">Home Assistant</span>,
+                using HA's own MCP server for everyday control and my{' '}
+                <span className="font-mono text-sm text-text">charli-home</span> MCP server for
+                awareness (who's home, camera events, recording health, device history) and guarded
+                actions. Room voice runs through HA's Assist pipeline (Whisper + Piper). The local
+                models are optional; if they're off, everything carries on.
               </p>
 
-              <h3 className="mt-12 font-mono text-xs uppercase tracking-[0.25em] text-accent">/ decisions</h3>
+              <h3 className="mt-12 font-mono text-xs uppercase tracking-[0.25em] text-accent">
+                / decisions
+              </h3>
               <ol className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
                 {DECISIONS.map((d, i) => (
                   <li key={d.title} className="flex gap-4">
-                    <span aria-hidden="true" className="display-wide text-outline shrink-0 text-4xl leading-[0.8]">
+                    <span
+                      aria-hidden="true"
+                      className="display-wide text-outline shrink-0 text-4xl leading-[0.8]"
+                    >
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
@@ -76,17 +85,23 @@ export default function DeepDive() {
                     key={l.rule}
                     className="grid gap-2 border-b border-border py-5 md:grid-cols-[3rem_1fr_1fr] md:gap-8"
                   >
-                    <span className="font-mono text-xs text-accent">L/{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-xs text-accent">
+                      L/{String(i + 1).padStart(2, '0')}
+                    </span>
                     <p className="text-sm leading-relaxed text-muted">{l.incident}</p>
                     <p className="text-sm font-medium leading-relaxed text-text">
-                      <span aria-hidden="true" className="mr-2 text-accent">→</span>
+                      <span aria-hidden="true" className="mr-2 text-accent">
+                        →
+                      </span>
                       {l.rule}
                     </p>
                   </li>
                 ))}
               </ul>
 
-              <h3 className="mt-14 font-mono text-xs uppercase tracking-[0.25em] text-accent">/ stack</h3>
+              <h3 className="mt-14 font-mono text-xs uppercase tracking-[0.25em] text-accent">
+                / stack
+              </h3>
               <dl className="mt-6 grid grid-cols-2 gap-8 lg:grid-cols-5">
                 {STACK.map((s) => (
                   <div key={s.group}>

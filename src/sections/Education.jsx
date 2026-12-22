@@ -10,8 +10,7 @@ export default function Education() {
   const items = education || []
 
   // Mirror the Experience layout: "B.S. in Computer Science" reads as the subtitle.
-  const degreeLine = (item) =>
-    [item.degree, item.field].filter(Boolean).join(' in ')
+  const degreeLine = (item) => [item.degree, item.field].filter(Boolean).join(' in ')
 
   return (
     <Section id="education" index={5} eyebrow="What I studied" title="Education">
@@ -31,9 +30,7 @@ export default function Education() {
               dateRange={formatDateRange(item.startDate, item.endDate, false)}
             >
               {item.description && (
-                <p className="text-[0.95rem] leading-relaxed text-text/75">
-                  {item.description}
-                </p>
+                <p className="text-[0.95rem] leading-relaxed text-text/75">{item.description}</p>
               )}
             </TimelineEntry>
           ))}

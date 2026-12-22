@@ -7,7 +7,7 @@ export function groupByCategory(skills) {
   }, {})
 }
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function label(iso) {
   if (typeof iso !== 'string' || !iso.includes('-')) return ''

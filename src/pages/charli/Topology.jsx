@@ -74,8 +74,9 @@ function Diagram({ layout, small, className, shown }) {
   return (
     <svg viewBox={viewBox} className={className} role="img" aria-labelledby={`topo-${layout}`}>
       <title id={`topo-${layout}`}>
-        How CHARLI is wired: family phones, the desk companion and smart glasses talk to CHARLI; voice in each room
-        and CHARLI both reach the smart house hub, which runs the cameras, lights, devices and solar panels.
+        How CHARLI is wired: family phones, the desk companion and smart glasses talk to CHARLI;
+        voice in each room and CHARLI both reach the smart house hub, which runs the cameras,
+        lights, devices and solar panels.
       </title>
 
       {EDGES.map(([from, to], i) => {
@@ -108,7 +109,12 @@ function Diagram({ layout, small, className, shown }) {
             {/* Signals flowing along the live wires. */}
             {live && !reduce && (
               <circle r={small ? 3.5 : 4.5} className="fill-signal">
-                <animateMotion dur={`${2.2 + (i % 3) * 0.5}s`} begin={`${1 + i * 0.35}s`} repeatCount="indefinite" path={d} />
+                <animateMotion
+                  dur={`${2.2 + (i % 3) * 0.5}s`}
+                  begin={`${1 + i * 0.35}s`}
+                  repeatCount="indefinite"
+                  path={d}
+                />
               </circle>
             )}
           </g>
@@ -140,7 +146,12 @@ export default function Topology() {
     <div>
       <div ref={ref} className="border border-border bg-surface/50 p-3 sm:p-6">
         <Diagram layout="wide" shown={shown} className="hidden h-auto w-full md:block" />
-        <Diagram layout="tall" shown={shown} small className="mx-auto h-auto w-full max-w-sm md:hidden" />
+        <Diagram
+          layout="tall"
+          shown={shown}
+          small
+          className="mx-auto h-auto w-full max-w-sm md:hidden"
+        />
       </div>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
         <li className="flex items-center gap-2">

@@ -70,7 +70,13 @@ void main() {
 
 function hexToRgb(hex) {
   const h = hex.trim().replace('#', '')
-  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+  const full =
+    h.length === 3
+      ? h
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : h
   const n = parseInt(full, 16)
   if (Number.isNaN(n)) return [0, 0, 0]
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
@@ -118,7 +124,10 @@ export default function HalftoneField({ className = '', maxDpr = 1.5 }) {
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
 
     const u = Object.fromEntries(
-      ['uRes', 'uTime', 'uMouse', 'uMouseAmt', 'uBg', 'uInk', 'uCell'].map((k) => [k, gl.getUniformLocation(prog, k)]),
+      ['uRes', 'uTime', 'uMouse', 'uMouseAmt', 'uBg', 'uInk', 'uCell'].map((k) => [
+        k,
+        gl.getUniformLocation(prog, k),
+      ]),
     )
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -168,10 +177,15 @@ export default function HalftoneField({ className = '', maxDpr = 1.5 }) {
       const rect = canvas.getBoundingClientRect()
       mouse.tx = (e.clientX - rect.left) * dpr
       mouse.ty = (rect.bottom - e.clientY) * dpr // GL's y axis points up
-      if (mouse.x < -1e3) { mouse.x = mouse.tx; mouse.y = mouse.ty }
+      if (mouse.x < -1e3) {
+        mouse.x = mouse.tx
+        mouse.y = mouse.ty
+      }
       mouse.tamt = 1
     }
-    const onLeave = () => { mouse.tamt = 0 }
+    const onLeave = () => {
+      mouse.tamt = 0
+    }
 
     // Repaint when the theme flips (.dark on <html>).
     const themeObs = new MutationObserver(() => {
@@ -210,5 +224,7 @@ export default function HalftoneField({ className = '', maxDpr = 1.5 }) {
     }
   }, [maxDpr])
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`block h-full w-full ${className}`} />
+  return (
+    <canvas ref={canvasRef} aria-hidden="true" className={`block h-full w-full ${className}`} />
+  )
 }

@@ -27,17 +27,25 @@ export default function GlitchText({ words, interval = 2400, className = '' }) {
         let out = ''
         let done = 0
         for (const q of queue) {
-          if (frame >= q.end) { done++; out += q.to }
-          else if (frame >= q.start) {
+          if (frame >= q.end) {
+            done++
+            out += q.to
+          } else if (frame >= q.start) {
             if (!q.char || Math.random() < 0.28) {
               q.char = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
             }
             out += `<span class="text-accent/60">${q.char}</span>`
-          } else { out += q.from }
+          } else {
+            out += q.from
+          }
         }
         setHtml(out)
-        if (done < queue.length) { frame++; raf.current = requestAnimationFrame(run) }
-        else { current = next }
+        if (done < queue.length) {
+          frame++
+          raf.current = requestAnimationFrame(run)
+        } else {
+          current = next
+        }
       }
       run()
     }
@@ -45,13 +53,24 @@ export default function GlitchText({ words, interval = 2400, className = '' }) {
     function cycle() {
       idx.current = nextIndex(idx.current, words.length)
       const next = words[idx.current]
-      if (reduce) { setHtml(next); current = next } else { scrambleTo(next) }
+      if (reduce) {
+        setHtml(next)
+        current = next
+      } else {
+        scrambleTo(next)
+      }
     }
 
     const timer = setInterval(cycle, interval)
-    return () => { cancelled = true; clearInterval(timer); cancelAnimationFrame(raf.current) }
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      cancelAnimationFrame(raf.current)
+    }
   }, [words, interval])
 
   // Decorative/animated; the accessible sentence lives in the Hero's sr-only copy.
-  return <span aria-hidden="true" className={className} dangerouslySetInnerHTML={{ __html: html }} />
+  return (
+    <span aria-hidden="true" className={className} dangerouslySetInnerHTML={{ __html: html }} />
+  )
 }

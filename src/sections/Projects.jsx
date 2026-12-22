@@ -141,7 +141,10 @@ export default function Projects() {
                     {tags.length > 0 && (
                       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                         {tags.map((tag, ti) => (
-                          <li key={`${tag}-${ti}`} className="font-mono text-xs lowercase text-text/70">
+                          <li
+                            key={`${tag}-${ti}`}
+                            className="font-mono text-xs lowercase text-text/70"
+                          >
                             <span className="text-accent">#</span>
                             {tag}
                           </li>
@@ -157,9 +160,7 @@ export default function Projects() {
       )}
 
       <AnimatePresence>
-        {selected && (
-          <ProjectModal project={selected} onClose={() => setSelected(null)} />
-        )}
+        {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
       </AnimatePresence>
     </Section>
   )

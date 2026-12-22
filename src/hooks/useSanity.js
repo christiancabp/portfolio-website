@@ -11,10 +11,21 @@ export function useSanity(query, params = {}) {
     setLoading(true)
     client
       .fetch(query, params)
-      .then((res) => { if (active) { setData(res); setError(null) } })
-      .catch((e) => { if (active) setError(e) })
-      .finally(() => { if (active) setLoading(false) })
-    return () => { active = false }
+      .then((res) => {
+        if (active) {
+          setData(res)
+          setError(null)
+        }
+      })
+      .catch((e) => {
+        if (active) setError(e)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
   }, [query, JSON.stringify(params)])
 
   return { data, error, loading }

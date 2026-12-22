@@ -6,7 +6,10 @@ export default function Section({ id, title, eyebrow, index, children, className
   const marker = index != null ? String(index).padStart(2, '0') : null
 
   return (
-    <section id={id} className={`mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8 md:py-32 ${className}`}>
+    <section
+      id={id}
+      className={`mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8 md:py-32 ${className}`}
+    >
       {(title || eyebrow || marker) && (
         <header className="mb-14 flex items-end gap-5 border-b border-border pb-6 md:mb-20 md:gap-8">
           {marker && (

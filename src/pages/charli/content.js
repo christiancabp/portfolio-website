@@ -27,11 +27,20 @@ export const STATS = [
 // The hero's phone demo, played top to bottom then looped.
 export const CHAT = [
   { from: 'me', text: 'Charli, is there a package at the door?' },
-  { from: 'charli', text: 'Yes, Sir. The front camera saw a delivery at 2:14 pm, and it’s still on the porch.' },
+  {
+    from: 'charli',
+    text: 'Yes, Sir. The front camera saw a delivery at 2:14 pm, and it’s still on the porch.',
+  },
   { from: 'me', text: 'Is everyone home?' },
-  { from: 'charli', text: 'Madam and Milady are home. Downstairs lights are off, and every camera has recorded all day.' },
+  {
+    from: 'charli',
+    text: 'Madam and Milady are home. Downstairs lights are off, and every camera has recorded all day.',
+  },
   { from: 'me', text: 'Turn off the cameras for an hour' },
-  { from: 'charli', text: 'I can’t do that on my own. I’ve sent Approve / Deny to a parent’s phone. 🔒' },
+  {
+    from: 'charli',
+    text: 'I can’t do that on my own. I’ve sent Approve / Deny to a parent’s phone. 🔒',
+  },
 ]
 
 export const CAPABILITIES = [
@@ -59,7 +68,13 @@ export const CAPABILITIES = [
 
 // Topology: `live` nodes are running today; the rest are on the way.
 export const NODES = [
-  { id: 'phones', label: 'Family phones', sub: 'WhatsApp · Telegram', icon: FiSmartphone, live: true },
+  {
+    id: 'phones',
+    label: 'Family phones',
+    sub: 'WhatsApp · Telegram',
+    icon: FiSmartphone,
+    live: true,
+  },
   { id: 'voice', label: 'Voice in each room', sub: '“Hey Charli”', icon: FiMic, live: true },
   { id: 'hub', label: 'Desk companion', sub: 'voice · camera', icon: FiMonitor, live: true },
   { id: 'glasses', label: 'Smart glasses', sub: 'CHARLI on the go', icon: FiEye, live: false },
@@ -89,20 +104,32 @@ export const LAYOUTS = {
     viewBox: '0 0 1000 520',
     axis: 'x',
     pos: {
-      phones: [130, 70], voice: [130, 190], hub: [130, 330], glasses: [130, 450],
-      charli: [440, 260], local: [440, 440],
+      phones: [130, 70],
+      voice: [130, 190],
+      hub: [130, 330],
+      glasses: [130, 450],
+      charli: [440, 260],
+      local: [440, 440],
       house: [690, 260],
-      cameras: [890, 120], devices: [890, 260], solar: [890, 400],
+      cameras: [890, 120],
+      devices: [890, 260],
+      solar: [890, 400],
     },
   },
   tall: {
     viewBox: '0 0 360 800',
     axis: 'y',
     pos: {
-      phones: [92, 50], voice: [268, 50], hub: [92, 150], glasses: [268, 150],
-      charli: [180, 300], local: [268, 420],
+      phones: [92, 50],
+      voice: [268, 50],
+      hub: [92, 150],
+      glasses: [268, 150],
+      charli: [180, 300],
+      local: [268, 420],
       house: [130, 540],
-      cameras: [70, 720], devices: [180, 720], solar: [290, 720],
+      cameras: [70, 720],
+      devices: [180, 720],
+      solar: [290, 720],
     },
   },
 }
@@ -115,7 +142,10 @@ export const HORIZON = [
       'Knows who’s home and what the cameras saw',
       'Phone approvals for anything sensitive',
       'A desk companion that listens, thinks and talks back',
-      { text: 'Several AI models running locally, keeping the house smart even offline', models: true },
+      {
+        text: 'Several AI models running locally, keeping the house smart even offline',
+        models: true,
+      },
       'One shared memory that every CHARLI device reads and writes',
       'Cameras recording around the clock; solar on the roof',
     ],
@@ -173,7 +203,8 @@ export const LESSONS = [
     rule: 'Alerts are deterministic scripts with an external heartbeat.',
   },
   {
-    incident: 'The assistant went down because its primary model lived on a laptop that went offline.',
+    incident:
+      'The assistant went down because its primary model lived on a laptop that went offline.',
     rule: 'Every path has a cloud or rule-based fallback.',
   },
   {
@@ -207,10 +238,22 @@ export const HUB_STATES = [
 ]
 
 export const HUB_FEATURES = [
-  { title: 'Wake it with your voice', body: 'Say “Hey Charli” from across the room and it starts listening.' },
-  { title: 'An orb that shows its mood', body: 'The glowing orb on its 7" touchscreen listens, thinks and talks, so you always know what it’s doing.' },
-  { title: 'A conversation you can see', body: 'Everything you say and everything CHARLI answers scrolls by on screen, like a chat.' },
-  { title: 'Small brain, big brain', body: 'The Raspberry Pi 5 on the desk handles the mic, camera, speaker and screen; the heavy thinking happens on CHARLI’s brain.' },
+  {
+    title: 'Wake it with your voice',
+    body: 'Say “Hey Charli” from across the room and it starts listening.',
+  },
+  {
+    title: 'An orb that shows its mood',
+    body: 'The glowing orb on its 7" touchscreen listens, thinks and talks, so you always know what it’s doing.',
+  },
+  {
+    title: 'A conversation you can see',
+    body: 'Everything you say and everything CHARLI answers scrolls by on screen, like a chat.',
+  },
+  {
+    title: 'Small brain, big brain',
+    body: 'The Raspberry Pi 5 on the desk handles the mic, camera, speaker and screen; the heavy thinking happens on CHARLI’s brain.',
+  },
 ]
 
 // Callouts on the photo of the hub's back, as % of the image (hub-inside.webp).

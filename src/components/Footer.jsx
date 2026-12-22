@@ -27,10 +27,7 @@ export default function Footer() {
           <p className="font-mono text-sm text-text">
             <span className="text-accent">cbermeo:~$</span>{' '}
             <span className="text-muted">thanks for visiting</span>
-            <span
-              aria-hidden="true"
-              className="caret-blink ml-0.5 inline-block text-accent"
-            >
+            <span aria-hidden="true" className="caret-blink ml-0.5 inline-block text-accent">
               _
             </span>
           </p>
@@ -77,7 +74,10 @@ export default function Footer() {
       </div>
 
       {/* Giant wordmark: hollow at rest, floods signal on hover. */}
-      <div aria-hidden="true" className="group mx-auto w-full max-w-[100rem] select-none px-3 pt-10">
+      <div
+        aria-hidden="true"
+        className="group mx-auto w-full max-w-[100rem] select-none px-3 pt-10"
+      >
         <p className="display-wide text-outline text-center text-[min(12.6vw,12.5rem)] leading-[0.8] transition-colors duration-500 group-hover:text-signal">
           CBERMEO
         </p>

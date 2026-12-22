@@ -98,22 +98,22 @@ export default function Contact() {
               <span className="block text-accent">Let&apos;s make it loud.</span>
             </p>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
-              Have a project in mind, a question, or just want to connect? Drop me a
-              line. I read every message and usually reply within a day or two.
+              Have a project in mind, a question, or just want to connect? Drop me a line. I read
+              every message and usually reply within a day or two.
             </p>
 
             {email && (
-              <a
-                href={`mailto:${email}`}
-                className="group mt-10 inline-flex flex-col gap-1"
-              >
+              <a href={`mailto:${email}`} className="group mt-10 inline-flex flex-col gap-1">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
                   or email directly
                 </span>
                 <span className="inline-flex items-center gap-3 text-2xl font-semibold text-text transition-colors group-hover:text-accent sm:text-3xl">
                   <FiMail aria-hidden="true" className="shrink-0 text-accent" />
                   <span className="link-underline">{email}</span>
-                  <FiArrowUpRight aria-hidden="true" className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  <FiArrowUpRight
+                    aria-hidden="true"
+                    className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                  />
                 </span>
               </a>
             )}
@@ -141,10 +141,7 @@ export default function Contact() {
 
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="contact-name"
-                  className={LABEL_CLASSES}
-                >
+                <label htmlFor="contact-name" className={LABEL_CLASSES}>
                   <span className="text-accent">01</span> / name
                 </label>
                 <input
@@ -162,10 +159,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-email"
-                  className={LABEL_CLASSES}
-                >
+                <label htmlFor="contact-email" className={LABEL_CLASSES}>
                   <span className="text-accent">02</span> / email
                 </label>
                 <input
@@ -184,10 +178,7 @@ export default function Contact() {
             </div>
 
             <div className="mt-8">
-              <label
-                htmlFor="contact-message"
-                className={LABEL_CLASSES}
-              >
+              <label htmlFor="contact-message" className={LABEL_CLASSES}>
                 <span className="text-accent">03</span> / message
               </label>
               <textarea
@@ -210,7 +201,11 @@ export default function Contact() {
                 className="group inline-flex items-center gap-3 rounded-full bg-signal px-7 py-4 font-mono text-sm font-bold uppercase tracking-wider text-ink shadow-[4px_4px_0_0_var(--text)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {sending ? 'sending…' : 'send it'}
-                <FiArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                <FiArrowRight
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </button>
 
               <div aria-live="polite" className="min-h-[1.25rem] text-sm">

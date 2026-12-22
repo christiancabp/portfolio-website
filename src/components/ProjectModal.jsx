@@ -107,8 +107,7 @@ export default function ProjectModal({ project, onClose }) {
                 transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
               />
               <p className="font-mono text-xs text-muted sm:text-sm">
-                <span className="text-accent">cbermeo:~$</span>{' '}
-                launching {project.title}…
+                <span className="text-accent">cbermeo:~$</span> launching {project.title}…
                 <span className="caret-blink ml-0.5 text-accent">▊</span>
               </p>
             </div>

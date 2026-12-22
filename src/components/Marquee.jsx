@@ -1,7 +1,13 @@
 // Seamless infinite ticker. Content is rendered twice inside one track and the
 // track slides by -50% (see .marquee-track in index.css), so the loop has no
 // visible seam. Purely decorative — screen readers skip it.
-export default function Marquee({ items, duration = 30, reverse = false, className = '', separator = '✺' }) {
+export default function Marquee({
+  items,
+  duration = 30,
+  reverse = false,
+  className = '',
+  separator = '✺',
+}) {
   const row = (copy) => (
     <div className="flex shrink-0 items-center">
       {items.map((item, i) => (

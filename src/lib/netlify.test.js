@@ -3,15 +3,19 @@ import { encode, summarizeFields, diagnoseResponse } from './netlify'
 
 describe('encode', () => {
   it('url-encodes form fields', () => {
-    expect(encode({ 'form-name': 'contact', name: 'Ada L', email: 'a@b.co' }))
-      .toBe('form-name=contact&name=Ada%20L&email=a%40b.co')
+    expect(encode({ 'form-name': 'contact', name: 'Ada L', email: 'a@b.co' })).toBe(
+      'form-name=contact&name=Ada%20L&email=a%40b.co',
+    )
   })
 })
 
 describe('summarizeFields', () => {
   it('reports lengths, never values', () => {
-    expect(summarizeFields({ name: 'Ada', message: 'secret', 'bot-field': '' }))
-      .toEqual({ name: 3, message: 6, 'bot-field': 0 })
+    expect(summarizeFields({ name: 'Ada', message: 'secret', 'bot-field': '' })).toEqual({
+      name: 3,
+      message: 6,
+      'bot-field': 0,
+    })
   })
 
   it('tolerates missing input', () => {
@@ -38,7 +42,8 @@ describe('diagnoseResponse', () => {
   })
 
   it('treats a plain 2xx as accepted', () => {
-    expect(diagnoseResponse({ status: 200, contentType: 'text/html', body: '<p>Thank you!</p>' }))
-      .toBe('Accepted by Netlify Forms.')
+    expect(
+      diagnoseResponse({ status: 200, contentType: 'text/html', body: '<p>Thank you!</p>' }),
+    ).toBe('Accepted by Netlify Forms.')
   })
 })

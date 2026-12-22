@@ -9,7 +9,10 @@ describe('groupByCategory', () => {
       { name: 'CSS', category: 'Frontend' },
     ]
     expect(groupByCategory(skills)).toEqual({
-      Frontend: [{ name: 'React', category: 'Frontend' }, { name: 'CSS', category: 'Frontend' }],
+      Frontend: [
+        { name: 'React', category: 'Frontend' },
+        { name: 'CSS', category: 'Frontend' },
+      ],
       Backend: [{ name: 'Node', category: 'Backend' }],
     })
   })
