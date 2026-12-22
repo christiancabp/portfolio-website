@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { MotionConfig } from 'motion/react'
 import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/anybody/wdth.css'
 import '@fontsource-variable/jetbrains-mono'
@@ -12,7 +13,10 @@ import { ThemeProvider } from './context/ThemeProvider'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>
-      <CharliPage />
+      {/* Same setting as the home page: reduced motion drops slides and scales. */}
+      <MotionConfig reducedMotion="user">
+        <CharliPage />
+      </MotionConfig>
     </ThemeProvider>
   </React.StrictMode>,
 )

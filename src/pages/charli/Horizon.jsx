@@ -28,21 +28,24 @@ export default function Horizon() {
               <span
                 aria-hidden="true"
                 className={`relative block h-4 w-4 rounded-full border-2 ${
-                  i === 0 ? 'border-signal bg-signal' : 'border-border bg-bg'
+                  stage.live ? 'border-signal bg-signal' : 'border-dashed border-muted bg-bg'
                 }`}
               >
-                {i === 0 && (
+                {stage.live && (
                   <span className="absolute inset-[-6px] animate-ping rounded-full bg-signal/30" />
                 )}
               </span>
               <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-accent">
                 {stage.stage}
+                {!stage.live && (
+                  <span className="ml-3 tracking-normal text-muted">planned, not built yet</span>
+                )}
               </p>
 
               {stage.feature && (
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="mt-4 border border-signal bg-surface p-5 shadow-[6px_6px_0_0_var(--signal)]"
+                  className="mt-4 border border-dashed border-muted bg-surface p-5"
                 >
                   <div className="flex items-center gap-2">
                     <FiEye className="text-accent" aria-hidden="true" />
@@ -57,9 +60,12 @@ export default function Horizon() {
 
               <ul className="mt-4 space-y-3">
                 {stage.items.map((item) => (
-                  <li key={item.text || item} className="flex gap-3 leading-snug text-text">
-                    <span aria-hidden="true" className={i === 0 ? 'text-accent' : 'text-muted'}>
-                      {i === 0 ? '●' : '○'}
+                  <li
+                    key={item.text || item}
+                    className={`flex gap-3 leading-snug ${stage.live ? 'text-text' : 'text-muted'}`}
+                  >
+                    <span aria-hidden="true" className={stage.live ? 'text-accent' : 'text-muted'}>
+                      {stage.live ? '●' : '○'}
                     </span>
                     <span>
                       {item.text || item}

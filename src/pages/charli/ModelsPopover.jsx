@@ -93,7 +93,7 @@ export default function ModelsPopover() {
           }
           open ? setOpen(false) : show()
         }}
-        className="whitespace-nowrap font-medium text-accent underline decoration-accent/60 decoration-dotted underline-offset-4 transition-colors hover:decoration-solid focus-visible:decoration-solid focus-visible:outline-none"
+        className="whitespace-nowrap font-medium text-accent underline decoration-accent/60 decoration-dotted underline-offset-4 transition-colors hover:decoration-solid focus-visible:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         What models?
       </button>

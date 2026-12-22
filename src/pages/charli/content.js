@@ -15,21 +15,38 @@ import {
 } from 'react-icons/fi'
 
 // Everything on /charli is public, while the repo is private. Keep it public-safe:
-// no addresses, IPs, usernames, camera placement or device inventory.
+// no addresses, IPs, usernames, camera placement or device inventory. The one
+// deliberate exception is the build's own parts list (STACK's hardware row and
+// HUB_PARTS): it names what CHARLI runs on, not what is installed where.
+
+// Figures the page quotes in more than one place are written once, here, and
+// every sentence and stat below is built from them so they can't drift apart.
+export const FACTS = {
+  liveSince: 'Feb 2026',
+  tests: '500+',
+  suites: 12,
+  conflictErrors: '~15,000',
+}
+
+// The chat apps CHARLI answers on today.
+export const CHANNELS = ['WhatsApp', 'Telegram']
+
+// The tiers of the policy file, in the order it evaluates them.
+export const POLICY_TIERS = ['allow', 'approve', 'deny']
 
 export const STATS = [
-  { value: 'Feb 2026', label: 'live since' },
-  { value: '24/7', label: 'watching the house' },
-  { value: '3', label: 'chat apps it answers on' },
-  { value: '500+', label: 'automated tests' },
+  { value: FACTS.liveSince, label: 'live since' },
+  { value: '24/7', label: 'camera recording' },
+  { value: String(CHANNELS.length), label: 'chat apps it answers on' },
+  { value: FACTS.tests, label: 'automated tests' },
 ]
 
 // The hero's phone demo, played top to bottom then looped.
 export const CHAT = [
-  { from: 'me', text: 'Charli, is there a package at the door?' },
+  { from: 'me', text: 'Charli, did a package come today?' },
   {
     from: 'charli',
-    text: 'Yes, Sir. The front camera saw a delivery at 2:14 pm, and it’s still on the porch.',
+    text: 'Yes, Sir. A camera saw a delivery at 2:14 pm, and nobody has picked it up yet.',
   },
   { from: 'me', text: 'Is everyone home?' },
   {
@@ -47,7 +64,7 @@ export const CAPABILITIES = [
   {
     icon: FiMessageCircle,
     title: 'Talks to the family',
-    body: 'Text CHARLI on WhatsApp or Telegram like a friend. It knows who it’s talking to: Sir, Madam, and Milady.',
+    body: `Text CHARLI on ${CHANNELS.join(' or ')} like a friend. It knows who it’s talking to: Sir, Madam, and Milady.`,
   },
   {
     icon: FiEye,
@@ -66,16 +83,16 @@ export const CAPABILITIES = [
   },
 ]
 
-// Topology: `live` nodes are running today; the rest are on the way.
+// Topology: `live` nodes are running today; the rest are planned and drawn dashed.
 export const NODES = [
   {
     id: 'phones',
     label: 'Family phones',
-    sub: 'WhatsApp · Telegram',
+    sub: CHANNELS.join(' · '),
     icon: FiSmartphone,
     live: true,
   },
-  { id: 'voice', label: 'Voice in each room', sub: '“Hey Charli”', icon: FiMic, live: true },
+  { id: 'voice', label: 'Voice in each room', sub: 'ask out loud', icon: FiMic, live: true },
   { id: 'hub', label: 'Desk companion', sub: 'voice · camera', icon: FiMonitor, live: true },
   { id: 'glasses', label: 'Smart glasses', sub: 'CHARLI on the go', icon: FiEye, live: false },
   { id: 'charli', label: 'CHARLI', sub: 'on a Mac mini', icon: FiCpu, live: true, core: true },
@@ -98,47 +115,60 @@ export const EDGES = [
   ['house', 'solar'],
 ]
 
-// Node centers in each layout's own viewBox.
+// Node centers and pill sizes in each layout's own viewBox. `widths` overrides
+// the pill width for a node whose caption needs more room.
 export const LAYOUTS = {
+  // Voice sits above the house hub, not with the ways in, because it talks to
+  // the hub directly: from the left column its wire would run behind CHARLI.
   wide: {
     viewBox: '0 0 1000 520',
     axis: 'x',
+    node: { w: 188, h: 58, labelSize: 14, subSize: 10.5, iconSize: 20, iconX: 18, textX: 48 },
+    core: { w: 190, h: 76, labelSize: 20 },
     pos: {
-      phones: [130, 70],
-      voice: [130, 190],
-      hub: [130, 330],
-      glasses: [130, 450],
-      charli: [440, 260],
-      local: [440, 440],
-      house: [690, 260],
-      cameras: [890, 120],
-      devices: [890, 260],
-      solar: [890, 400],
+      phones: [130, 110],
+      hub: [130, 260],
+      glasses: [130, 410],
+      charli: [430, 260],
+      local: [430, 440],
+      voice: [670, 80],
+      house: [670, 260],
+      cameras: [890, 150],
+      devices: [890, 290],
+      solar: [890, 430],
     },
   },
+  // Phones: two columns of pills with a clear channel down the middle. A node
+  // sits either in a column or on the channel, and every wire runs through open
+  // space, so no pill covers another and no wire passes behind an unrelated one.
   tall: {
-    viewBox: '0 0 360 800',
+    viewBox: '0 0 344 662',
     axis: 'y',
+    node: { w: 154, h: 54, labelSize: 12.5, subSize: 10, iconSize: 18, iconX: 12, textX: 36 },
+    core: { w: 160, h: 64, labelSize: 17 },
+    widths: { phones: 178 },
     pos: {
-      phones: [92, 50],
-      voice: [268, 50],
-      hub: [92, 150],
-      glasses: [268, 150],
-      charli: [180, 300],
-      local: [268, 420],
-      house: [130, 540],
-      cameras: [70, 720],
-      devices: [180, 720],
-      solar: [290, 720],
+      phones: [172, 40],
+      hub: [79, 124],
+      glasses: [265, 124],
+      charli: [172, 238],
+      voice: [79, 342],
+      local: [265, 342],
+      house: [172, 442],
+      cameras: [79, 542],
+      devices: [265, 542],
+      solar: [172, 624],
     },
   },
 }
 
+// `live` marks the one stage that is running today; the others are plans.
 export const HORIZON = [
   {
     stage: 'Live now',
+    live: true,
     items: [
-      'CHARLI on WhatsApp, Telegram and an iPhone app',
+      `CHARLI on ${CHANNELS.join(', ')} and an iPhone app`,
       'Knows who’s home and what the cameras saw',
       'Phone approvals for anything sensitive',
       'A desk companion that listens, thinks and talks back',
@@ -162,18 +192,86 @@ export const HORIZON = [
     feature: {
       title: 'CHARLI smart glasses',
       quote: '“Hey Charli, what am I looking at?”',
-      body: 'CHARLI’s eyes and ears out in the world, through smart glasses and a phone app.',
+      body: 'CHARLI’s eyes and ears out in the world, through smart glasses.',
     },
     items: ['A projected workstation CHARLI can see and draw on', 'Desk robots with a CHARLI face'],
   },
 ]
 
-// ── The "for engineers" deep dive ────────────────────────────────────────────
+// ── The engineering section ──────────────────────────────────────────────────
+
+// What is mine and what is not, shown near the top of the page. Only parts the
+// page itself attributes: named third-party products on one side, the code
+// specific to this house on the other.
+export const PROVENANCE = [
+  {
+    id: 'mine',
+    title: 'What I wrote',
+    items: [
+      {
+        name: 'charli-home',
+        what: 'A Python MCP server: the tools that tell CHARLI about the house, and every guarded action.',
+      },
+      {
+        name: 'The policy file',
+        what: `${POLICY_TIERS.length} tiers (${POLICY_TIERS.join(', ')}) ending in a catch-all deny. The server refuses to start without it.`,
+      },
+      {
+        name: 'Monitoring',
+        what: 'A deterministic script with an external dead-man’s switch. No LLM in the alarm path.',
+      },
+      {
+        name: 'Tests, CI and deploys',
+        what: `${FACTS.tests} tests in ${FACTS.suites} suites on every push; deploys test, back up, then smoke-test the live agent.`,
+      },
+    ],
+  },
+  {
+    id: 'shelf',
+    title: 'What is off the shelf',
+    items: [
+      { name: 'Hermes Agent', what: 'The agent itself, running on a Mac mini.' },
+      {
+        name: 'Home Assistant',
+        what: 'The smart-home platform, its own MCP server for everyday control, and the approval prompt on a parent’s phone.',
+      },
+      { name: 'Whisper + Piper', what: 'Room voice, through Home Assistant’s Assist pipeline.' },
+      {
+        name: 'Gemini, Claude, Ollama',
+        what: 'The models: a chain of frontier models that falls back to a local one.',
+      },
+    ],
+  },
+]
+
+// How one sensitive request travels, and whose hands it is in at each step.
+export const APPROVAL_PATH = [
+  {
+    where: 'Hermes Agent',
+    title: 'CHARLI asks',
+    body: 'Sensitive actions can only be requested. The model never holds the means to confirm one.',
+  },
+  {
+    where: 'charli-home, its own OS account',
+    title: 'The policy file decides',
+    body: `Each request is matched against ${POLICY_TIERS.length} tiers: ${POLICY_TIERS.join(', ')}. Anything unlisted hits the catch-all deny.`,
+  },
+  {
+    where: 'a parent’s phone',
+    title: 'A parent approves',
+    body: 'Home Assistant asks a parent to approve or deny, on their phone.',
+  },
+  {
+    where: 'Home Assistant',
+    title: 'The house acts',
+    body: 'Home Assistant performs the action itself, from its own allowlist.',
+  },
+]
 
 export const DECISIONS = [
   {
     title: 'Policy as code, not prompt text',
-    body: 'Every action CHARLI can take on the house goes through one policy file with three tiers (allow, approve, deny) ending in a catch-all deny; the server refuses to start without it. Tests prove each rule.',
+    body: `Every action my charli-home server can take on the house goes through one policy file with ${POLICY_TIERS.length} tiers (${POLICY_TIERS.join(', ')}) ending in a catch-all deny; the server refuses to start without it. Tests prove each rule.`,
   },
   {
     title: 'Out-of-band human approval',
@@ -181,7 +279,7 @@ export const DECISIONS = [
   },
   {
     title: 'Least privilege, enforced by the OS',
-    body: 'The house tools (a Python MCP server) run in their own locked-down account with a limited-permission key the agent itself can’t read, and refuse to start with an admin key. Even a fully compromised agent can’t take over the house.',
+    body: 'The house tools (a Python MCP server) run in their own locked-down account with a limited-permission key the agent itself can’t read, and refuse to start with an admin key. A fully compromised agent keeps the everyday control Home Assistant gives it; it cannot read that key, and it cannot approve its own requests.',
   },
   {
     title: 'No LLM in the alarm path',
@@ -193,7 +291,7 @@ export const DECISIONS = [
   },
   {
     title: 'Tested, scanned, deployed safely',
-    body: '12 suites (pytest, node:test, Vitest in the real Workers runtime) run in CI on every push, with a secret scan over all of git history and a doc-link check. Deploys run the tests, back up config, then smoke-test the live agent.',
+    body: `${FACTS.tests} tests in ${FACTS.suites} suites (pytest, node:test, Vitest in the real Workers runtime) run in CI on every push, with a secret scan over all of git history and a doc-link check. Deploys run the tests, back up config, then smoke-test the live agent.`,
   },
 ]
 
@@ -212,12 +310,32 @@ export const LESSONS = [
     rule: 'Multi-provider fallback, plus a billing check that alerts on its own.',
   },
   {
-    incident: 'Two agents polled the same chat bot: ~15,000 conflict errors in a month.',
+    incident: `Two agents polled the same chat bot: ${FACTS.conflictErrors} conflict errors in a month.`,
     rule: 'One consumer per channel credential; cutovers are atomic.',
   },
   {
     incident: '“Only the parents can control the house” lived only in the system prompt.',
     rule: 'Rules that matter are code, with tests.',
+  },
+]
+
+// The strip under the hero stats: the route into the engineering section, with
+// the facts a skimming engineer should not miss. Counts come from the data above.
+export const ENGINEER_FACTS = [
+  {
+    value: String(POLICY_TIERS.length),
+    label: 'policy tiers',
+    detail: `${POLICY_TIERS.join(', ')}, ending in a catch-all deny`,
+  },
+  {
+    value: String(FACTS.suites),
+    label: 'test suites in CI',
+    detail: `${FACTS.tests} tests, run on every push`,
+  },
+  {
+    value: String(LESSONS.length),
+    label: 'failures turned into rules',
+    detail: `one of them: ${FACTS.conflictErrors} conflict errors in a month`,
   },
 ]
 
@@ -231,8 +349,8 @@ export const STACK = [
 
 // The desk companion's orb walks this loop; the screen line under it changes too.
 export const HUB_STATES = [
-  { id: 'idle', label: 'Idle', line: 'Say “Hey Charli”…' },
-  { id: 'listening', label: 'Listening', line: '“Hey Charli, how’s the house?”' },
+  { id: 'idle', label: 'Idle', line: 'Say the wake word…' },
+  { id: 'listening', label: 'Listening', line: '“How’s the house?”' },
   { id: 'thinking', label: 'Thinking', line: 'Checking cameras, lights and solar…' },
   { id: 'speaking', label: 'Speaking', line: '“All quiet, Sir. The solar panels are busy today.”' },
 ]
@@ -240,7 +358,7 @@ export const HUB_STATES = [
 export const HUB_FEATURES = [
   {
     title: 'Wake it with your voice',
-    body: 'Say “Hey Charli” from across the room and it starts listening.',
+    body: 'Say its wake word from across the room and it starts listening.',
   },
   {
     title: 'An orb that shows its mood',

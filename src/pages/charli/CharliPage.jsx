@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import Rise from '../../components/Rise'
 import { FiArrowLeft, FiArrowUpRight, FiLock } from 'react-icons/fi'
 import Cursor from '../../components/Cursor'
 import Footer from '../../components/Footer'
@@ -9,30 +10,18 @@ import ThemeToggle from '../../components/ThemeToggle'
 import ChatDemo from './ChatDemo'
 import DeepDive from './DeepDive'
 import DeskCompanion from './DeskCompanion'
+import EngineerBrief from './EngineerBrief'
 import Horizon from './Horizon'
 import Topology from './Topology'
 import { CAPABILITIES, STATS } from './content'
 
 // Case study for CHARLI. The repo is private (it maps a real family's house),
-// so this page tells the story instead of linking to the code: plain language
-// up top for everyone, with the engineering folded into DeepDive.
+// so this page tells the story instead of linking to the code. It has two
+// readers: family-friendly language carries the tour, and an engineer gets a
+// short brief under the hero that jumps to the engineering section (DeepDive),
+// which is always open. The roadmap comes last: it is plans, not work done.
 
 const EASE = [0.16, 1, 0.3, 1]
-
-function Rise({ children, delay = 0, className = '' }) {
-  return (
-    <span className={`block overflow-hidden ${className}`}>
-      <motion.span
-        className="block"
-        initial={{ y: '110%' }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1, delay, ease: EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  )
-}
 
 function TopBar() {
   return (
@@ -51,6 +40,12 @@ function TopBar() {
           </span>
         </a>
         <div className="flex items-center gap-1.5">
+          <a
+            href="#engineering"
+            className="hidden rounded-full px-3.5 py-2 font-mono text-[0.8rem] font-medium lowercase text-muted transition-colors hover:text-text sm:inline-flex"
+          >
+            for engineers
+          </a>
           <a
             href="/#projects"
             className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-mono text-[0.8rem] font-medium lowercase text-muted transition-colors hover:text-text"
@@ -102,9 +97,19 @@ export default function CharliPage() {
                 My own JARVIS, running my real house.
               </p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                CHARLI is a personal AI assistant I built from scratch. My family texts it like a
-                friend. It keeps an eye on the house, answers questions, and never does anything
-                risky without a parent's OK.
+                CHARLI is the AI assistant I built for my family. They text it like a friend. It
+                keeps an eye on the house, answers questions, and never does anything risky without
+                a parent's OK.
+              </p>
+              {/* Says what is and isn't mine before anyone has to ask. */}
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+                The agent and the smart-home platform are off the shelf:{' '}
+                <span className="text-text">Hermes Agent</span> and{' '}
+                <span className="text-text">Home Assistant</span>. What I wrote is the layer that
+                keeps it safe: an MCP server, its policy file, the monitoring and the tests.{' '}
+                <a href="#built-on" className="link-underline whitespace-nowrap text-accent">
+                  See the split
+                </a>
               </p>
             </motion.div>
           </div>
@@ -144,6 +149,9 @@ export default function CharliPage() {
               </span>
             </p>
           </Reveal>
+          <Reveal className="mt-14">
+            <EngineerBrief />
+          </Reveal>
         </div>
 
         <Section id="what" index={1} eyebrow="What it does" title="Meet CHARLI">
@@ -178,19 +186,17 @@ export default function CharliPage() {
           <Topology />
         </Section>
 
-        <Section id="desk" index={3} eyebrow="Its body" title="The desk companion">
+        <Section id="engineering" index={3} eyebrow="For engineers" title="How it's built">
+          <DeepDive />
+        </Section>
+
+        <Section id="desk" index={4} eyebrow="Its body" title="The desk companion">
           <DeskCompanion />
         </Section>
 
-        <Section id="horizon" index={4} eyebrow="What's next" title="On the horizon">
+        <Section id="horizon" index={5} eyebrow="What's next" title="On the horizon">
           <Horizon />
         </Section>
-
-        <section className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8 md:pb-32">
-          <Reveal>
-            <DeepDive />
-          </Reveal>
-        </section>
 
         <section className="bg-signal text-ink">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-end md:justify-between">
