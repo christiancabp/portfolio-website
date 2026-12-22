@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Page not found | Christian Bermeo</title>
+    <meta name="theme-color" content="#0c0b0a" />
+    <!--
+      Netlify serves this file, with status 404, for any path that is not a real
+      file. It is copied to dist/ as is, so it cannot use the bundled CSS or
+      fonts (their file names are hashed): the palette is repeated from
+      src/index.css and the type falls back to system fonts. Links are absolute
+      because the page is served at any depth.
+    -->
+    <!-- Same pre-paint theme decision as /index.html and src/lib/theme.js; keep them in sync. -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          var d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (s === 'dark' || (s !== 'light' && d)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #efebe2;
+        --surface: #f7f4ee;
+        --text: #121110;
+        --muted: #6b665e;
+        --accent: #c2340a;
+        --border: #d6d0c4;
+        --signal: #ff4f1a;
+        --ink: #0e0d0c;
+        --sans: ui-sans-serif, system-ui, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+      }
+      .dark {
+        --bg: #0c0b0a;
+        --surface: #151412;
+        --text: #ede8de;
+        --muted: #8e887d;
+        --accent: #ff5a24;
+        --border: #2a2724;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: var(--signal);
+        color: var(--ink);
+      }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 3.5rem;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .meta b {
+        font-weight: inherit;
+        color: var(--accent);
+      }
+      .dot {
+        display: inline-block;
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        background: var(--signal);
+        transform: translateY(-1px);
+      }
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 0;
+      }
+      .prompt {
+        margin: 0 0 1rem;
+        font-family: var(--mono);
+        font-size: 0.95rem;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .prompt b {
+        font-weight: inherit;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: clamp(2.5rem, 9vw, 6.5rem);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+      /* An empty inline-block sits on the text baseline, like the hero's caret. */
+      .caret {
+        display: inline-block;
+        width: 0.34em;
+        height: 0.62em;
+        margin-left: 0.12em;
+        background: var(--signal);
+        animation: blink 1.1s steps(1, end) infinite;
+      }
+      @keyframes blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .lede {
+        max-width: 28rem;
+        margin: 2.5rem 0 0;
+        padding-left: 1rem;
+        border-left: 2px solid var(--signal);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.75rem;
+        margin-top: 2.5rem;
+        font-family: var(--mono);
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      /* --signal is a fill, so it always carries ink text. */
+      .button {
+        padding: 0.875rem 1.5rem;
+        border-radius: 999px;
+        background: var(--signal);
+        color: var(--ink);
+        box-shadow: 4px 4px 0 0 var(--text);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .button:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 0 var(--text);
+      }
+      .link {
+        padding-bottom: 0.2rem;
+        border-bottom: 2px solid var(--accent);
+      }
+      .link:hover {
+        color: var(--accent);
+      }
+      @media (min-width: 640px) {
+        main {
+          padding: 3.5rem 2rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .caret {
+          animation: none;
+        }
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="meta">
+        <span><b>[</b> error / 404 <b>]</b></span>
+        <span><span class="dot"></span>cbermeo.com</span>
+      </p>
+      <div class="body">
+        <p class="prompt"><b>cbermeo:~$</b> open <span id="path">this-page</span></p>
+        <h1>Page not found<span class="caret" aria-hidden="true"></span></h1>
+        <p class="lede">
+          Nothing lives at this address. The link may be old or mistyped. The site itself is two
+          pages, and both are one click away.
+        </p>
+        <nav aria-label="Where to go next">
+          <a class="button" href="/">Back to the portfolio</a>
+          <a class="link" href="/charli/">CHARLI case study</a>
+        </nav>
+      </div>
+    </main>
+    <script>
+      // Echo the missing path in the prompt line. textContent, never innerHTML:
+      // the path is whatever the visitor's link contained.
+      (function () {
+        try {
+          var path = decodeURIComponent(window.location.pathname);
+          if (path.length > 60) path = path.slice(0, 60) + '…';
+          document.getElementById('path').textContent = path;
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

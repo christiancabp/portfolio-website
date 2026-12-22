@@ -1,17 +1,21 @@
 <!doctype html>
 <!--
   Share-card (Open Graph) template. Not part of the production build; Vite
-  only bundles the root index.html.
+  only bundles the pages listed in vite.config.js.
 
-  Regenerate public/og-card.png:
+  Two cards, both exactly 1200x630:
+    /og/               -> public/og-card.png    (home page)
+    /og/?card=charli   -> public/og-charli.png  (/charli case study)
+
+  Regenerate:
     1. npm run dev
-    2. open http://localhost:5173/og/ in Chrome at a 1200x630 viewport, DPR 2
-    3. screenshot the #card element (2400x1260 PNG)
-    4. shrink it (flat colors quantize losslessly-looking; ~400KB -> ~80KB,
-       which keeps WhatsApp previews working):
-       python3 -c "from PIL import Image as I; I.open('public/og-card.png').convert('RGB').quantize(64, method=I.Quantize.MEDIANCUT, dither=I.Dither.NONE).save('public/og-card.png', optimize=True)"
-    If the image changes, rename the file (and the og:image/twitter:image
-    URLs in index.html): link-preview caches key on the URL.
+    2. open the card URL in Chrome at a 1200x630 viewport, device pixel ratio 1
+    3. screenshot the #card element (a 1200x630 PNG, roughly 100 KB; keep it
+       under 300 KB so every messenger shows the preview)
+    4. look at the PNG before committing it
+  Link-preview caches key on the image URL. When a card changes, bump the
+  ?v= number on its og:image and twitter:image URLs (index.html or
+  charli/index.html) so LinkedIn, Slack and the rest fetch the new file.
 -->
 <html lang="en" class="dark">
   <head>

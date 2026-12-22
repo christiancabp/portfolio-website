@@ -12,6 +12,19 @@ export default defineType({
       description: 'Order on the site: 1 shows first (P/01). Projects without one go last.',
       validation: (r) => r.integer().min(1),
     }),
+    defineField({
+      name: 'featured',
+      type: 'boolean',
+      description:
+        'On: a main project. Off: a secondary one (an early experiment or course exercise) that the site gives less weight. Left unset, the site treats the project as featured.',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'status',
+      type: 'string',
+      description:
+        'Optional short label shown as a small badge on the card, such as "In development". Leave empty for finished work.',
+    }),
     defineField({name: 'description', type: 'text', rows: 3}),
     defineField({name: 'image', type: 'image', options: {hotspot: true}}),
     // A same-site path like "/charli" makes the card link to a case-study page

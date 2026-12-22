@@ -5,7 +5,27 @@
 [build.environment]
   NODE_VERSION = "20"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No redirect rules on purpose. The site is two real HTML files (/ and
+# /charli/) with no client-side router, so there is nothing for an SPA
+# catch-all to serve. Any other path gets dist/404.html (from public/404.html)
+# with a real 404 status, which Netlify does by itself when that file exists.
+
+# Vite fingerprints everything under /assets/ (JS, CSS, fonts), so a file name
+# never changes content and can be cached for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Baseline security headers. The Content-Security-Policy only restricts who may
+# frame this site. It deliberately has no script-src or default-src: the pages
+# carry an inline theme script, read from the Sanity API and image CDN, and
+# embed third-party project previews in iframes.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"

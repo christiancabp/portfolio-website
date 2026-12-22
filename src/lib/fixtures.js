@@ -1,4 +1,5 @@
 // Dev-only fallback content (used by useContent when Sanity is empty in dev).
+// Kept in step with backend_sanity/scripts/seed.js and seed.md.
 // Project cards use screenshots in /public/images/projects; skill icons are
 // rendered from react-icons in the Skills component (no image files needed).
 const spaceAssault = '/images/projects/space-assault.png'
@@ -9,9 +10,9 @@ const novalife = '/images/projects/novalife.png'
 
 export const profileFixture = {
   name: 'Christian Bermeo',
-  title: 'Software Engineer / Creative Developer',
-  tagline: 'I build fast, production-ready web and mobile apps, end to end.',
-  bio: 'Full-stack developer focused on clean, performant React front-ends and pragmatic, well-tested back-ends. The details matter to me.',
+  title: 'Software Engineer',
+  tagline: 'I build fast, production-ready web and mobile apps — end to end.',
+  bio: 'Full-stack software engineer focused on clean, performant React front-ends and pragmatic, well-tested back-ends. The details matter to me.',
   email: 'hello@cbermeo.com',
   resumeUrl: '/resume/Christian%20Bermeo%20Resume%202026.pdf',
   socials: [
@@ -36,35 +37,41 @@ export const aboutsFixture = [
 
 export const experiencesFixture = [
   {
-    role: 'Software Developer',
-    company: 'PCI',
+    role: 'Software Engineer',
+    company: 'Premier Consulting Integration (PCI)',
     companyUrl: 'https://www.pci.us',
     location: 'Remote',
     startDate: '2022-09-01',
     endDate: null,
     current: true,
     highlights: [
-      'Design and implement end-to-end features used by real production users of an ERP system.',
-      'Improved user experience and accessibility across the app.',
+      'Built full-stack features from design to production across React front ends, secure REST APIs in Node.js/Express and Python/Django services, and AWS infrastructure.',
+      'Architected and published a shared UI component library with React, Tailwind and Storybook on GitHub Packages, used across multiple React products to keep them visually consistent.',
+      'Integrated third-party financial services, including Plaid and Stripe, for banking and payment workflows.',
+      'Maintained Docker-based CI/CD pipelines with GitHub Actions.',
+      'Led full-stack feature implementations end to end in a cross-functional Agile team.',
     ],
     logo: null,
   },
   {
-    role: 'Service Member',
-    company: 'United States Army',
+    role: 'Wheeled Vehicle Mechanic (91B)',
+    company: 'New York Army National Guard',
     companyUrl: '',
-    location: 'Long Island, NY',
-    startDate: '2020-12-01',
-    endDate: '2021-08-01',
+    location: 'NY',
+    startDate: '2015-07-01',
+    endDate: '2022-07-01',
     current: false,
     highlights: [
-      'Supported the New York Joint Task Force COVID-19 response at a vaccination pop-up clinic.',
-      'Provided operational support at the Jones Beach vaccination site and alternate care facility.',
+      'Served seven years in the New York Army National Guard while working full time as a civilian.',
+      'Completed Basic Training and Advanced Individual Training (AIT) at the U.S. Army Ordnance School, Fort Lee, VA, graduating with honors.',
+      'New York Joint Task Force COVID-19 mission (Dec 2020 to Aug 2021): provided operational support at the Jones Beach vaccination site and alternate care facility, managing patient routing logistics and ensuring compliance across a high-volume, time-critical operation.',
     ],
     logo: null,
   },
 ]
 
+// `featured: false` marks a project as secondary (a missing value counts as
+// featured); `status` is a short badge on the card.
 export const projectsFixture = [
   {
     title: 'C.H.A.R.L.I.',
@@ -74,6 +81,7 @@ export const projectsFixture = [
     projectLink: '/charli',
     codeLink: '',
     tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript'],
+    featured: true,
   },
   {
     title: 'NovaLife',
@@ -83,6 +91,8 @@ export const projectsFixture = [
     projectLink: 'https://novalife.fit',
     codeLink: '',
     tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Next.js', 'AI'],
+    featured: true,
+    status: 'In development',
   },
   {
     title: 'Space Assault',
@@ -92,6 +102,7 @@ export const projectsFixture = [
     projectLink: 'https://space-assault.vercel.app',
     codeLink: 'https://github.com/christiancabp/space-assault',
     tags: ['Three.js', 'React', 'TypeScript', 'Shaders', 'Game'],
+    featured: true,
   },
   {
     title: 'Hangman 3D',
@@ -100,15 +111,17 @@ export const projectsFixture = [
     projectLink: 'https://hangman-3d.vercel.app',
     codeLink: 'https://github.com/christiancabp/Hangman-3D',
     tags: ['Three.js', 'React', 'TypeScript', 'Game'],
+    featured: false,
   },
   {
     title: 'Raging Sea',
     description:
-      'A real-time animated ocean surface driven by custom GLSL vertex & fragment shaders.',
+      "A real-time animated ocean surface driven by GLSL vertex & fragment shaders, built while following Bruno Simon's Three.js Journey course.",
     image: ragingSea,
     projectLink: 'https://raging-sea-snowy.vercel.app',
     codeLink: 'https://github.com/christiancabp/RagingSea-threeJS',
     tags: ['Three.js', 'JavaScript', 'Shaders'],
+    featured: false,
   },
 ]
 
@@ -149,7 +162,8 @@ export const educationFixture = [
     location: '',
     startDate: '2026-09-01',
     endDate: '2029-05-01',
-    description: 'Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.',
+    description:
+      'Completing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.',
     logo: null,
   },
   {
@@ -157,7 +171,7 @@ export const educationFixture = [
     degree: 'A.S.',
     field: 'Computer Science',
     location: '',
-    startDate: '2017-09-01',
+    startDate: null,
     endDate: '2026-05-01',
     description: 'Focus on Computer Science.',
     logo: null,

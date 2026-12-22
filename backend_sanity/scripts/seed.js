@@ -1,6 +1,10 @@
 // Seed content into Sanity. Idempotent (deterministic _ids + createOrReplace).
 // Mirrors ../../seed.md. Run from backend_sanity/:
 //   npx sanity exec scripts/seed.js --with-user-token
+//
+// createOrReplace overwrites each document whole, so an edit made in the Studio
+// that is not copied here first is lost on the next run. Bring this file (and
+// seed.md, and src/lib/fixtures.js) up to date with the Studio before running.
 import {getCliClient} from 'sanity/cli'
 import {createReadStream} from 'node:fs'
 import {resolve} from 'node:path'
@@ -43,9 +47,9 @@ async function run() {
     {
       _id: 'profile', _type: 'profile',
       name: 'Christian Bermeo',
-      title: 'Software Engineer / Creative Developer',
+      title: 'Software Engineer',
       tagline: 'I build fast, production-ready web and mobile apps — end to end.',
-      bio: 'Full-stack developer focused on clean, performant React front-ends and pragmatic, well-tested back-ends. The details matter to me.',
+      bio: 'Full-stack software engineer focused on clean, performant React front-ends and pragmatic, well-tested back-ends. The details matter to me.',
       email: 'hello@cbermeo.com',
       resumePdf,
       socials: [
@@ -55,19 +59,48 @@ async function run() {
     },
 
     // Experience
-    {_id: 'exp-pci', _type: 'experience', role: 'Software Developer', company: 'PCI', companyUrl: 'https://www.pci.us', location: 'Remote', startDate: '2022-09-01', current: true, highlights: ['Design and implement end-to-end features used by real production users of an ERP system.', 'Improved user experience and accessibility across the app.']},
-    {_id: 'exp-army', _type: 'experience', role: 'Service Member', company: 'United States Army', location: 'Long Island, NY', startDate: '2020-12-01', endDate: '2021-08-01', current: false, highlights: ['Supported the New York Joint Task Force COVID-19 response at a vaccination pop-up clinic.', 'Provided operational support at the Jones Beach vaccination site and alternate care facility.']},
+    {
+      _id: 'exp-pci', _type: 'experience',
+      role: 'Software Engineer',
+      company: 'Premier Consulting Integration (PCI)',
+      companyUrl: 'https://www.pci.us',
+      location: 'Remote',
+      startDate: '2022-09-01',
+      current: true,
+      highlights: [
+        'Built full-stack features from design to production across React front ends, secure REST APIs in Node.js/Express and Python/Django services, and AWS infrastructure.',
+        'Architected and published a shared UI component library with React, Tailwind and Storybook on GitHub Packages, used across multiple React products to keep them visually consistent.',
+        'Integrated third-party financial services, including Plaid and Stripe, for banking and payment workflows.',
+        'Maintained Docker-based CI/CD pipelines with GitHub Actions.',
+        'Led full-stack feature implementations end to end in a cross-functional Agile team.',
+      ],
+    },
+    {
+      _id: 'exp-army', _type: 'experience',
+      role: 'Wheeled Vehicle Mechanic (91B)',
+      company: 'New York Army National Guard',
+      location: 'NY',
+      startDate: '2015-07-01',
+      endDate: '2022-07-01',
+      current: false,
+      highlights: [
+        'Served seven years in the New York Army National Guard while working full time as a civilian.',
+        'Completed Basic Training and Advanced Individual Training (AIT) at the U.S. Army Ordnance School, Fort Lee, VA, graduating with honors.',
+        'New York Joint Task Force COVID-19 mission (Dec 2020 to Aug 2021): provided operational support at the Jones Beach vaccination site and alternate care facility, managing patient routing logistics and ensuring compliance across a high-volume, time-critical operation.',
+      ],
+    },
 
     // Education
-    {_id: 'edu-njit', _type: 'education', school: 'New Jersey Institute of Technology (NJIT)', degree: 'B.S.', field: 'Computer Science', startDate: '2026-09-01', endDate: '2029-05-01', description: 'Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.'},
-    {_id: 'edu-lagcc', _type: 'education', school: 'LaGuardia Community College (LAGCC)', degree: 'A.S.', field: 'Computer Science', startDate: '2017-09-01', endDate: '2026-05-01', description: 'Focus on Computer Science.'},
+    {_id: 'edu-njit', _type: 'education', school: 'New Jersey Institute of Technology (NJIT)', degree: 'B.S.', field: 'Computer Science', startDate: '2026-09-01', endDate: '2029-05-01', description: 'Completing this degree while working full time. Focus on Artificial Intelligence & Robotics. Expected graduation May 2029.'},
+    {_id: 'edu-lagcc', _type: 'education', school: 'LaGuardia Community College (LAGCC)', degree: 'A.S.', field: 'Computer Science', endDate: '2026-05-01', description: 'Focus on Computer Science.'},
 
-    // Projects
-    {_id: 'work-novalife', _type: 'work', position: 2, title: 'NovaLife', description: 'An AI photo calorie tracker that gets international food right, starting with Latin American cuisine: snap your plate, or find what to cook with what you have. Bilingual (ES/EN), coming to iPhone and Android.', image: novalife, projectLink: 'https://novalife.fit', tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Next.js', 'AI']},
-    {_id: 'work-space-assault', _type: 'work', position: 3, title: 'Space Assault', description: 'A 3D arcade shooter reimagining Space Invaders, rendered in the browser with WebGL.', image: spaceAssault, projectLink: 'https://space-assault.vercel.app', codeLink: 'https://github.com/christiancabp/space-assault', tags: ['Three.js', 'React', 'TypeScript', 'Shaders', 'Game']},
-    {_id: 'work-hangman-3d', _type: 'work', position: 4, title: 'Hangman 3D', description: 'A playful 3D take on the classic Hangman word game.', image: hangman, projectLink: 'https://hangman-3d.vercel.app', codeLink: 'https://github.com/christiancabp/Hangman-3D', tags: ['Three.js', 'React', 'TypeScript', 'Game']},
-    {_id: 'work-raging-sea', _type: 'work', position: 5, title: 'Raging Sea', description: 'A real-time animated ocean surface driven by custom GLSL vertex & fragment shaders.', image: ragingSea, projectLink: 'https://raging-sea-snowy.vercel.app', codeLink: 'https://github.com/christiancabp/RagingSea-threeJS', tags: ['Three.js', 'JavaScript', 'Shaders']},
-    {_id: 'work-charli', _type: 'work', position: 1, title: 'C.H.A.R.L.I.', description: "A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.", image: charli, projectLink: '/charli', tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript']},
+    // Projects. `featured: false` marks a project as secondary; a missing
+    // value counts as featured. `status` is a short badge on the card.
+    {_id: 'work-novalife', _type: 'work', position: 2, featured: true, status: 'In development', title: 'NovaLife', description: 'An AI photo calorie tracker that gets international food right, starting with Latin American cuisine: snap your plate, or find what to cook with what you have. Bilingual (ES/EN), coming to iPhone and Android.', image: novalife, projectLink: 'https://novalife.fit', tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'Next.js', 'AI']},
+    {_id: 'work-space-assault', _type: 'work', position: 3, featured: true, title: 'Space Assault', description: 'A 3D arcade shooter reimagining Space Invaders, rendered in the browser with WebGL.', image: spaceAssault, projectLink: 'https://space-assault.vercel.app', codeLink: 'https://github.com/christiancabp/space-assault', tags: ['Three.js', 'React', 'TypeScript', 'Shaders', 'Game']},
+    {_id: 'work-hangman-3d', _type: 'work', position: 4, featured: false, title: 'Hangman 3D', description: 'A playful 3D take on the classic Hangman word game.', image: hangman, projectLink: 'https://hangman-3d.vercel.app', codeLink: 'https://github.com/christiancabp/Hangman-3D', tags: ['Three.js', 'React', 'TypeScript', 'Game']},
+    {_id: 'work-raging-sea', _type: 'work', position: 5, featured: false, title: 'Raging Sea', description: "A real-time animated ocean surface driven by GLSL vertex & fragment shaders, built while following Bruno Simon's Three.js Journey course.", image: ragingSea, projectLink: 'https://raging-sea-snowy.vercel.app', codeLink: 'https://github.com/christiancabp/RagingSea-threeJS', tags: ['Three.js', 'JavaScript', 'Shaders']},
+    {_id: 'work-charli', _type: 'work', position: 1, featured: true, title: 'C.H.A.R.L.I.', description: "A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.", image: charli, projectLink: '/charli', tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript']},
 
     // Skills (icons rendered from react-icons in the frontend — no image needed)
     skill('react', 'React', 'Frontend'),
