@@ -8,14 +8,17 @@ import {
   SKILLS,
 } from '../src/lib/queries.js'
 import {
-  charliNoscript,
+  charliJsonLd,
+  charliStaticHtml,
   contentFromSnapshot,
   escapeHtml,
-  homeNoscript,
+  homeJsonLd,
+  homeStaticHtml,
   metaDescription,
   personJsonLd,
   safeUrl,
   serializeJsonLd,
+  shareTitle,
 } from './html.js'
 
 const ATTACK = '<img src=x onerror="alert(1)">'
@@ -173,8 +176,54 @@ describe('serializeJsonLd', () => {
   })
 })
 
-describe('homeNoscript', () => {
-  const html = homeNoscript(content)
+describe('homeJsonLd', () => {
+  it('describes the site, the profile page and the person as one linked graph', () => {
+    const data = homeJsonLd(
+      { ...content, profile: { ...content.profile, _updatedAt: '2026-12-22T10:00:00Z' } },
+      new Date('2026-12-22'),
+    )
+    const [website, page, person] = data['@graph']
+
+    expect(data['@context']).toBe('https://schema.org')
+    expect(website).toMatchObject({ '@type': 'WebSite', name: 'Christian Bermeo' })
+    expect(page).toMatchObject({
+      '@type': 'ProfilePage',
+      isPartOf: { '@id': website['@id'] },
+      mainEntity: { '@id': person['@id'] },
+      dateModified: '2026-12-22T10:00:00.000Z',
+    })
+    expect(person).toMatchObject({ '@type': 'Person', name: 'Ada Example' })
+    expect(person).not.toHaveProperty('@context')
+  })
+
+  it('leaves out a modified date it does not have', () => {
+    const [, page] = homeJsonLd(contentFromSnapshot({}))['@graph']
+    expect(page).not.toHaveProperty('dateModified')
+  })
+})
+
+describe('charliJsonLd', () => {
+  it('ties the case study to its author and canonical address', () => {
+    expect(charliJsonLd({ headline: 'A title', description: 'A summary.' })).toMatchObject({
+      '@type': 'Article',
+      headline: 'A title',
+      description: 'A summary.',
+      mainEntityOfPage: 'https://cbermeo.com/charli/',
+      author: { '@type': 'Person', name: 'Christian Bermeo' },
+    })
+    expect(charliJsonLd()).not.toHaveProperty('description')
+  })
+})
+
+describe('shareTitle', () => {
+  it('reads the og:title of the page', () => {
+    expect(shareTitle('<meta property="og:title" content="A &amp; B" />')).toBe('A & B')
+    expect(shareTitle('<title>none</title>')).toBe('')
+  })
+})
+
+describe('homeStaticHtml', () => {
+  const html = homeStaticHtml(content)
 
   it('carries the name, title, tagline and contact links', () => {
     expect(html).toContain('>Ada Example</h1>')
@@ -195,7 +244,7 @@ describe('homeNoscript', () => {
 
   it('lists projects with their links, tags and status', () => {
     expect(html).toMatch(/Case <span[^>]*>\(In development\)<\/span>/)
-    expect(html).toMatch(/href="\/case"[^>]*>Case study</)
+    expect(html).toMatch(/href="\/case\/"[^>]*>Case study</)
     expect(html).toContain('Python, MCP')
     expect(html).toMatch(/href="https:\/\/game\.example"[^>]*>Live site</)
     expect(html).toMatch(/href="https:\/\/github\.com\/ada\/game"[^>]*>Source code</)
@@ -212,7 +261,7 @@ describe('homeNoscript', () => {
 
   it('never writes a script-capable address into an href', () => {
     expect(html).not.toContain('javascript:')
-    const hostile = homeNoscript({
+    const hostile = homeStaticHtml({
       ...content,
       projects: [{ title: 'X', projectLink: 'javascript:alert(1)', codeLink: 'data:text/html,x' }],
     })
@@ -220,7 +269,7 @@ describe('homeNoscript', () => {
   })
 
   it('escapes CMS text in every field it prints', () => {
-    const hostile = homeNoscript({
+    const hostile = homeStaticHtml({
       profile: {
         name: ATTACK,
         tagline: ATTACK,
@@ -242,7 +291,7 @@ describe('homeNoscript', () => {
   })
 
   it('falls back to name, title and links when there is no content', () => {
-    const fallback = homeNoscript(contentFromSnapshot({}), { resumeHref: '/resume/cv.pdf' })
+    const fallback = homeStaticHtml(contentFromSnapshot({}), { resumeHref: '/resume/cv.pdf' })
 
     expect(fallback).toContain('>Christian Bermeo</h1>')
     expect(fallback).toContain('<strong>Software Engineer</strong>')
@@ -254,7 +303,7 @@ describe('homeNoscript', () => {
   })
 
   it('leaves the resume out when there is none to link', () => {
-    expect(homeNoscript(contentFromSnapshot({}))).not.toContain('Resume')
+    expect(homeStaticHtml(contentFromSnapshot({}))).not.toContain('Resume')
   })
 })
 
@@ -277,7 +326,7 @@ describe('metaDescription', () => {
   })
 })
 
-describe('charliNoscript', () => {
+describe('charliStaticHtml', () => {
   const charli = {
     STATS: [{ value: '24/7', label: 'watching the house' }],
     CAPABILITIES: [{ icon: () => null, title: 'Talks', body: 'On chat apps.' }],
@@ -303,7 +352,7 @@ describe('charliNoscript', () => {
   }
 
   it('summarises the case study from its content module', () => {
-    const html = charliNoscript(charli, { description: 'A self-hosted assistant.' })
+    const html = charliStaticHtml(charli, { description: 'A self-hosted assistant.' })
 
     expect(html).toContain('>C.H.A.R.L.I.</h1>')
     expect(html).toContain('A self-hosted assistant.')
@@ -321,7 +370,7 @@ describe('charliNoscript', () => {
   })
 
   it('is a short paragraph with a link home when the module gave nothing', () => {
-    const html = charliNoscript({}, { description: 'A self-hosted assistant.' })
+    const html = charliStaticHtml({}, { description: 'A self-hosted assistant.' })
 
     expect(html).toContain('>C.H.A.R.L.I.</h1>')
     expect(html).toContain('A self-hosted assistant.')
@@ -331,7 +380,7 @@ describe('charliNoscript', () => {
   })
 
   it('survives exports that changed shape, and escapes what it prints', () => {
-    const html = charliNoscript(
+    const html = charliStaticHtml(
       {
         STATS: 'not a list',
         CAPABILITIES: [null, 42, { title: ATTACK, body: ATTACK }],

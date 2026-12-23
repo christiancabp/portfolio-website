@@ -51,7 +51,7 @@ The build has two inputs (`vite.config.js`): `index.html` → `src/main.jsx` →
 1. **The queries.** Every query the site runs is a string exported from `src/lib/queries.js`.
 2. **At build time**, a small Vite plugin (`build/content-snapshot.js`) runs each of those queries against Sanity once and exposes the results as the module `virtual:content-snapshot`, an object keyed by the exact query text. The first paint already has the content, with no loading state.
 3. **In the browser**, `useSanity` starts from the snapshot and then asks Sanity again, so an edit published after the last deploy still appears without a rebuild.
-4. **Without JavaScript**, the same build step writes a `<noscript>` copy of the content and a JSON-LD `Person` block into the built HTML, so crawlers and link previewers that never run the script still get the text.
+4. **Without JavaScript**, the same build step writes a plain copy of the content inside `#root` and JSON-LD structured data (the site, the profile page and the person; an article for the case study) into the built HTML. The copy is ordinary markup, not a `<noscript>`, because many readers that skip JavaScript (AI assistants, reader modes) discard `<noscript>`; React empties `#root` when it mounts, and a one-line head script hides the copy until then, so crawlers and link previewers that never run the script still get the text.
 5. **In local dev and in tests** the snapshot is empty. `useContent(query, fixture)` then falls back to `src/lib/fixtures.js` when Sanity returns nothing, so the site is browsable against an empty dataset. Production never uses fixtures.
 
 `useContent` returns `{ data, loading, error, status, retry }`. `status` is `loading`, `error`, `empty` or `ready`; a section renders its content only for `ready` and hands the other three to `ContentState`, so a failed request shows a retry button instead of an empty section.
@@ -76,13 +76,13 @@ Dark mode is a `.dark` class on `<html>`. Colours are CSS custom properties rede
 
 - **Raw WebGL for the hero, not Three.js.** The halftone field is two small fragment shaders (a per-cell noise pass into a texture, then a dot pass) on one full-screen triangle, so it adds a few kilobytes instead of a 3D library. It pauses when off screen or in a hidden tab and draws a single still frame under reduced motion. The cost is hand-written shader set-up and no scene abstractions to lean on.
 - **Real HTML pages, not a router.** Each page has its own metadata, and a wrong address is a real 404. The cost is duplication: the theme script exists in three HTML files and has to be kept identical by hand.
-- **CMS content fetched at build and again in the browser.** Text is in the HTML for crawlers and on screen at first paint, and content edits still show up without a deploy. The cost is two code paths to keep honest, and a `<noscript>` copy and JSON-LD that are only as fresh as the last build.
+- **CMS content fetched at build and again in the browser.** Text is in the HTML for crawlers and on screen at first paint, and content edits still show up without a deploy. The cost is two code paths to keep honest, and a static copy and JSON-LD that are only as fresh as the last build.
 - **Design tokens as CSS variables.** One set of utility classes serves both themes. The cost is that `--accent` (safe for text) and `--signal` (a fill, always with dark text) are a convention the code has to follow, not something the tooling enforces.
 
 ## Known limitations
 
 - The Sanity dataset is public by design: the site reads it without a token, so nothing private belongs in it. `backend_sanity/scripts/cleanup-legacy.js` removes the documents and uploads of retired content types (see below).
-- Nothing in this repository rebuilds the site when content changes. Until the next deploy, the `<noscript>` copy and the JSON-LD describe the content as of the last build.
+- Nothing in this repository rebuilds the site when content changes. Until the next deploy, the static copy and the JSON-LD describe the content as of the last build.
 - The response headers do not include a `script-src` or `default-src` content security policy. The pages carry an inline theme script, read from Sanity's API and image CDN, and embed other sites' project previews, and a policy covering all of that cannot be tested before it is live.
 - The project preview modal embeds each project's deployed site in an iframe, so a preview works only while that site allows being framed.
 

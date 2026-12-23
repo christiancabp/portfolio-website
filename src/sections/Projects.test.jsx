@@ -153,7 +153,8 @@ describe('Projects: card semantics', () => {
     show([CHARLI, NOVA, SPACE])
 
     const link = within(card('CHARLI')).getByRole('link', { name: 'Read the CHARLI case study' })
-    expect(link).toHaveAttribute('href', '/charli')
+    // The stored path has no trailing slash; the link uses the canonical URL.
+    expect(link).toHaveAttribute('href', '/charli/')
     expect(link).not.toHaveAttribute('target')
     expect(within(card('CHARLI')).queryByRole('button')).not.toBeInTheDocument()
   })

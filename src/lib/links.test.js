@@ -1,5 +1,25 @@
 import { describe, it, expect } from 'vitest'
-import { isCaseStudyLink, primaryAction } from './links'
+import { caseStudyHref, isCaseStudyLink, primaryAction } from './links'
+
+describe('caseStudyHref', () => {
+  it('completes a page path with the trailing slash its canonical URL has', () => {
+    expect(caseStudyHref('/charli')).toBe('/charli/')
+    expect(caseStudyHref('/work/charli')).toBe('/work/charli/')
+  })
+
+  it('leaves alone what is already canonical, a file, or carries a query or hash', () => {
+    expect(caseStudyHref('/charli/')).toBe('/charli/')
+    expect(caseStudyHref('/')).toBe('/')
+    expect(caseStudyHref('/resume/cv.pdf')).toBe('/resume/cv.pdf')
+    expect(caseStudyHref('/charli#engineering')).toBe('/charli#engineering')
+    expect(caseStudyHref('/charli?x=1')).toBe('/charli?x=1')
+  })
+
+  it('does not touch other sites, and refuses what the allowlist refuses', () => {
+    expect(caseStudyHref('https://example.com/a')).toBe('https://example.com/a')
+    expect(caseStudyHref('javascript:alert(1)')).toBe('')
+  })
+})
 
 describe('isCaseStudyLink', () => {
   it('treats same-site paths as case studies', () => {
@@ -26,7 +46,7 @@ describe('primaryAction', () => {
   it('is a case-study link for a same-site path', () => {
     expect(primaryAction({ title: 'CHARLI', projectLink: '/charli' })).toEqual({
       kind: 'case-study',
-      href: '/charli',
+      href: '/charli/',
       chip: 'case study',
       cursor: 'read',
       name: 'Read the CHARLI case study',

@@ -113,19 +113,31 @@ describe('contentSnapshot plugin', () => {
       name: 'Ada <Example>',
     })
 
-    const [jsonLd, noscript] = await plugin.transformIndexHtml('<html></html>', {
-      path: '/index.html',
-    })
+    const shell = '<html><head></head><body><div id="root"></div></body></html>'
+    const { html, tags } = await plugin.transformIndexHtml(shell, { path: '/index.html' })
+    const jsonLd = tags.find((tag) => tag.attrs?.type === 'application/ld+json')
     expect(jsonLd).toMatchObject({
       tag: 'script',
       attrs: { type: 'application/ld+json' },
       injectTo: 'head',
     })
-    expect(JSON.parse(jsonLd.children).name).toBe('Ada <Example>')
+    const graph = JSON.parse(jsonLd.children)['@graph']
+    expect(graph.map((node) => node['@type'])).toEqual(['WebSite', 'ProfilePage', 'Person'])
+    expect(graph[2].name).toBe('Ada <Example>')
     expect(jsonLd.children).not.toContain('<')
-    // Only a <noscript> reaches the body, so nothing shows when scripts run.
-    expect(noscript).toMatchObject({ tag: 'noscript', injectTo: 'body-prepend' })
-    expect(noscript.children).toContain('Ada &lt;Example&gt;')
+    // The copy is real markup inside #root, where readers without JavaScript
+    // find it, and a head script plus one rule hide it for everyone else.
+    expect(html).toMatch(/<div id="root"><div data-static>.*Ada &lt;Example&gt;.*<\/div><\/div>/s)
+    // Only the one-line "needs JavaScript" note is in a <noscript>, never the content.
+    expect(html.replace(/<noscript>.*?<\/noscript>/gs, '')).toContain('Ada &lt;Example&gt;')
+    expect(tags.slice(0, 2)).toEqual([
+      {
+        tag: 'script',
+        children: "document.documentElement.classList.add('js')",
+        injectTo: 'head-prepend',
+      },
+      { tag: 'style', children: 'html.js [data-static]{display:none}', injectTo: 'head-prepend' },
+    ])
   })
 
   it('still builds, with one warning and the static fallback, when Sanity is unreachable', async () => {
@@ -137,6 +149,7 @@ describe('contentSnapshot plugin', () => {
     expect(logger.warn).toHaveBeenCalledTimes(1)
     expect(logger.warn.mock.calls[0][0]).toContain('getaddrinfo ENOTFOUND')
     expect(plugin.load(`\0${VIRTUAL_ID}`)).toBe('export default {}')
+    // A shell without the expected #root still gets the copy, in a <noscript>.
     const tags = await plugin.transformIndexHtml('<html></html>', { path: '/index.html' })
     expect(tags.map((tag) => tag.tag)).toEqual(['script', 'noscript'])
     expect(tags[1].children).toContain('Christian Bermeo')

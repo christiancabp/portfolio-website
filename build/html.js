@@ -6,10 +6,10 @@ import {
   SKILLS,
 } from '../src/lib/queries.js'
 import { formatDateRange, groupByCategory, orderedCategories } from '../src/lib/format.js'
-import { safeUrl } from '../src/lib/links.js'
+import { caseStudyHref, safeUrl } from '../src/lib/links.js'
 
 // The static HTML written into the built pages for readers that never run the
-// JavaScript: a <noscript> rendering of the content, and a JSON-LD description
+// JavaScript: a plain rendering of the content, and a JSON-LD description
 // of the person. Pure string builders, so they can be unit-tested; everything
 // that comes from the CMS is escaped on the way in.
 
@@ -130,6 +130,57 @@ export function personJsonLd(content = {}, now = new Date()) {
   return person
 }
 
+const PERSON_ID = `${SITE.url}#person`
+const WEBSITE_ID = `${SITE.url}#website`
+
+/**
+ * The home page's structured data as one graph: the site (the name search
+ * engines show for it), the page as a profile of one person, and the person.
+ */
+export function homeJsonLd(content = {}, now = new Date()) {
+  const { '@context': context, ...person } = personJsonLd(content, now)
+  const profile = content.profile || {}
+  const description = text(profile.bio) || text(profile.tagline)
+
+  const website = {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE.url,
+    name: SITE.name,
+    alternateName: 'cbermeo.com',
+  }
+  const page = {
+    '@type': 'ProfilePage',
+    url: SITE.url,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  }
+  const modified = Date.parse(profile._updatedAt)
+  if (!Number.isNaN(modified)) page.dateModified = new Date(modified).toISOString()
+
+  return {
+    '@context': context,
+    '@graph': [website, page, { '@id': PERSON_ID, ...person, ...(description && { description }) }],
+  }
+}
+
+// The day the case study was first published.
+const CHARLI_PUBLISHED = '2026-12-21'
+
+/** The case study's structured data: an article tied to its author. */
+export function charliJsonLd({ headline = '', description = '' } = {}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: text(headline) || 'C.H.A.R.L.I.',
+    ...(text(description) && { description: text(description) }),
+    image: `${SITE.url}og-charli.png`,
+    datePublished: CHARLI_PUBLISHED,
+    mainEntityOfPage: `${SITE.url}charli/`,
+    author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.name, url: SITE.url },
+  }
+}
+
 // JSON inside a <script> must not be able to close the element or open a
 // comment, so the characters that could are written as unicode escapes.
 export function serializeJsonLd(data) {
@@ -157,7 +208,7 @@ function projectHtml(item) {
   if (!title) return ''
   const status = text(item.status)
   const tags = list(item.tags).map(text).filter(Boolean)
-  const projectLink = safeUrl(item.projectLink)
+  const projectLink = caseStudyHref(item.projectLink)
   const links = joined([
     projectLink && link(projectLink, projectLink.startsWith('/') ? 'Case study' : 'Live site'),
     safeUrl(item.codeLink) && link(item.codeLink, 'Source code'),
@@ -196,11 +247,11 @@ function skillsHtml(skills) {
 }
 
 /**
- * Inner HTML of the home page's <noscript>: the page's content as plain,
+ * The home page's static copy: the page's content as plain,
  * semantic markup. With no content it falls back to name, title and links.
  * `resumeHref` is the resume to link when the profile carries none.
  */
-export function homeNoscript(content = {}, { resumeHref = '' } = {}) {
+export function homeStaticHtml(content = {}, { resumeHref = '' } = {}) {
   const profile = content.profile || FALLBACK_PROFILE
   const email = text(profile.email)
   const resume = safeUrl(profile.resumeUrl) || safeUrl(resumeHref)
@@ -210,8 +261,10 @@ export function homeNoscript(content = {}, { resumeHref = '' } = {}) {
     ...socialLinks(profile).map((social) => link(social.url, social.label)),
   ])
 
+  // The note is for a browser with scripting off; a reader that only fetches
+  // the HTML (and drops <noscript>) starts at the name instead.
   return `<div style="${STYLE.wrap}">
-<p style="${STYLE.note}">The interactive version of this site needs JavaScript. Its content follows as plain text.</p>
+<noscript><p style="${STYLE.note}">The interactive version of this site needs JavaScript. Its content follows as plain text.</p></noscript>
 <header>
 <h1 style="${STYLE.h1}">${escapeHtml(text(profile.name) || SITE.name)}</h1>
 <p style="${STYLE.p}"><strong>${escapeHtml(SITE.jobTitle)}</strong></p>
@@ -236,12 +289,24 @@ function decodeEntities(value) {
   })
 }
 
-// The page's own description meta tag, as plain text. It was written for the
-// public, so it is safe to repeat as the summary's opening line.
-export function metaDescription(html) {
-  const tag = /<meta\b[^>]*\bname=["']description["'][^>]*>/i.exec(html || '')
+// The content of one of the page's own meta tags, as plain text.
+function metaContent(html, attribute, value) {
+  const tag = new RegExp(`<meta\\b[^>]*\\b${attribute}=["']${value}["'][^>]*>`, 'i').exec(
+    html || '',
+  )
   const content = tag && /\bcontent="([^"]*)"|\bcontent='([^']*)'/i.exec(tag[0])
   return content ? decodeEntities(content[1] ?? content[2]).trim() : ''
+}
+
+// The page's own description. It was written for the public, so it is safe to
+// repeat as the summary's opening line.
+export function metaDescription(html) {
+  return metaContent(html, 'name', 'description')
+}
+
+// The page's share title (og:title), used as the case study's headline.
+export function shareTitle(html) {
+  return metaContent(html, 'property', 'og:title')
 }
 
 function titledList(items, titleKey, bodyKey) {
@@ -258,12 +323,12 @@ function titledList(items, titleKey, bodyKey) {
 }
 
 /**
- * Inner HTML of the /charli <noscript>, built from that page's content module.
+ * The /charli page's static copy, built from that page's content module.
  * Every export is optional and checked before use: the module belongs to the
  * page, not to the build, and may change shape. With nothing usable, what is
  * left is a short paragraph and a link home.
  */
-export function charliNoscript(charli = {}, { description = '' } = {}) {
+export function charliStaticHtml(charli = {}, { description = '' } = {}) {
   const stats = bullets(
     list(charli.STATS).map((stat) => {
       const value = text(stat.value)
@@ -319,9 +384,9 @@ export function charliNoscript(charli = {}, { description = '' } = {}) {
   ].join('\n')
 
   return `<div style="${STYLE.wrap}">
-<p style="${STYLE.note}">The interactive version of this case study needs JavaScript. ${
+<noscript><p style="${STYLE.note}">The interactive version of this case study needs JavaScript. ${
     sections.trim() ? 'Its content follows as plain text.' : ''
-  }</p>
+  }</p></noscript>
 <h1 style="${STYLE.h1}">C.H.A.R.L.I.</h1>
 <p style="${STYLE.muted}">A case study by ${escapeHtml(SITE.name)}</p>
 ${text(description) ? `<p style="${STYLE.p}">${escapeHtml(text(description))}</p>` : ''}

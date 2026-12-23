@@ -19,6 +19,17 @@ export function isCaseStudyLink(link) {
   return safeUrl(link).startsWith('/')
 }
 
+// The canonical address of a case-study page ends in a slash ("/charli/"); the
+// bare path is a redirect. A path typed without one is completed here, so no
+// link on the site goes through that redirect.
+export function caseStudyHref(link) {
+  const path = safeUrl(link)
+  if (!path.startsWith('/') || path.endsWith('/') || /[?#]/.test(path)) return path
+  // A last segment with a dot is a file ("/resume/cv.pdf"), not a page.
+  const last = path.slice(path.lastIndexOf('/') + 1)
+  return last.includes('.') ? path : `${path}/`
+}
+
 /**
  * What a project card's main control does, or null for a project with no link.
  *
@@ -39,7 +50,7 @@ export function primaryAction(project) {
   if (isCaseStudyLink(link)) {
     return {
       kind: 'case-study',
-      href: link,
+      href: caseStudyHref(link),
       chip: 'case study',
       cursor: 'read',
       name: `Read the ${title} case study`,

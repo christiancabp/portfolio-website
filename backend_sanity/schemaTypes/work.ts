@@ -33,7 +33,7 @@ export default defineType({
       name: 'projectLink',
       title: 'Live link',
       type: 'url',
-      description: 'A deployed site (https://…) or a case-study path on this site (/charli).',
+      description: 'A deployed site (https://…) or a case-study path on this site (/charli/).',
       validation: (rule) => rule.uri({allowRelative: true, scheme: ['http', 'https']}),
     }),
     defineField({name: 'codeLink', title: 'Code link', type: 'url'}),

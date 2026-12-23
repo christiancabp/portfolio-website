@@ -36,7 +36,7 @@ Card image = screenshot at `public/images/projects/<slug>.png`.
 - **featured:** true
 - **description:** A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.
 - **stack / tags:** [Python, MCP, Home Assistant, AI Agents, TypeScript]
-- **live:** /charli _(case-study page on this site)_
+- **live:** /charli/ _(case-study page on this site)_
 - **repo:** none _(private)_
 - **image:** /images/projects/charli.png
 

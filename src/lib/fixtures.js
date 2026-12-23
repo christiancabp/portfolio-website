@@ -78,7 +78,7 @@ export const projectsFixture = [
     description:
       "A self-hosted, JARVIS-style AI assistant that runs my smart home: answers the family on WhatsApp and Telegram, reads the house through a guarded MCP server, and needs a parent's phone approval for anything sensitive.",
     image: charli,
-    projectLink: '/charli',
+    projectLink: '/charli/',
     codeLink: '',
     tags: ['Python', 'MCP', 'Home Assistant', 'AI Agents', 'TypeScript'],
     featured: true,

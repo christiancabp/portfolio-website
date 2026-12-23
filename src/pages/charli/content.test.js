@@ -63,7 +63,7 @@ describe('counts on the page come from its data', () => {
     }
   })
 
-  it('keeps the shapes the build-time noscript rendering reads', () => {
+  it('keeps the shapes the build-time static copy reads', () => {
     for (const s of STATS)
       expect(s).toEqual({ value: expect.any(String), label: expect.any(String) })
     for (const d of DECISIONS) expect(Object.keys(d)).toEqual(['title', 'body'])

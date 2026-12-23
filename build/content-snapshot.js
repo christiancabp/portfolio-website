@@ -4,18 +4,55 @@ import { runnerImport } from 'vite'
 import * as queries from '../src/lib/queries.js'
 import { SANITY_DEFAULTS, sanityQueryUrl, snapshotQueries } from '../src/lib/snapshot.js'
 import {
-  charliNoscript,
+  charliJsonLd,
+  charliStaticHtml,
   contentFromSnapshot,
-  homeNoscript,
+  homeJsonLd,
+  homeStaticHtml,
   metaDescription,
-  personJsonLd,
   serializeJsonLd,
+  shareTitle,
 } from './html.js'
 
 export const VIRTUAL_ID = 'virtual:content-snapshot'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 
 const FETCH_TIMEOUT_MS = 10000
+const ROOT = '<div id="root"></div>'
+
+const jsonLdTag = (data) => ({
+  tag: 'script',
+  attrs: { type: 'application/ld+json' },
+  children: serializeJsonLd(data),
+  injectTo: 'head',
+})
+
+/**
+ * Puts the static copy inside #root, as ordinary markup. Many readers that do
+ * not run JavaScript (link summarisers, AI assistants, reader modes) throw a
+ * <noscript> away, so that is not where the text can live. React's
+ * createRoot().render() empties #root when it mounts, so no hydration is
+ * involved; until then a class set by a one-line head script keeps the copy
+ * hidden, so a visitor with JavaScript never sees it flash.
+ */
+export function withStaticContent(html, staticHtml, tags = []) {
+  if (!html.includes(ROOT)) {
+    // An unexpected shell: fall back to the tag every browser understands.
+    return [...tags, { tag: 'noscript', children: staticHtml, injectTo: 'body-prepend' }]
+  }
+  return {
+    html: html.replace(ROOT, () => `<div id="root"><div data-static>${staticHtml}</div></div>`),
+    tags: [
+      {
+        tag: 'script',
+        children: "document.documentElement.classList.add('js')",
+        injectTo: 'head-prepend',
+      },
+      { tag: 'style', children: 'html.js [data-static]{display:none}', injectTo: 'head-prepend' },
+      ...tags,
+    ],
+  }
+}
 const CHARLI_CONTENT = 'src/pages/charli/content.js'
 
 /**
@@ -61,7 +98,7 @@ function localResumeHref(publicDir) {
  * `vite build` fetches every query in src/lib/queries.js once and
  *  - serves the results as the module 'virtual:content-snapshot', which
  *    useSanity reads so the first paint already has the content, and
- *  - writes a JSON-LD Person block and a <noscript> copy of the content into
+ *  - writes structured data (JSON-LD) and a static copy of the content into
  *    the built HTML, for readers that never run the JavaScript.
  *
  * Under `vite` (dev) and Vitest the module is {} and the HTML is untouched, so
@@ -120,31 +157,20 @@ export default function contentSnapshot() {
               'the /charli no-JavaScript fallback will be a short summary.',
           )
         }
-        return [
-          {
-            tag: 'noscript',
-            children: charliNoscript(charli, { description: metaDescription(html) }),
-            injectTo: 'body-prepend',
-          },
-        ]
+        const description = metaDescription(html)
+        return withStaticContent(html, charliStaticHtml(charli, { description }), [
+          jsonLdTag(charliJsonLd({ headline: shareTitle(html), description })),
+        ])
       }
 
       if (ctx.path !== '/index.html') return undefined
 
       const content = contentFromSnapshot(snapshot)
-      return [
-        {
-          tag: 'script',
-          attrs: { type: 'application/ld+json' },
-          children: serializeJsonLd(personJsonLd(content)),
-          injectTo: 'head',
-        },
-        {
-          tag: 'noscript',
-          children: homeNoscript(content, { resumeHref: localResumeHref(config.publicDir) }),
-          injectTo: 'body-prepend',
-        },
-      ]
+      return withStaticContent(
+        html,
+        homeStaticHtml(content, { resumeHref: localResumeHref(config.publicDir) }),
+        [jsonLdTag(homeJsonLd(content))],
+      )
     },
   }
 }
