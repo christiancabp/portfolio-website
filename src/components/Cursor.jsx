@@ -13,6 +13,7 @@ export default function Cursor() {
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   const enabled = fine && !reduce
   const [mode, setMode] = useState({ kind: 'idle', label: '' })
+  const [pressed, setPressed] = useState(false)
 
   useEffect(() => {
     if (!enabled) return
@@ -66,14 +67,21 @@ export default function Cursor() {
     }
 
     const onLeave = () => show(false)
-    const onDown = () => ring.current?.classList.add('scale-75')
-    const onUp = () => ring.current?.classList.remove('scale-75')
+    // The press shrink is state on the inner ring, never a class on the
+    // positioned wrapper: `scale` there would scale the wrapper's translate
+    // too and throw the ring toward the top-left corner while the button is held.
+    const onDown = () => setPressed(true)
+    const onUp = () => setPressed(false)
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerover', onOver)
     document.addEventListener('pointerleave', onLeave)
     window.addEventListener('pointerdown', onDown)
     window.addEventListener('pointerup', onUp)
+    // A drag that ends outside the window, or one the browser takes over,
+    // never sends pointerup.
+    window.addEventListener('pointercancel', onUp)
+    window.addEventListener('blur', onUp)
     return () => {
       cancelAnimationFrame(raf)
       document.documentElement.classList.remove('has-cursor')
@@ -82,6 +90,8 @@ export default function Cursor() {
       document.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+      window.removeEventListener('blur', onUp)
     }
   }, [enabled])
 
@@ -100,7 +110,8 @@ export default function Cursor() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
       <div ref={ring} className="absolute left-0 top-0 opacity-0 transition-opacity duration-200">
         <div
-          className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-300 ease-out ${ringSize}`}
+          data-cursor-ring
+          className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-300 ease-out ${ringSize} ${pressed ? 'scale-75' : ''}`}
         >
           {mode.kind === 'label' && (
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink">

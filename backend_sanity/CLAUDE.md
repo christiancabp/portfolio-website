@@ -13,6 +13,8 @@ npm run build        # sanity build
 npm run deploy        # sanity deploy
 ```
 
+The hosted Studio is https://christian-bermeo.sanity.studio; `studioHost` and the deployment `appId` in `sanity.cli.ts` make `npm run deploy` non-interactive. Redeploy after a schema change so the hosted Studio can edit the new fields.
+
 There is no access token anywhere in this project or the frontend: the Studio authenticates interactively via `sanity login`, and the live site reads the `production` dataset anonymously (it's public — see root `README.md` for the CORS/visibility setup).
 
 ## Current Sanity Studio (v6, not legacy v2)

@@ -205,7 +205,7 @@ export default function Hero() {
                   </a>
                 )}
               </div>
-              <SocialLinks socials={p.socials} className="mt-3" />
+              <SocialLinks socials={p.socials} variant="chip" className="mt-4" />
             </FadeUp>
           </div>
         </div>
