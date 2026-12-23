@@ -13,20 +13,14 @@ import {
   FiSun,
   FiVideo,
 } from 'react-icons/fi'
+import { FACTS, HUB_STATES } from './facts'
+
+export { FACTS, HUB_STATES }
 
 // Everything on /charli is public, while the repo is private. Keep it public-safe:
 // no addresses, IPs, usernames, camera placement or device inventory. The one
 // deliberate exception is the build's own parts list (STACK's hardware row and
 // HUB_PARTS): it names what CHARLI runs on, not what is installed where.
-
-// Figures the page quotes in more than one place are written once, here, and
-// every sentence and stat below is built from them so they can't drift apart.
-export const FACTS = {
-  liveSince: 'Feb 2026',
-  tests: '500+',
-  suites: 12,
-  conflictErrors: '~15,000',
-}
 
 // The chat apps CHARLI answers on today, and every app it can be messaged from.
 export const CHANNELS = ['WhatsApp', 'Telegram']
@@ -349,13 +343,6 @@ export const STACK = [
 ]
 
 // The desk companion's orb walks this loop; the screen line under it changes too.
-export const HUB_STATES = [
-  { id: 'idle', label: 'Idle', line: 'Say the wake word…' },
-  { id: 'listening', label: 'Listening', line: '“How’s the house?”' },
-  { id: 'thinking', label: 'Thinking', line: 'Checking cameras, lights and solar…' },
-  { id: 'speaking', label: 'Speaking', line: '“All quiet, Sir. The solar panels are busy today.”' },
-]
-
 export const HUB_FEATURES = [
   {
     title: 'Wake it with your voice',

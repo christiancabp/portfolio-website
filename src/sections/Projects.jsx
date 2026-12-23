@@ -7,7 +7,8 @@ import Reveal from '../components/Reveal'
 import Section from '../components/Section'
 import { useContent } from '../hooks/useContent'
 import { projectsFixture } from '../lib/fixtures'
-import { primaryAction } from '../lib/links'
+import CharliCover from '../components/covers/CharliCover'
+import { caseStudyHref, primaryAction } from '../lib/links'
 import { bentoSpans, coverPosition, splitProjects } from '../lib/projects'
 import { PROJECTS } from '../lib/queries'
 import { imageSrcSet, imageUrl } from '../lib/sanity'
@@ -24,6 +25,10 @@ const COVER_SIZES = {
 }
 
 const KIND_ICON = { 'case-study': FiBookOpen, visit: FiArrowUpRight, preview: FiPlay }
+
+// Projects whose cover is drawn in code instead of a screenshot, by the page
+// the card links to. The CMS image stays as the fallback for everything else.
+const CODE_COVERS = { '/charli/': CharliCover }
 
 const TEXT_LINK =
   'inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-text transition-colors hover:text-accent focus-visible:text-accent'
@@ -98,6 +103,7 @@ function FeaturedCard({ project, number, span, onPreview }) {
   const cover = imageUrl(project.image, full ? 1600 : 1000)
   const srcSet = imageSrcSet(project.image, full ? [800, 1200, 1600, 2200] : undefined)
   const Icon = action ? KIND_ICON[action.kind] : null
+  const CodeCover = CODE_COVERS[caseStudyHref(project.projectLink)]
 
   return (
     <article className="flex h-full flex-col">
@@ -116,7 +122,9 @@ function FeaturedCard({ project, number, span, onPreview }) {
             : ''
         }`}
       >
-        {cover ? (
+        {CodeCover ? (
+          <CodeCover />
+        ) : cover ? (
           <img
             src={cover}
             {...(srcSet && { srcSet, sizes: COVER_SIZES[span] })}

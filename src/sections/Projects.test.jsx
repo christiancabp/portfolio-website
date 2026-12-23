@@ -159,6 +159,24 @@ describe('Projects: card semantics', () => {
     expect(within(card('CHARLI')).queryByRole('button')).not.toBeInTheDocument()
   })
 
+  it('draws the CHARLI cover in code, as decoration inside the card link', () => {
+    show([CHARLI, SPACE])
+
+    const link = within(card('CHARLI')).getByRole('link', { name: 'Read the CHARLI case study' })
+    const cover = link.querySelector('.ccb-root')
+    expect(cover).toHaveAttribute('aria-hidden', 'true')
+    // No screenshot for this card, and nothing focusable inside its link.
+    expect(link.querySelector('img')).toBeNull()
+    expect(cover.querySelector('a, button, input, [tabindex]')).toBeNull()
+    // The wordmark is six plain letters; the demo lines come from the case study.
+    expect(cover.querySelector('.ccb-name')).toHaveTextContent('CHARLI')
+    // Every other project keeps its image.
+    const demo = within(card('Space Assault')).getByRole('button', {
+      name: 'Open live preview of Space Assault',
+    })
+    expect(demo.querySelector('img')).not.toBeNull()
+  })
+
   it('shows a status badge and does not call that project a live preview', () => {
     show([CHARLI, NOVA, SPACE])
     const nova = within(card('NovaLife'))

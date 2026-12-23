@@ -1,0 +1,623 @@
+/* The C.H.A.R.L.I. project card's cover: "it listens, thinks, answers".
+
+   Sizing: .ccb-root is a size container and everything inside is placed in
+   container units (cqw / cqh), so the same poster holds at 1088x544, 620x352
+   and 350x219. Text sizes are clamped so the lines stay readable on a phone.
+
+   Motion: one 10 s loop, so 1% of any keyframe below is 0.1 s.
+     0  - 30%  listening   the question arrives, rings run into the orb
+     30 - 52%  thinking    the orb tightens, a ring spins, the name dims
+     52 - 95%  speaking    the answer lands, rings run out of the orb
+     95 - 100% clear
+   The styles outside .ccb-anim are the still frame (the speaking moment);
+   it is what reduced motion shows. .ccb-anim adds the loop, and it only
+   plays while .ccb-run is set (the card is in view). */
+
+.ccb-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.ccb-stage {
+  position: absolute;
+  inset: 0;
+  /* The strip under the desk line. The card's "case study" chip sits in it,
+     40px tall from the bottom edge whatever the card's size. */
+  --ccb-foot: clamp(46px, 9.6cqh, 52px);
+  --ccb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── The orb ─────────────────────────────────────────────────────────────── */
+
+.ccb-orb {
+  position: absolute;
+  /* Sized by the card's height, and by its width too so that a narrow, tall
+     card (a 5-column slot) cannot push the orb past the edge. */
+  --ccb-orb: min(56cqh, 35cqw);
+  left: 76cqw;
+  top: 42cqh;
+  width: var(--ccb-orb);
+  height: var(--ccb-orb);
+  margin: calc(var(--ccb-orb) / -2) 0 0 calc(var(--ccb-orb) / -2);
+}
+
+.ccb-halo {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  transition: transform 900ms var(--ccb-ease);
+}
+:where(.group):hover .ccb-halo,
+:where(.group):focus-visible .ccb-halo {
+  transform: scale(1.07) rotate(9deg);
+}
+
+.ccb-disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ccb-gate {
+  position: absolute;
+  inset: 0;
+}
+.ccb-gate-listen,
+.ccb-gate-think {
+  opacity: 0;
+}
+
+.ccb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: clamp(1px, 0.4cqh, 2.5px) solid var(--text);
+  transform: scale(var(--ccb-s, 1.3));
+  opacity: var(--ccb-o, 0.6);
+}
+
+.ccb-arc {
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: clamp(2px, 1.1cqh, 6px) solid transparent;
+  border-top-color: var(--text);
+  border-right-color: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+/* ── The name ────────────────────────────────────────────────────────────── */
+
+.ccb-name {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  bottom: var(--ccb-foot);
+  display: flex;
+  /* Deliberately smaller than the owner's name in the hero, which is the
+     largest type on the site: that name is 11.2% of the content width, and a
+     full-width card is the content width, so 9.6cqw stays under it at every
+     viewport. The height cap keeps a short, wide card in proportion. */
+  font-size: min(9.6cqw, 21cqh);
+}
+/* Anybody's ascent is 0.79em and its descent 0.24em, so a line-height of
+   0.55 puts the baseline exactly on the bottom edge of the box: the letters
+   stand on the desk line. They hold still; the orb does the moving. */
+.ccb-letter {
+  line-height: 0.55;
+}
+
+/* The desk is the line and the whole strip under it, opaque, so the orb's
+   rings and halo dots stop at the line on a short card instead of crossing it. */
+.ccb-desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ccb-foot);
+  background: var(--surface);
+  border-top: 2px solid var(--text);
+}
+
+/* The strip under the desk line: the three states on the left, one line of
+   facts on the right, stopping short of the card's own chip. */
+.ccb-foot {
+  position: absolute;
+  left: 3cqw;
+  right: 140px;
+  bottom: 0;
+  height: var(--ccb-foot);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(9px, 1.05cqw, 12px);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* The inverse of the page: an ink slab on bone, a bone slab on ink. */
+.ccb-inverse {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ── The exchange ────────────────────────────────────────────────────────── */
+
+.ccb-slip {
+  position: absolute;
+  width: max-content;
+  font-size: clamp(11px, 2.05cqw, 23px);
+  line-height: 1.25;
+  text-wrap: balance;
+  padding: 0.55em 0.85em 0.6em;
+}
+.ccb-tag {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 0.3em 0.7em;
+  font-size: clamp(9px, 0.95cqw, 11px);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.ccb-me {
+  left: 5cqw;
+  top: 18cqh;
+  max-width: 50cqw;
+  border: 1.5px solid var(--text);
+  transform: rotate(-2deg);
+}
+.ccb-me .ccb-tag {
+  left: -1.5px;
+}
+
+.ccb-reply,
+.ccb-think {
+  right: 36cqw;
+  top: 40cqh;
+  max-width: 50cqw;
+  transform-origin: 100% 50%;
+  transform: rotate(1.5deg);
+}
+.ccb-reply {
+  box-shadow: clamp(3px, 0.55cqw, 6px) clamp(3px, 0.55cqw, 6px) 0 0 var(--signal);
+}
+.ccb-think {
+  max-width: 60cqw;
+  border: 1.5px dashed var(--muted);
+  font-size: clamp(9px, 1.35cqw, 15px);
+  opacity: 0;
+}
+.ccb-slash {
+  margin-right: 0.6em;
+}
+.ccb-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.35em;
+  vertical-align: -0.15em;
+}
+
+/* ── The three states ────────────────────────────────────────────────────── */
+
+.ccb-rail {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.5cqw, 6px);
+  margin-left: -0.7em;
+}
+.ccb-state {
+  position: relative;
+  padding: 0.4em 0.7em;
+}
+.ccb-lit {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  opacity: 0;
+}
+.ccb-lit-speak {
+  opacity: 1;
+}
+
+/* On a phone the question moves up beside the card's number tab, with its
+   tag on its left, so the answer and the name both get their room. */
+@container (max-width: 480px) {
+  .ccb-me {
+    left: 96px;
+    top: 7px;
+  }
+  .ccb-me .ccb-tag {
+    left: auto;
+    right: 100%;
+    top: -1.5px;
+    bottom: -1.5px;
+    display: flex;
+    align-items: center;
+  }
+  /* Never closer to the question above than its own tag needs. */
+  .ccb-reply,
+  .ccb-think {
+    top: max(28cqh, 64px);
+  }
+  .ccb-think {
+    max-width: 66cqw;
+  }
+}
+
+/* On the narrowest phones the state rail tightens so its last label stops
+   short of the card's "case study" chip. */
+@container (max-width: 360px) {
+  .ccb-foot {
+    letter-spacing: 0.04em;
+  }
+  .ccb-state {
+    padding-inline: 0.45em;
+  }
+  .ccb-rail {
+    margin-left: -0.45em;
+  }
+}
+
+/* The facts shorten, then go, as the strip runs out of room. */
+@container (max-width: 900px) {
+  .ccb-wide-only {
+    display: none;
+  }
+}
+@container (max-width: 600px) {
+  .ccb-caption {
+    display: none;
+  }
+}
+
+/* ── The loop ────────────────────────────────────────────────────────────── */
+
+.ccb-anim .ccb-disc {
+  animation: ccb-orb 10s ease-in-out infinite;
+}
+@keyframes ccb-orb {
+  0% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.05);
+  }
+  10% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.05);
+  }
+  20% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.05);
+  }
+  30% {
+    transform: scale(1);
+  }
+  33%,
+  51% {
+    transform: scale(0.93);
+  }
+  53.5% {
+    transform: scale(1.02);
+  }
+  56% {
+    transform: scale(1.07);
+  }
+  58.5% {
+    transform: scale(0.98);
+  }
+  61% {
+    transform: scale(1.08);
+  }
+  63.5% {
+    transform: scale(1);
+  }
+  66% {
+    transform: scale(1.06);
+  }
+  68.5% {
+    transform: scale(0.97);
+  }
+  71% {
+    transform: scale(1.08);
+  }
+  73.5% {
+    transform: scale(1);
+  }
+  76% {
+    transform: scale(1.07);
+  }
+  78.5% {
+    transform: scale(0.98);
+  }
+  81% {
+    transform: scale(1.06);
+  }
+  83.5% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.05);
+  }
+  88.5% {
+    transform: scale(0.99);
+  }
+  91% {
+    transform: scale(1.04);
+  }
+  94%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Each ring and the spinner runs its own short loop all the time; these
+   gates fade the right one in for its state. The ring loop is 1.25 s, which
+   divides the 10 s evenly, so every pass looks the same. */
+.ccb-anim .ccb-gate-listen {
+  animation: ccb-gate-listen 10s linear infinite;
+}
+.ccb-anim .ccb-gate-think {
+  animation: ccb-gate-think 10s linear infinite;
+}
+.ccb-anim .ccb-gate-speak {
+  animation: ccb-gate-speak 10s linear infinite;
+}
+@keyframes ccb-gate-listen {
+  0%,
+  4% {
+    opacity: 0;
+  }
+  7%,
+  27% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ccb-gate-think {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  33%,
+  50% {
+    opacity: 1;
+  }
+  52.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ccb-gate-speak {
+  0%,
+  53% {
+    opacity: 0;
+  }
+  56%,
+  91% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.ccb-anim .ccb-ring-in {
+  animation: ccb-ring-in 1.25s linear infinite;
+}
+.ccb-anim .ccb-ring-out {
+  animation: ccb-ring-out 1.25s linear infinite;
+}
+.ccb-anim .ccb-ring-late {
+  animation-delay: -0.625s;
+}
+@keyframes ccb-ring-in {
+  0% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 0;
+  }
+}
+@keyframes ccb-ring-out {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.ccb-anim .ccb-arc {
+  animation: ccb-spin 0.9s linear infinite;
+}
+@keyframes ccb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The name dims in a sweep, letter by letter, while CHARLI thinks. Opacity
+   only: the letters never move. The negative delay staggers them without
+   leaving any waiting on its first pass. */
+.ccb-anim .ccb-letter {
+  animation: ccb-scan 10s ease-in-out infinite;
+  animation-delay: calc(var(--ccb-i) * 160ms - 10s);
+}
+@keyframes ccb-scan {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0.2;
+  }
+  35% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.2;
+  }
+  41.5% {
+    opacity: 1;
+  }
+  44.5% {
+    opacity: 0.2;
+  }
+  47%,
+  100% {
+    opacity: 1;
+  }
+}
+.ccb-anim .ccb-me {
+  animation: ccb-me 10s linear infinite;
+}
+.ccb-anim .ccb-think {
+  animation: ccb-think 10s linear infinite;
+}
+.ccb-anim .ccb-reply {
+  animation: ccb-reply 10s linear infinite;
+}
+@keyframes ccb-me {
+  0%,
+  3% {
+    opacity: 0;
+    transform: translate(-6cqw, 0) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  7.5%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 2cqh) rotate(-2deg);
+  }
+}
+@keyframes ccb-think {
+  0%,
+  30.5% {
+    opacity: 0;
+    transform: translate(0, 1.5cqh) rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  33.5%,
+  52.5% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(1.5deg);
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(1.5deg);
+  }
+}
+@keyframes ccb-reply {
+  0%,
+  53% {
+    opacity: 0;
+    transform: translate(5cqw, 0) scale(0.7) rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  58%,
+  95% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(1.5deg);
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 2cqh) scale(1) rotate(1.5deg);
+  }
+}
+
+/* The lit state label: hard cuts, like a status lamp. */
+.ccb-anim .ccb-lit {
+  animation: 10s step-end infinite;
+}
+.ccb-anim .ccb-lit-listen {
+  animation-name: ccb-lit-listen;
+}
+.ccb-anim .ccb-lit-think {
+  animation-name: ccb-lit-think;
+}
+.ccb-anim .ccb-lit-speak {
+  animation-name: ccb-lit-speak;
+}
+@keyframes ccb-lit-listen {
+  0% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ccb-lit-think {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ccb-lit-speak {
+  0% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Off screen: hold every animation where it is. */
+.ccb-anim:not(.ccb-run) * {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: no loop at all, whatever the script decided. What is left
+   is the still frame above. */
+@media (prefers-reduced-motion: reduce) {
+  .ccb-root * {
+    animation: none !important;
+  }
+  .ccb-halo {
+    transition: none;
+  }
+  :where(.group):hover .ccb-halo,
+  :where(.group):focus-visible .ccb-halo {
+    transform: none;
+  }
+}
